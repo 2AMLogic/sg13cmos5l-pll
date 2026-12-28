@@ -19,15 +19,28 @@ SKIP = 5             # start-up periods dropped
 TSTOP = (NPER + SKIP + 3) * T0
 
 # K1: white current noise sized for a period jitter of 0.5 % rms.
-SIGMA_WHITE = 0.005 * T0
-S_I = 2 * (SIGMA_WHITE * I0) ** 2 / T0       # from sigma^2 = S T0 / (2 I0^2)
-# K2: density S_I while charging, S_I/4 while discharging.
-SIGMA_CYCLO = SIGMA_WHITE * math.sqrt((1 + 0.25) / 2)
+S_I = 2 * (0.005 * T0 * I0) ** 2 / T0        # from sigma^2 = S T / (2 I0^2)
 # K3: 1 % sinusoidal current ripple at f0/16 (stands for supply pushing).
 RIPPLE_A = 0.01
 FM = 1 / (16 * T0)
-_X = math.pi * FM * T0
-SIGMA_RIPPLE = RIPPLE_A * T0 * (math.sin(_X) / _X) / math.sqrt(2)
+
+
+# The latch flips slightly inside the nominal thresholds, so the oscillator
+# cases take T, the measured noise-off (K4) period, in their closed forms.
+def sigma_white(t):                     # K1
+    return math.sqrt(S_I * t / 2) / I0
+
+
+def sigma_cyclo(t):                     # K2: S_I charging, S_I/4 discharging
+    return sigma_white(t) * math.sqrt((1 + 0.25) / 2)
+
+
+def sigma_ripple(t):                    # K3
+    x = math.pi * FM * t
+    return RIPPLE_A * t * (math.sin(x) / x) / math.sqrt(2)
+
+
+SIGMA_PHASE = 0.005 * T0                # K5 free running (integrator, exact T0)
 # K5: first-order locked loop, unity-gain at wc with wc*T0 = 1.
 WCT = 1.0
 RATIO_LOCKED = math.sqrt((1 - math.exp(-WCT)) / WCT)
@@ -49,15 +62,16 @@ def _tran(node, tstop=TSTOP):
 
 
 def relaxation(title, noise=0.0, noise_low=1.0, ripple=0.0):
-    """Hysteretic triangle oscillator. noise: A^2/Hz while charging."""
+    """Hysteretic triangle oscillator. noise: A^2/Hz while charging.
+
+    The state st is a continuous regenerative latch, not an SW element: the
+    event switch left a 4 ps noise-off floor, above the K4 limit (DR-002)."""
     gain = f"(v(st) > 0.5 ? 1 : {noise_low:g})"
     return f"""* {title}
-Vp p 0 1
-Rp p st 1k
-S1 st 0 x 0 sm off
-.model sm sw vt=0.5 vh=0.5 ron=1 roff=1e9
+Cs st 0 1p ic=1
+Bs 0 st i = 1p/20p * (0.5+0.5*tanh(200*(v(st) - v(x))) - v(st))
 Cx x 0 {C:g} ic=0.5
-Bosc 0 x i = {I0:.9g} * (1 + {ripple:g}*sin(2*pi*{FM:.9g}*time)) * (v(st) > 0.5 ? 1 : -1)
+Bosc 0 x i = {I0:.9g} * (1 + {ripple:g}*sin(2*pi*{FM:.9g}*time)) * tanh(20*(v(st)-0.5))
 Vn n 0 dc 0 trnoise({_na(noise):.9g} {NT:g} 0 0)
 Bn 0 x i = v(n) * {gain}
 .options reltol=1e-6
@@ -68,7 +82,7 @@ def phase_loop(title, wct):
     """Phase integrator in cycles; wct = 0 is free running."""
     f0 = 1 / T0
     # white noise on the frequency, density S_f: sigma_T = sqrt(S_f T0/2)/f0
-    s_f = 2 * (SIGMA_WHITE * f0) ** 2 / T0
+    s_f = 2 * (SIGMA_PHASE * f0) ** 2 / T0
     return f"""* {title}
 Cp ph 0 1 ic=0.5
 Bf 0 ph i = {f0:.9g} - {wct / T0:.9g} * (v(ph) - 0.5 - {f0:.9g}*time)

@@ -90,17 +90,19 @@ def grade(m):
     near("K0 .noise integral vs kT/C [V]", m["k0_noise_vrms"], k.VRMS_KTC, 0.01)
     near("K0 injected transient vs kT/C [V]", m["k0_tran_vrms"], k.VRMS_KTC, 0.06)
     s = {n: m[n]["sigma_s"] for n in m if n.startswith("k") and isinstance(m[n], dict)}
-    near("K1 white sigma_T [s]", s["k1-white"], k.SIGMA_WHITE, 0.06)
-    near("K2 cyclostationary sigma_T [s]", s["k2-cyclo"], k.SIGMA_CYCLO, 0.06)
+    t = m["k4-off"]["mean_period_s"]
+    near("noise-off period vs nominal [s]", t, k.T0, 0.03)
+    near("K1 white sigma_T [s]", s["k1-white"], k.sigma_white(t), 0.06)
+    near("K2 cyclostationary sigma_T [s]", s["k2-cyclo"], k.sigma_cyclo(t), 0.06)
     rows.append(("K2 stationary-at-max (K1) bounds cyclostationary (K2) [s]",
                  s["k1-white"], s["k2-cyclo"], None, s["k1-white"] >= s["k2-cyclo"]))
-    near("K3 ripple sigma_T [s]", s["k3-ripple"], k.SIGMA_RIPPLE, 0.01)
+    near("K3 ripple sigma_T [s]", s["k3-ripple"], k.sigma_ripple(t), 0.01)
     rows.append(("K4 noise-off sigma_T below 5 % of K1 [s]", s["k4-off"],
                  0.05 * s["k1-white"], None, s["k4-off"] < 0.05 * s["k1-white"]))
     near("K5 locked/free sigma_T ratio", s["k5-locked"] / s["k5-free"], k.RATIO_LOCKED, 0.06)
-    near("K5 free sigma_T [s]", s["k5-free"], k.SIGMA_WHITE, 0.06)
+    near("K5 free sigma_T [s]", s["k5-free"], k.SIGMA_PHASE, 0.06)
     near("K6 white+ripple sigma_T [s]", s["k6-both"],
-         math.hypot(k.SIGMA_WHITE, k.SIGMA_RIPPLE), 0.05)
+         math.hypot(k.sigma_white(t), k.sigma_ripple(t)), 0.05)
     # A run with no injected noise is a failure, never a low-jitter result.
     for n in ("k1-white", "k2-cyclo", "k6-both"):
         rows.append((f"{n}: noise was injected (> 10x noise-off) [s]", s[n],
