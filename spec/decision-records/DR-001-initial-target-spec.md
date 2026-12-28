@@ -18,8 +18,12 @@ are what every declared point supports on the extracted circuit and stay OPEN
 until issue #4 reports. Rows are ratified in parts; only rows marked RATIFIED
 there bind. The bases are:
 
-**B1, supply.** The devices are the PDK's 3.3 V thick-oxide `sg13_hv` pair
-([IHP Open PDK, SG13CMOS5L](https://github.com/IHP-GmbH/IHP-Open-PDK/tree/dev/ihp-sg13cmos5l)).
+**PDK pin.** SG13CMOS5L from IHP-Open-PDK at
+[`f7bca32694fe3d58be0cc7d9df4b9f5db7161a14`](https://github.com/IHP-GmbH/IHP-Open-PDK/blob/f7bca32694fe3d58be0cc7d9df4b9f5db7161a14/ihp-sg13cmos5l),
+the commit `sg13cmos5l-bandgap` pins. PDK paths below are at that commit.
+
+**B1, supply (PROPOSED).** The devices are the PDK's 3.3 V thick-oxide
+`sg13_hv` pair.
 ±10 % is the tolerance in [`gf180-pll` `spec/pll.md`](https://github.com/2AMLogic/gf180-pll/blob/a6bd6856353cab0d61e55ab2cd14808ca9846d32/spec/pll.md#supply-range).
 3.3 × 0.9 = 2.97 V and 3.3 × 1.1 = 3.63 V. The sibling draft prints "3.0 to
 3.6 V" for ±10 %, which is ±9.1 %, so its benches run at 3.0 and 3.6 V do not
@@ -27,18 +31,33 @@ cover these endpoints. Some did run at 2.97 and 3.63 V, for example the
 schematic divider bench
 ([RECORD-007, finding 1](https://github.com/2AMLogic/sg13g2-pll/blob/ed38c2847a5e5288d55516b733421a5e5ed4a6c4/sim/sg13cmos5l-divider-max-frequency/records/RECORD-007-divider-all-code-nine-corner-brackets.md)).
 
+This row is not ratified, because the upper endpoint exceeds what the PDK
+states for these devices. The
+[process specification](https://github.com/IHP-GmbH/IHP-Open-PDK/blob/f7bca32694fe3d58be0cc7d9df4b9f5db7161a14/ihp-sg13cmos5l/libs.doc/doc/SG13CMOS5L_os_process_spec.pdf)
+(rev. 0.2, sections 2.1.4 to 2.1.6) gives "VGS ≤ 3.3V (Maximum) @ 27°C" with a
+10-year HCI footnote, and
+[`cornerMOShv.lib`](https://github.com/IHP-GmbH/IHP-Open-PDK/blob/f7bca32694fe3d58be0cc7d9df4b9f5db7161a14/ihp-sg13g2/libs.tech/ngspice/models/cornerMOShv.lib)
+gives "Maximum drain-source voltage: 3.3". An off device in static CMOS holds
+the full rail. The `sg13cmos5l_io` liberty views are characterized up to 3.6 V,
+which is not a rating and is below 3.63 V. `gf180-pll`'s ±10 % is for another
+PDK's device and does not settle this. The target is kept and no lower number is
+chosen here; #14 closes it. Until then ratified rows bind at 2.97 and 3.30 V,
+and the 3.63 V points are still run and reported.
+
 **B2, temperature.** −40 to 125 °C is the ambient range of
 [AEC-Q100](http://www.aecouncil.com/AECDocuments.html) Grade 1. Here it is the
 simulated device temperature, so it does not include self-heating: it is not an
 AEC-Q100 qualification claim.
 
 **B3, corners.** The MOS and resistor section names are those of
-[`cornerMOShv.lib`](https://github.com/IHP-GmbH/IHP-Open-PDK/blob/f7bca32694fe3d58be0cc7d9df4b9f5db7161a14/ihp-sg13g2/libs.tech/ngspice/models/cornerMOShv.lib)
-and [`cornerRES.lib`](https://github.com/IHP-GmbH/IHP-Open-PDK/blob/f7bca32694fe3d58be0cc7d9df4b9f5db7161a14/ihp-sg13g2/libs.tech/ngspice/models/cornerRES.lib),
-which SG13CMOS5L links to. 3 × 3 × 5 × 3 = 135 points. MOS, resistor and
-temperature are independent, unlike the sibling's three coupled bundles.
-[`cornerCAP.lib`](https://github.com/IHP-GmbH/IHP-Open-PDK/blob/dev/ihp-sg13cmos5l/libs.tech/ngspice/models/cornerCAP.lib)
-gives no spread (#6).
+`ihp-sg13cmos5l/libs.tech/ngspice/models/cornerMOShv.lib` and `cornerRES.lib`. At the pinned commit
+both are symbolic links to the SG13G2 files
+([`cornerMOShv.lib`](https://github.com/IHP-GmbH/IHP-Open-PDK/blob/f7bca32694fe3d58be0cc7d9df4b9f5db7161a14/ihp-sg13g2/libs.tech/ngspice/models/cornerMOShv.lib),
+[`cornerRES.lib`](https://github.com/IHP-GmbH/IHP-Open-PDK/blob/f7bca32694fe3d58be0cc7d9df4b9f5db7161a14/ihp-sg13g2/libs.tech/ngspice/models/cornerRES.lib)).
+3 × 3 × 5 × 3 = 135 points. MOS, resistor and temperature are independent,
+unlike the sibling's three coupled bundles.
+[`cornerCAP.lib`](https://github.com/IHP-GmbH/IHP-Open-PDK/blob/f7bca32694fe3d58be0cc7d9df4b9f5db7161a14/ihp-sg13cmos5l/libs.tech/ngspice/models/cornerCAP.lib)
+is SG13CMOS5L's own file and gives no spread (#6).
 
 **B4, reference input.** The waveform contract is `gf180-pll`'s
 [reference input](https://github.com/2AMLogic/gf180-pll/blob/a6bd6856353cab0d61e55ab2cd14808ca9846d32/spec/pll.md#reference-input).
@@ -68,7 +87,9 @@ measured, with a fix only proposed, and the extracted range is unknown.
 **B8, output levels.** `gf180-pll`
 [output levels and drive](https://github.com/2AMLogic/gf180-pll/blob/a6bd6856353cab0d61e55ab2cd14808ca9846d32/spec/pll.md#output-levels-and-drive).
 The limits are 2.673 / 0.297 V at 2.97 V, 2.97 / 0.33 V at 3.30 V and
-3.267 / 0.363 V at 3.63 V.
+3.267 / 0.363 V at 3.63 V (the last pair binds only once B1 is ratified, #14).
+`CLK` is driven by the VCO block's buffer, so its rail is `VDD_VCO` /
+`GND_VCO`.
 
 **B9, not specified.** No integrated-jitter or phase-noise row, because the
 flow has no direct phase-noise analysis of a free-running oscillator
@@ -101,8 +122,11 @@ the permitted edge before any upper frequency is declared supported.
   and several rest on records still marked proposed.
 - **Quote a provisional extracted frequency range**: rejected. The sibling's
   extracted results come from different layouts and disagree (#4).
-- **Ratify nothing until #4 reports**: rejected. Supply, temperature, corners,
-  N and the stability criteria do not depend on it, and later benches need them.
+- **Ratify nothing until #4 reports**: rejected. Temperature, corners, N and
+  the stability criteria do not depend on it, and later benches need them.
+- **Ratify the supply row at 2.97 to 3.63 V**: rejected, see B1.
+- **Lower the upper endpoint now**: rejected. No source found gives the
+  permitted excursion, so any lower number would be a new design choice (#14).
 
 ## Consequences
 
@@ -113,5 +137,6 @@ the permitted edge before any upper frequency is declared supported.
 - Without a phase-noise row, an integrator gets no noise figure beyond period
   jitter, and that row is OPEN.
 - Without power-down, the block draws power whenever supplied.
+- The supply row closes through #14.
 - Open rows close through #4, #5, #7, #8, #9, #11 and sg13g2-pll#296, each with
   a new decision record. The paired lock-detector mismatch margin is #12.

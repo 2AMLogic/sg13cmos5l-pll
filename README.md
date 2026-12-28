@@ -73,7 +73,7 @@ there is no defensible number yet.
 
 | Parameter | Target | Stretch | Status |
 |---|---|---|---|
-| Supply | 3.3 V ± 10 % (2.97 to 3.63 V), `sg13_hv` devices in every internal domain | — | RATIFIED |
+| Supply | 3.3 V ± 10 % (2.97 to 3.63 V), `sg13_hv` devices in every internal domain | — | PROPOSED |
 | Temperature | −40 °C to 125 °C | — | RATIFIED |
 | Process corners | 5 MOS × 3 resistor corners, capacitors nominal plus the #6 spread where it matters | — | RATIFIED |
 | Output frequency range | OPEN | — | OPEN |

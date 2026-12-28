@@ -15,15 +15,18 @@ Every row is checked under these conditions unless the row says otherwise.
 | Condition | Value |
 |---|---|
 | Circuit | **extracted** (post-layout parasitics) whole PLL, or the extracted block the row names. A schematic result does not show a row is met |
-| Supply `VDD` | 2.97, 3.30 and 3.63 V, all supply pins together |
+| PDK | SG13CMOS5L from [IHP-Open-PDK at `f7bca326`](https://github.com/IHP-GmbH/IHP-Open-PDK/blob/f7bca32694fe3d58be0cc7d9df4b9f5db7161a14/ihp-sg13cmos5l) (`f7bca32694fe3d58be0cc7d9df4b9f5db7161a14`). Every PDK file named here is the `ihp-sg13cmos5l` path at that commit. A pin move needs a decision record |
+| Supply `VDD` | 2.97, 3.30 and 3.63 V. `VDD` is one level applied to all supply pins (including `VDD_VCO`) together. The 3.63 V points are run and reported but do not bind while the Supply row is PROPOSED (#14) |
+| Ground | all ground pins (`VSS`, `GND_VCO`) tied at 0 V |
 | Temperature | −40, 27 and 125 °C (simulation device temperature) |
 | MOS corners | `mos_tt`, `mos_ff`, `mos_ss`, `mos_fs`, `mos_sf` (`cornerMOShv.lib`) |
 | Resistor corners | `res_typ`, `res_bcs`, `res_wcs` (`cornerRES.lib`) |
-| Capacitors | `cap_typ`. The PDK has no capacitor spread; a row that depends on a capacitor applies the assumed spread from issue #6 and states it |
-| Combination | every supply × temperature × MOS × resistor point, 135 in all. A run with no result is not a pass |
+| Capacitors | `cap_typ` (`cornerCAP.lib`). The PDK has no capacitor spread; a row that depends on a capacitor applies the assumed spread from issue #6 and states it. Until #6 states it, such a row cannot be graded |
+| Combination | every supply × temperature × MOS × resistor point, 135 in all. A run with no result is not a pass. A RATIFIED row binds at the 90 points at 2.97 and 3.30 V; the 45 points at 3.63 V bind when the Supply row is ratified |
 | Statistics | device mismatch is not part of the corner set; a statistical row states its own sample plan |
 
-A frequency row means the range that **all** of these points support.
+A frequency row means the range that **all** of these points support, the
+3.63 V points included, since its row is still OPEN.
 
 A supported output frequency or reference/N combination also needs the
 divider's retimed `FB` edge to be captured on a permitted VCO edge, for each
@@ -47,7 +50,7 @@ Status is one of:
 
 | Parameter | Target | Stretch | Status | Test condition and load | Basis, or issue that closes it |
 |---|---|---|---|---|---|
-| Supply | 3.3 V ± 10 % (2.97 to 3.63 V), `sg13_hv` devices in every internal domain | — | RATIFIED | all temperatures and corners; extracted; load as per the row being checked | DR-001 B1 |
+| Supply | 3.3 V ± 10 % (2.97 to 3.63 V), `sg13_hv` devices in every internal domain | — | PROPOSED | all temperatures and corners; extracted; load as per the row being checked | DR-001 B1; upper endpoint: #14 |
 | Temperature | −40 °C to 125 °C | — | RATIFIED | all supplies and corners; extracted; load as per the row being checked | DR-001 B2 |
 | Process corners | 5 MOS × 3 resistor corners, capacitors nominal plus the #6 spread where it matters | — | RATIFIED | all supplies and temperatures; extracted; load as per the row being checked | DR-001 B3 |
 | Output frequency range | OPEN | — | OPEN | all 135 points; extracted; ≤ 50 fF external load | #4 |
@@ -63,7 +66,7 @@ Status is one of:
 | Reference spur | OPEN | — | OPEN | all 135 points; extracted; locked; ≤ 50 fF external load | #7 |
 | Supply sensitivity | OPEN | — | OPEN | all temperatures and corners; extracted; ripple and DC excursion to be stated | #8 |
 | Output duty cycle | 45 % to 55 % | — | PROPOSED | all 135 points; extracted; whole output range; ≤ 50 fF external load | DR-001 B7; measured by #7 |
-| Output levels | high ≥ 0.9 × `VDD`, low ≤ 0.1 × `VDD` into ≤ 50 fF | — | RATIFIED | all 135 points; extracted; whole output range; ≤ 50 fF external load plus the on-die divider input | DR-001 B8 |
+| Output levels | high ≥ 0.9 × `VDD`, low ≤ 0.1 × `VDD` into ≤ 50 fF | — | RATIFIED | all 135 points; extracted; whole output range; ≤ 50 fF external load plus the on-die divider input; `CLK` is driven from `VDD_VCO` / `GND_VCO` | DR-001 B8 |
 | Lock flag | OPEN. Polarity and thresholds are unsettled in the source block | — | OPEN | all 135 points; extracted | [sg13g2-pll#296](https://github.com/2AMLogic/sg13g2-pll/issues/296) |
 | Power | OPEN, to be stated at a named output frequency | — | OPEN | all 135 points; extracted; locked; all supply domains summed; ≤ 50 fF external load | #7 |
 | Area | OPEN | — | OPEN | assembled layout; no electrical condition | #9 |
@@ -84,7 +87,7 @@ Each of R-0 to R-13 in the sibling draft, as it applies here.
 | R-6 loop coverage and trim table | answered | Partial corner coverage does not count. This repo owns the trim rule (#5) and the stability proof (#6) |
 | R-7 jitter and supply-sensitivity method | adopted | Both rows stay, OPEN, method first (#8) |
 | R-8 duty cycle fails at −40 °C | answered | 45 % to 55 % is kept, not relaxed. A fault in the VCO is fixed in `sg13g2-pll` |
-| R-9 incomplete operating box | answered | "Test conditions" above; the supply endpoints are 2.97 and 3.63 V |
+| R-9 incomplete operating box | answered | "Test conditions" above; the proposed supply endpoints are 2.97 and 3.63 V (#14) |
 | R-10 rows with no measurement | answered | Levels have a target; area OPEN (#9); phase noise and standby not specified |
 | R-11 two lock-detector sizings | not applicable | This repo uses only the SG13CMOS5L cells |
 | R-12 no charge-pump mismatch limit | not applicable | A block-internal quantity. Its effects are bounded by the lock-criterion and spur rows |
