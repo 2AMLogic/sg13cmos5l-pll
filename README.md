@@ -83,7 +83,7 @@ there is no defensible number yet.
 | Band selection | OPEN. `B0`, `B1` are static inputs; the rule for setting them and the charge-pump trim is not written | — | OPEN |
 | Loop bandwidth | below one tenth of the reference frequency, at every supported setting | — | RATIFIED |
 | Phase margin | ≥ 45° at every supported setting | — | RATIFIED |
-| Lock time | OPEN. Proposed lock criterion: frequency error < 1 % and phase error < 5 % of the reference period, held for at least 20 consecutive reference cycles | — | OPEN |
+| Lock time | OPEN. Proposed lock criterion: frequency error < 1 % and phase error < 5 % of the reference period, held for at least 20 consecutive reference cycles and on every one of the final 20 cycles of the run | — | OPEN |
 | Period jitter | OPEN | — | OPEN |
 | Integrated jitter and phase noise | not specified | — | PROPOSED |
 | Reference spur | OPEN | — | OPEN |

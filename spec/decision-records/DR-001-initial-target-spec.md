@@ -22,7 +22,10 @@ there bind. The bases are:
 ([IHP Open PDK, SG13CMOS5L](https://github.com/IHP-GmbH/IHP-Open-PDK/tree/dev/ihp-sg13cmos5l)).
 ±10 % is the tolerance in [`gf180-pll` `spec/pll.md`](https://github.com/2AMLogic/gf180-pll/blob/a6bd6856353cab0d61e55ab2cd14808ca9846d32/spec/pll.md#supply-range).
 3.3 × 0.9 = 2.97 V and 3.3 × 1.1 = 3.63 V. The sibling draft prints "3.0 to
-3.6 V" for ±10 %, which is ±9.1 %, so its benches do not cover these endpoints.
+3.6 V" for ±10 %, which is ±9.1 %, so its benches run at 3.0 and 3.6 V do not
+cover these endpoints. Some did run at 2.97 and 3.63 V, for example the
+schematic divider bench
+([RECORD-007, finding 1](https://github.com/2AMLogic/sg13g2-pll/blob/ed38c2847a5e5288d55516b733421a5e5ed4a6c4/sim/sg13cmos5l-divider-max-frequency/records/RECORD-007-divider-all-code-nine-corner-brackets.md)).
 
 **B2, temperature.** −40 to 125 °C is the ambient range of
 [AEC-Q100](http://www.aecouncil.com/AECDocuments.html) Grade 1. Here it is the
@@ -73,6 +76,25 @@ flow has no direct phase-noise analysis of a free-running oscillator
 No power-down mode in the first version, a scope choice the README already
 states.
 
+**B10, lock criterion (proposed; the row is OPEN).** The error bounds, the
+20-cycle hold and the final-20-cycle condition are the sibling scorer's, as
+stated in
+[RECORD-005](https://github.com/2AMLogic/sg13g2-pll/blob/ed38c2847a5e5288d55516b733421a5e5ed4a6c4/sim/sg13cmos5l-closed-loop-real-divider/records/RECORD-005-row7-completed-amendment1-dr018-pvt-600mhz.md#the-17-unit-table).
+For #7: a run passes only if both bounds hold on every one of its final 20
+reference cycles. A trace that meets them for 20 cycles and is outside them
+anywhere in the final 20 is not locked. A trace that loses lock and re-acquires
+is timed from the start of its last unbroken in-bounds run, which must last to
+the end of the record and be at least 20 cycles long; the loss is reported.
+
+**B11, feedback capture edge (OPEN).** A divider can count exactly while its
+retimed `FB` is captured one VCO cycle late. In
+[RECORD-007, findings 1 and 3](https://github.com/2AMLogic/sg13g2-pll/blob/ed38c2847a5e5288d55516b733421a5e5ed4a6c4/sim/sg13cmos5l-divider-max-frequency/records/RECORD-007-divider-all-code-nine-corner-brackets.md)
+(schematic, 1562 MHz) all 576 code and corner units counted exactly, yet both
+`FB` polarities were captured at k+2 rather than k+1 at `mos_ss`, 27 °C. No
+permitted edge is chosen here: the sibling leaves it unruled and there is no
+extracted evidence. #4 records the edges, and a later decision record states
+the permitted edge before any upper frequency is declared supported.
+
 ## Alternatives considered
 
 - **Adopt the sibling table as written**: rejected. Its bounds are schematic,
@@ -91,5 +113,5 @@ states.
 - Without a phase-noise row, an integrator gets no noise figure beyond period
   jitter, and that row is OPEN.
 - Without power-down, the block draws power whenever supplied.
-- Open rows close through #4, #5, #7, #8, #9 and sg13g2-pll#296, each with a
-  new decision record.
+- Open rows close through #4, #5, #7, #8, #9, #11 and sg13g2-pll#296, each with
+  a new decision record. The paired lock-detector mismatch margin is #12.
