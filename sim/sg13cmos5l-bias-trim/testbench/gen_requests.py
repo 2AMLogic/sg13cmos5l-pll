@@ -10,10 +10,13 @@ Three requests, all schematic level:
 * mc      -- the same circuit under device mismatch
 * startup -- transient from all nodes at 0 V with a supply ramp, same PVT grid
 
-PDK paths are written as $PDK_ROOT/... and staged to the worker, so the run
-uses the pinned revision and OSDI objects of the submitting host.
+The PDK is reached through the git-ignored link sim/build/pdk -> $PDK_ROOT, and
+its files are staged to the worker, so the run uses the pinned revision and the
+OSDI objects of the submitting host. (A literal $PDK_ROOT/... path would be
+resolved against the worker image instead.)
 """
 import json
+import os
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -21,7 +24,7 @@ ROOT = HERE.parents[2]
 LOCK = json.loads((ROOT / "reuse.lock.json").read_text())["sources"][0]
 CP = f"../../build/reuse/{LOCK['commit']}/design/sg13cmos5l/netlist/cp.spice"
 BIAS = "../../../design/netlist/bias_trim.spice"
-NG = "$PDK_ROOT/ihp-sg13cmos5l/libs.tech/ngspice"
+NG = "../../build/pdk/ihp-sg13cmos5l/libs.tech/ngspice"
 MOS = ["tt", "ff", "ss", "sf", "fs"]
 RES = ["typ", "bcs", "wcs"]
 TEMPS = [-40, 27, 125]
@@ -129,7 +132,16 @@ def write(name, text):
     (HERE / name).write_text(text)
 
 
+def link_pdk():
+    link = ROOT / "sim" / "build" / "pdk"
+    link.parent.mkdir(parents=True, exist_ok=True)
+    if link.is_symlink():
+        link.unlink()
+    link.symlink_to(Path(os.environ["PDK_ROOT"]).resolve())
+
+
 def main():
+    link_pdk()
     grid = [bundle(m, r) for m in MOS for r in RES]
     write("tb_dc.sp", dc_deck())
     exprs = [{"name": n, "expr": e, "unit": "V" if "_vp" in n else "A"} for n, e in dc_measurements()]

@@ -3,7 +3,7 @@
  "netlist": "tb_dc.sp",
  "netlist_source": "schematic",
  "models": {
-  "lib": "$PDK_ROOT/ihp-sg13cmos5l/libs.tech/ngspice/models/cornerMOShv.lib"
+  "lib": "../../build/pdk/ihp-sg13cmos5l/libs.tech/ngspice/models/cornerMOShv.lib"
  },
  "analysis": {
   "kind": "dc",
@@ -2018,7 +2018,7 @@
     "sections": [
      "mos_tt",
      {
-      "lib": "$PDK_ROOT/ihp-sg13cmos5l/libs.tech/ngspice/models/cornerRES.lib",
+      "lib": "../../build/pdk/ihp-sg13cmos5l/libs.tech/ngspice/models/cornerRES.lib",
       "section": "res_typ"
      }
     ]
@@ -2028,7 +2028,7 @@
     "sections": [
      "mos_tt",
      {
-      "lib": "$PDK_ROOT/ihp-sg13cmos5l/libs.tech/ngspice/models/cornerRES.lib",
+      "lib": "../../build/pdk/ihp-sg13cmos5l/libs.tech/ngspice/models/cornerRES.lib",
       "section": "res_bcs"
      }
     ]
@@ -2038,7 +2038,7 @@
     "sections": [
      "mos_tt",
      {
-      "lib": "$PDK_ROOT/ihp-sg13cmos5l/libs.tech/ngspice/models/cornerRES.lib",
+      "lib": "../../build/pdk/ihp-sg13cmos5l/libs.tech/ngspice/models/cornerRES.lib",
       "section": "res_wcs"
      }
     ]
@@ -2048,7 +2048,7 @@
     "sections": [
      "mos_ff",
      {
-      "lib": "$PDK_ROOT/ihp-sg13cmos5l/libs.tech/ngspice/models/cornerRES.lib",
+      "lib": "../../build/pdk/ihp-sg13cmos5l/libs.tech/ngspice/models/cornerRES.lib",
       "section": "res_typ"
      }
     ]
@@ -2058,7 +2058,7 @@
     "sections": [
      "mos_ff",
      {
-      "lib": "$PDK_ROOT/ihp-sg13cmos5l/libs.tech/ngspice/models/cornerRES.lib",
+      "lib": "../../build/pdk/ihp-sg13cmos5l/libs.tech/ngspice/models/cornerRES.lib",
       "section": "res_bcs"
      }
     ]
@@ -2068,7 +2068,7 @@
     "sections": [
      "mos_ff",
      {
-      "lib": "$PDK_ROOT/ihp-sg13cmos5l/libs.tech/ngspice/models/cornerRES.lib",
+      "lib": "../../build/pdk/ihp-sg13cmos5l/libs.tech/ngspice/models/cornerRES.lib",
       "section": "res_wcs"
      }
     ]
@@ -2078,7 +2078,7 @@
     "sections": [
      "mos_ss",
      {
-      "lib": "$PDK_ROOT/ihp-sg13cmos5l/libs.tech/ngspice/models/cornerRES.lib",
+      "lib": "../../build/pdk/ihp-sg13cmos5l/libs.tech/ngspice/models/cornerRES.lib",
       "section": "res_typ"
      }
     ]
@@ -2088,7 +2088,7 @@
     "sections": [
      "mos_ss",
      {
-      "lib": "$PDK_ROOT/ihp-sg13cmos5l/libs.tech/ngspice/models/cornerRES.lib",
+      "lib": "../../build/pdk/ihp-sg13cmos5l/libs.tech/ngspice/models/cornerRES.lib",
       "section": "res_bcs"
      }
     ]
@@ -2098,7 +2098,7 @@
     "sections": [
      "mos_ss",
      {
-      "lib": "$PDK_ROOT/ihp-sg13cmos5l/libs.tech/ngspice/models/cornerRES.lib",
+      "lib": "../../build/pdk/ihp-sg13cmos5l/libs.tech/ngspice/models/cornerRES.lib",
       "section": "res_wcs"
      }
     ]
@@ -2108,7 +2108,7 @@
     "sections": [
      "mos_sf",
      {
-      "lib": "$PDK_ROOT/ihp-sg13cmos5l/libs.tech/ngspice/models/cornerRES.lib",
+      "lib": "../../build/pdk/ihp-sg13cmos5l/libs.tech/ngspice/models/cornerRES.lib",
       "section": "res_typ"
      }
     ]
@@ -2118,7 +2118,7 @@
     "sections": [
      "mos_sf",
      {
-      "lib": "$PDK_ROOT/ihp-sg13cmos5l/libs.tech/ngspice/models/cornerRES.lib",
+      "lib": "../../build/pdk/ihp-sg13cmos5l/libs.tech/ngspice/models/cornerRES.lib",
       "section": "res_bcs"
      }
     ]
@@ -2128,7 +2128,7 @@
     "sections": [
      "mos_sf",
      {
-      "lib": "$PDK_ROOT/ihp-sg13cmos5l/libs.tech/ngspice/models/cornerRES.lib",
+      "lib": "../../build/pdk/ihp-sg13cmos5l/libs.tech/ngspice/models/cornerRES.lib",
       "section": "res_wcs"
      }
     ]
@@ -2138,7 +2138,7 @@
     "sections": [
      "mos_fs",
      {
-      "lib": "$PDK_ROOT/ihp-sg13cmos5l/libs.tech/ngspice/models/cornerRES.lib",
+      "lib": "../../build/pdk/ihp-sg13cmos5l/libs.tech/ngspice/models/cornerRES.lib",
       "section": "res_typ"
      }
     ]
@@ -2148,7 +2148,7 @@
     "sections": [
      "mos_fs",
      {
-      "lib": "$PDK_ROOT/ihp-sg13cmos5l/libs.tech/ngspice/models/cornerRES.lib",
+      "lib": "../../build/pdk/ihp-sg13cmos5l/libs.tech/ngspice/models/cornerRES.lib",
       "section": "res_bcs"
      }
     ]
@@ -2158,7 +2158,7 @@
     "sections": [
      "mos_fs",
      {
-      "lib": "$PDK_ROOT/ihp-sg13cmos5l/libs.tech/ngspice/models/cornerRES.lib",
+      "lib": "../../build/pdk/ihp-sg13cmos5l/libs.tech/ngspice/models/cornerRES.lib",
       "section": "res_wcs"
      }
     ]
@@ -2179,10 +2179,10 @@
  },
  "options": {
   "osdi_preload": [
-   "$PDK_ROOT/ihp-sg13cmos5l/libs.tech/ngspice/osdi/psp103.osdi",
-   "$PDK_ROOT/ihp-sg13cmos5l/libs.tech/ngspice/osdi/psp103_nqs.osdi",
-   "$PDK_ROOT/ihp-sg13cmos5l/libs.tech/ngspice/osdi/r3_cmc.osdi",
-   "$PDK_ROOT/ihp-sg13cmos5l/libs.tech/ngspice/osdi/mosvar.osdi"
+   "../../build/pdk/ihp-sg13cmos5l/libs.tech/ngspice/osdi/psp103.osdi",
+   "../../build/pdk/ihp-sg13cmos5l/libs.tech/ngspice/osdi/psp103_nqs.osdi",
+   "../../build/pdk/ihp-sg13cmos5l/libs.tech/ngspice/osdi/r3_cmc.osdi",
+   "../../build/pdk/ihp-sg13cmos5l/libs.tech/ngspice/osdi/mosvar.osdi"
   ],
   "stage_model_inputs": true,
   "ngspice_init": [
