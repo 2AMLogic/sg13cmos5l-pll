@@ -927,6 +927,13 @@ def render_markdown(record: dict) -> str:
             lines.append(f"- **Retained manifest**: `{tbp['frozen_manifest']}`")
             lines.append(f"- **Retained netlist fragment**: `{tbp['frozen_netlist']}`")
 
+    if tbp.get("locked_inputs"):
+        lines += ["", "## Locked inputs"]
+        lines += [f"- `{item['path']}` from `{item['repo']}@{item['commit']}`, "
+                  f"SHA-256 `{item['sha256']}`" for item in tbp["locked_inputs"]]
+    if record.get("command"):
+        lines += ["", "## Command", f"`{record['command']}`"]
+
     lines += ["", "## Evidence"]
     lines += record.get("_evidence_lines", []) or ["- (no extension fields)"]
 

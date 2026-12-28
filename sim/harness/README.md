@@ -357,3 +357,14 @@ read `corner_id` (or the record's `deck`/`log` links) instead. Already
 recorded artifacts are not renamed or rewritten. A grid in which two points
 still share an id is rejected up front (`run` exits 2; `run_grid` raises
 `corners.DuplicateArtifactError`) before any worker starts.
+
+## This repo's extensions (SG13CMOS5L)
+
+- `corners.py` / `pdk.py`: three device families, each read from its own `.lib`
+  file (`model_lib`, `res_lib`, `cap_lib` in `sim/pdk.json`).
+- `runner.py`: `pre_osdi` for every library in `osdi`; a missing one is an error
+  and an ngspice `Unknown model type ... ignored` warning fails the point.
+- `reuse.py` and the `locked_inputs` manifest key: netlists pinned by
+  `reuse.lock.json` are hash-verified, frozen and included ahead of the fragment.
+
+See [../README.md](../README.md) for pins and commands.

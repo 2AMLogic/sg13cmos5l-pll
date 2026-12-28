@@ -54,6 +54,7 @@ from __future__ import annotations
 import argparse
 import datetime as _dt
 import difflib
+import shlex
 import sys
 import tempfile
 from pathlib import Path
@@ -61,6 +62,8 @@ from pathlib import Path
 from . import HARNESS_VERSION
 from . import toolchain as toolchain_mod
 from .corners import (
+    CORNERS,
+    FAMILIES,
     Corner,
     CornerSelectionError,
     DuplicateArtifactError,
@@ -115,6 +118,40 @@ def _resolve_pdk() -> Pdk | None:
     except (PdkNotFound, PdkConfigError) as exc:
         print(str(exc), file=sys.stderr)
         return None
+
+
+def _pdk_inputs_ok(pdk: Pdk) -> bool:
+    """Do all registered corners' library sections and every OSDI library exist?
+
+    Checked before any workspace, record or simulator launch."""
+    problems: list[str] = []
+    for index, family in enumerate(FAMILIES):
+        try:
+            lib = pdk.lib_for(family)
+            defined = {
+                words[1].lower()
+                for words in (line.split() for line in
+                              lib.read_text(errors="replace").splitlines())
+                if len(words) == 2 and words[0].lower() == ".lib"
+            }
+        except PdkConfigError as exc:
+            problems.append(str(exc))
+            continue
+        except OSError as exc:
+            problems.append(f"{family} corner library {lib} cannot be read: {exc.strerror}")
+            continue
+        for section in sorted({c.sections[index] for c in CORNERS.values()}):
+            if section.lower() not in defined:
+                problems.append(f"section {section!r} is not defined in {lib}")
+    try:
+        problems += [f"required OSDI file missing: {path}" for path in pdk.missing_osdi()]
+    except PdkConfigError as exc:
+        problems.append(str(exc))
+    if problems:
+        print("error: the resolved PDK cannot supply this run's decks:\n  - "
+              + "\n  - ".join(problems), file=sys.stderr)
+        return False
+    return True
 
 
 def _select_corners(args: argparse.Namespace, tb) -> list[Corner] | None:
@@ -277,7 +314,7 @@ def cmd_run(args: argparse.Namespace) -> int:
         return 2
 
     pdk = _resolve_pdk()
-    if pdk is None:
+    if pdk is None or not _pdk_inputs_ok(pdk):
         return 1
 
     pre = _toolchain_preflight(pdk, args.allow_toolchain_drift)
@@ -376,6 +413,9 @@ def _simulate_and_record(
     results = run_grid(
         tb, pdk, points, workdir, jobs=args.jobs, log_dir=log_dir, num_threads=args.num_threads
     )
+    for result in results:
+        if result.status != "ok":
+            print(f"FAIL: {result.point.corner_id}: {result.message}", file=sys.stderr)
 
     if record_id is None:
         # Disposable run: the same shared analysis the record builder runs
@@ -397,6 +437,7 @@ def _simulate_and_record(
         supersedes=args.supersedes or "", subset_reason=getattr(args, "subset_reason", ""),
         git=git, toolchain=tc_summary, evidence_dir=log_dir, raw_evidence=raw_evidence,
     )
+    record["command"] = getattr(args, "command_line", "")
     # The record already carries the run's one analysis (build_record ran
     # it); print its failures and reconciliation so the terminal output,
     # exit status and saved evidence cannot disagree.
@@ -493,7 +534,7 @@ def cmd_selftest(args: argparse.Namespace) -> int:
         return 2
 
     pdk = _resolve_pdk()
-    if pdk is None:
+    if pdk is None or not _pdk_inputs_ok(pdk):
         return 1
 
     # Same pin preflight as `run`, before any workspace or grid launch.
@@ -515,8 +556,10 @@ def cmd_selftest(args: argparse.Namespace) -> int:
         return 1
     if not _freeze_inputs(tb, workdir / FROZEN_DIRNAME):
         return 1
-    normal_results = run_grid(tb, pdk, normal_points, workdir / "normal", jobs=args.jobs)
-    sabotaged_results = run_grid(tb, pdk, sabotaged_points, workdir / "sabotaged", jobs=args.jobs)
+    normal_results = run_grid(tb, pdk, normal_points, workdir / "normal", jobs=args.jobs,
+                              num_threads=1)
+    sabotaged_results = run_grid(tb, pdk, sabotaged_points, workdir / "sabotaged", jobs=args.jobs,
+                              num_threads=1)
 
     measure_names = list(tb.measure)
     # Simulator failure is not a collapsed sensitivity: both grids must be
@@ -593,7 +636,10 @@ def build_parser() -> argparse.ArgumentParser:
                        help="comma-separated corner or corner-set names; overrides the "
                             "manifest's 'corners' (default: the manifest's selection)")
     p_run.add_argument("--jobs", type=_int_at_least(1), default=1)
-    p_run.add_argument("--num-threads", type=_int_at_least(0), default=0)
+    p_run.add_argument("--num-threads", type=_int_at_least(0), default=1,
+                       help="ngspice threads per point (default 1: OpenMP contention on a "
+                            "loaded host slows these small circuits by orders of magnitude; "
+                            "0 leaves ngspice's default)")
     p_run.add_argument("--workdir", default="",
                        help="parent directory for this run's own scratch workspace "
                             "(default: sim/<slug>/_build/)")
@@ -629,7 +675,9 @@ def build_parser() -> argparse.ArgumentParser:
 
 def main(argv: list[str] | None = None) -> int:
     parser = build_parser()
+    argv = list(sys.argv[1:] if argv is None else argv)
     args = parser.parse_args(argv)
+    args.command_line = shlex.join(["python3", "-m", "sim.harness.cli", *argv])
     return args.func(args)
 
 
