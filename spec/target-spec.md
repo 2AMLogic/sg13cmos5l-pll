@@ -1,6 +1,6 @@
 # Target specification — sg13cmos5l-pll
 
-- **Status**: proposed
+- **Status**: partially ratified: only rows marked RATIFIED below bind
 - **Decision record**: [DR-001](decision-records/DR-001-initial-target-spec.md)
 - **Sibling draft read**: [`sg13g2-pll` `spec/target-spec.md` at `ed38c284`](https://github.com/2AMLogic/sg13g2-pll/blob/ed38c2847a5e5288d55516b733421a5e5ed4a6c4/spec/target-spec.md)
   (marked DRAFT there)
@@ -36,23 +36,23 @@ Status is one of:
 
 | Parameter | Target | Stretch | Status | Test condition and load | Basis, or issue that closes it |
 |---|---|---|---|---|---|
-| Supply | 3.3 V ± 10 % (2.97 to 3.63 V), `sg13_hv` devices in every internal domain | — | PROPOSED | all temperatures and corners; extracted; load as per the row being checked | DR-001 B1 |
-| Temperature | −40 °C to 125 °C | — | PROPOSED | all supplies and corners; extracted; load as per the row being checked | DR-001 B2 |
-| Process corners | 5 MOS × 3 resistor corners, capacitors nominal plus the #6 spread where it matters | — | PROPOSED | all supplies and temperatures; extracted; load as per the row being checked | DR-001 B3 |
+| Supply | 3.3 V ± 10 % (2.97 to 3.63 V), `sg13_hv` devices in every internal domain | — | RATIFIED | all temperatures and corners; extracted; load as per the row being checked | DR-001 B1 |
+| Temperature | −40 °C to 125 °C | — | RATIFIED | all supplies and corners; extracted; load as per the row being checked | DR-001 B2 |
+| Process corners | 5 MOS × 3 resistor corners, capacitors nominal plus the #6 spread where it matters | — | RATIFIED | all supplies and temperatures; extracted; load as per the row being checked | DR-001 B3 |
 | Output frequency range | OPEN | — | OPEN | all 135 points; extracted; ≤ 50 fF external load | #4 |
 | Reference frequency | OPEN | — | OPEN | all 135 points; extracted; loop closed, N = 64 to 127 | #4 |
 | Reference input signal | CMOS square wave, rising-edge triggered, 30 % to 70 % duty; input high and low levels OPEN | — | PROPOSED | all 135 points; extracted; driven at `REF` | DR-001 B4; levels: #7 |
-| Multiplication ratio N | 64 to 127, every integer | — | PROPOSED | all 135 points; extracted; at each output frequency in the supported range | DR-001 B5 |
+| Multiplication ratio N | 64 to 127, every integer | — | RATIFIED | all 135 points; extracted; at each output frequency in the supported range | DR-001 B5 |
 | Band selection | OPEN. `B0`, `B1` are static inputs; the rule for setting them and the charge-pump trim is not written | — | OPEN | all 135 points; extracted | #5 (rule), #4 (frequency per band) |
-| Loop bandwidth | below one tenth of the reference frequency, at every supported setting | — | PROPOSED | all 135 points with the #6 capacitor spread; extracted loop filter; charge-pump output connected | DR-001 B6 |
-| Phase margin | ≥ 45° at every supported setting | — | PROPOSED | all 135 points with the #6 capacitor spread; extracted loop filter; charge-pump output connected | DR-001 B6 |
+| Loop bandwidth | below one tenth of the reference frequency, at every supported setting | — | RATIFIED | all 135 points with the #6 capacitor spread; extracted loop filter; charge-pump output connected | DR-001 B6 |
+| Phase margin | ≥ 45° at every supported setting | — | RATIFIED | all 135 points with the #6 capacitor spread; extracted loop filter; charge-pump output connected | DR-001 B6 |
 | Lock time | OPEN. Proposed lock criterion: frequency error < 1 % and phase error < 5 % of the reference period, held for at least 20 consecutive reference cycles | — | OPEN | all 135 points; extracted; cold start; ≤ 50 fF external load | #7 |
 | Period jitter | OPEN | — | OPEN | all 135 points; extracted; locked; ≤ 50 fF external load; supply ripple to be stated | #8 |
 | Integrated jitter and phase noise | not specified | — | PROPOSED | none | DR-001 B9 |
 | Reference spur | OPEN | — | OPEN | all 135 points; extracted; locked; ≤ 50 fF external load | #7 |
 | Supply sensitivity | OPEN | — | OPEN | all temperatures and corners; extracted; ripple and DC excursion to be stated | #8 |
 | Output duty cycle | 45 % to 55 % | — | PROPOSED | all 135 points; extracted; whole output range; ≤ 50 fF external load | DR-001 B7; measured by #7 |
-| Output levels | high ≥ 0.9 × `VDD`, low ≤ 0.1 × `VDD` into ≤ 50 fF | — | PROPOSED | all 135 points; extracted; whole output range; ≤ 50 fF external load plus the on-die divider input | DR-001 B8 |
+| Output levels | high ≥ 0.9 × `VDD`, low ≤ 0.1 × `VDD` into ≤ 50 fF | — | RATIFIED | all 135 points; extracted; whole output range; ≤ 50 fF external load plus the on-die divider input | DR-001 B8 |
 | Lock flag | OPEN. Polarity and thresholds are unsettled in the source block | — | OPEN | all 135 points; extracted | [sg13g2-pll#296](https://github.com/2AMLogic/sg13g2-pll/issues/296) |
 | Power | OPEN, to be stated at a named output frequency | — | OPEN | all 135 points; extracted; locked; all supply domains summed; ≤ 50 fF external load | #7 |
 | Area | OPEN | — | OPEN | assembled layout; no electrical condition | #9 |

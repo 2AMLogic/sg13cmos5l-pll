@@ -1,6 +1,6 @@
 # DR-001: first target specification for the whole PLL
 
-- **Status**: proposed
+- **Status**: ratified for the rows marked RATIFIED in `../target-spec.md`; proposed for the rest
 - **Date**: 2026-12-28
 - **Decided by**: Builder agent, issue #1
 
