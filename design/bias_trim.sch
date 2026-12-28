@@ -5,30 +5,30 @@ K {}
 V {}
 S {}
 E {}
-C {sg13cmos5l_pr/rppd.sym} 0 0 0 0 {name=RN model=rppd body=VSS spiceprefix=X w=1u l=96u m=1 b=0}
+C {sg13cmos5l_pr/rppd.sym} 0 0 0 0 {name=RN model=rppd body=VSS spiceprefix=X w=1u l=72u m=1 b=0}
 C {lab_pin.sym} 0 -30 0 0 {name=l1 lab=IREF}
 C {lab_pin.sym} 0 30 0 0 {name=l2 lab=vg}
-C {sg13cmos5l_pr/sg13_hv_nmos.sym} 300 0 0 0 {name=MNRC model=sg13_hv_nmos w=2u l=1u ng=1 m=40 spiceprefix=X}
+C {sg13cmos5l_pr/sg13_hv_nmos.sym} 300 0 0 0 {name=MNRC model=sg13_hv_nmos w=4u l=1u ng=1 m=40 spiceprefix=X}
 C {lab_pin.sym} 320 -30 0 0 {name=l3 lab=vg}
 C {lab_pin.sym} 280 0 0 0 {name=l4 lab=IREF}
 C {lab_pin.sym} 320 30 0 0 {name=l5 lab=nrx}
 C {lab_pin.sym} 320 0 0 0 {name=l6 lab=VSS}
-C {sg13cmos5l_pr/sg13_hv_nmos.sym} 600 0 0 0 {name=MNRS model=sg13_hv_nmos w=1u l=8u ng=1 m=40 spiceprefix=X}
+C {sg13cmos5l_pr/sg13_hv_nmos.sym} 600 0 0 0 {name=MNRS model=sg13_hv_nmos w=2u l=8u ng=1 m=40 spiceprefix=X}
 C {lab_pin.sym} 620 -30 0 0 {name=l7 lab=nrx}
 C {lab_pin.sym} 580 0 0 0 {name=l8 lab=vg}
 C {lab_pin.sym} 620 30 0 0 {name=l9 lab=VSS}
 C {lab_pin.sym} 620 0 0 0 {name=l10 lab=VSS}
-C {sg13cmos5l_pr/sg13_hv_nmos.sym} 900 0 0 0 {name=MPBC model=sg13_hv_nmos w=2u l=1u ng=1 m=40 spiceprefix=X}
+C {sg13cmos5l_pr/sg13_hv_nmos.sym} 900 0 0 0 {name=MPBC model=sg13_hv_nmos w=4u l=1u ng=1 m=40 spiceprefix=X}
 C {lab_pin.sym} 920 -30 0 0 {name=l11 lab=vcp}
 C {lab_pin.sym} 880 0 0 0 {name=l12 lab=IREF}
 C {lab_pin.sym} 920 30 0 0 {name=l13 lab=pbx}
 C {lab_pin.sym} 920 0 0 0 {name=l14 lab=VSS}
-C {sg13cmos5l_pr/sg13_hv_nmos.sym} 1200 0 0 0 {name=MPBS model=sg13_hv_nmos w=1u l=8u ng=1 m=40 spiceprefix=X}
+C {sg13cmos5l_pr/sg13_hv_nmos.sym} 1200 0 0 0 {name=MPBS model=sg13_hv_nmos w=2u l=8u ng=1 m=40 spiceprefix=X}
 C {lab_pin.sym} 1220 -30 0 0 {name=l15 lab=pbx}
 C {lab_pin.sym} 1180 0 0 0 {name=l16 lab=vg}
 C {lab_pin.sym} 1220 30 0 0 {name=l17 lab=VSS}
 C {lab_pin.sym} 1220 0 0 0 {name=l18 lab=VSS}
-C {sg13cmos5l_pr/rppd.sym} 1500 0 0 0 {name=RP model=rppd body=VSS spiceprefix=X w=1u l=96u m=1 b=0}
+C {sg13cmos5l_pr/rppd.sym} 1500 0 0 0 {name=RP model=rppd body=VSS spiceprefix=X w=1u l=72u m=1 b=0}
 C {lab_pin.sym} 1500 -30 0 0 {name=l19 lab=vbp}
 C {lab_pin.sym} 1500 30 0 0 {name=l20 lab=vcp}
 C {sg13cmos5l_pr/sg13_hv_pmos.sym} 1800 0 0 0 {name=MPRS model=sg13_hv_pmos w=4u l=8u ng=1 m=40 spiceprefix=X}
@@ -314,22 +314,22 @@ C {lab_pin.sym} 20 1830 0 0 {name=l245 lab=gp7}
 C {lab_pin.sym} -20 1800 0 0 {name=l246 lab=t7}
 C {lab_pin.sym} 20 1770 0 0 {name=l247 lab=VDD}
 C {lab_pin.sym} 20 1800 0 0 {name=l248 lab=VDD}
-C {sg13cmos5l_pr/sg13_hv_nmos.sym} 300 1800 0 0 {name=MIBPC0 model=sg13_hv_nmos w=2u l=1u ng=1 m=10 spiceprefix=X}
+C {sg13cmos5l_pr/sg13_hv_nmos.sym} 300 1800 0 0 {name=MIBPC0 model=sg13_hv_nmos w=4u l=1u ng=1 m=10 spiceprefix=X}
 C {lab_pin.sym} 320 1770 0 0 {name=l249 lab=IBP}
 C {lab_pin.sym} 280 1800 0 0 {name=l250 lab=IREF}
 C {lab_pin.sym} 320 1830 0 0 {name=l251 lab=ibpx0}
 C {lab_pin.sym} 320 1800 0 0 {name=l252 lab=VSS}
-C {sg13cmos5l_pr/sg13_hv_nmos.sym} 600 1800 0 0 {name=MIBPS0 model=sg13_hv_nmos w=1u l=8u ng=1 m=10 spiceprefix=X}
+C {sg13cmos5l_pr/sg13_hv_nmos.sym} 600 1800 0 0 {name=MIBPS0 model=sg13_hv_nmos w=2u l=8u ng=1 m=10 spiceprefix=X}
 C {lab_pin.sym} 620 1770 0 0 {name=l253 lab=ibpx0}
 C {lab_pin.sym} 580 1800 0 0 {name=l254 lab=vg}
 C {lab_pin.sym} 620 1830 0 0 {name=l255 lab=VSS}
 C {lab_pin.sym} 620 1800 0 0 {name=l256 lab=VSS}
-C {sg13cmos5l_pr/sg13_hv_nmos.sym} 900 1800 0 0 {name=MICPC0 model=sg13_hv_nmos w=2u l=1u ng=1 m=10 spiceprefix=X}
+C {sg13cmos5l_pr/sg13_hv_nmos.sym} 900 1800 0 0 {name=MICPC0 model=sg13_hv_nmos w=4u l=1u ng=1 m=10 spiceprefix=X}
 C {lab_pin.sym} 920 1770 0 0 {name=l257 lab=ICP}
 C {lab_pin.sym} 880 1800 0 0 {name=l258 lab=IREF}
 C {lab_pin.sym} 920 1830 0 0 {name=l259 lab=icpx0}
 C {lab_pin.sym} 920 1800 0 0 {name=l260 lab=VSS}
-C {sg13cmos5l_pr/sg13_hv_nmos.sym} 1200 1800 0 0 {name=MICPS0 model=sg13_hv_nmos w=1u l=8u ng=1 m=10 spiceprefix=X}
+C {sg13cmos5l_pr/sg13_hv_nmos.sym} 1200 1800 0 0 {name=MICPS0 model=sg13_hv_nmos w=2u l=8u ng=1 m=10 spiceprefix=X}
 C {lab_pin.sym} 1220 1770 0 0 {name=l261 lab=icpx0}
 C {lab_pin.sym} 1180 1800 0 0 {name=l262 lab=vg}
 C {lab_pin.sym} 1220 1830 0 0 {name=l263 lab=VSS}
@@ -354,22 +354,22 @@ C {lab_pin.sym} 2420 1830 0 0 {name=l277 lab=ICN}
 C {lab_pin.sym} 2380 1800 0 0 {name=l278 lab=vcp}
 C {lab_pin.sym} 2420 1770 0 0 {name=l279 lab=icnx0}
 C {lab_pin.sym} 2420 1800 0 0 {name=l280 lab=VDD}
-C {sg13cmos5l_pr/sg13_hv_nmos.sym} 2700 1800 0 0 {name=MIBPC1 model=sg13_hv_nmos w=2u l=1u ng=1 m=5 spiceprefix=X}
+C {sg13cmos5l_pr/sg13_hv_nmos.sym} 2700 1800 0 0 {name=MIBPC1 model=sg13_hv_nmos w=4u l=1u ng=1 m=5 spiceprefix=X}
 C {lab_pin.sym} 2720 1770 0 0 {name=l281 lab=IBP}
 C {lab_pin.sym} 2680 1800 0 0 {name=l282 lab=gn1}
 C {lab_pin.sym} 2720 1830 0 0 {name=l283 lab=ibpx1}
 C {lab_pin.sym} 2720 1800 0 0 {name=l284 lab=VSS}
-C {sg13cmos5l_pr/sg13_hv_nmos.sym} 0 2100 0 0 {name=MIBPS1 model=sg13_hv_nmos w=1u l=8u ng=1 m=5 spiceprefix=X}
+C {sg13cmos5l_pr/sg13_hv_nmos.sym} 0 2100 0 0 {name=MIBPS1 model=sg13_hv_nmos w=2u l=8u ng=1 m=5 spiceprefix=X}
 C {lab_pin.sym} 20 2070 0 0 {name=l285 lab=ibpx1}
 C {lab_pin.sym} -20 2100 0 0 {name=l286 lab=vg}
 C {lab_pin.sym} 20 2130 0 0 {name=l287 lab=VSS}
 C {lab_pin.sym} 20 2100 0 0 {name=l288 lab=VSS}
-C {sg13cmos5l_pr/sg13_hv_nmos.sym} 300 2100 0 0 {name=MICPC1 model=sg13_hv_nmos w=2u l=1u ng=1 m=5 spiceprefix=X}
+C {sg13cmos5l_pr/sg13_hv_nmos.sym} 300 2100 0 0 {name=MICPC1 model=sg13_hv_nmos w=4u l=1u ng=1 m=5 spiceprefix=X}
 C {lab_pin.sym} 320 2070 0 0 {name=l289 lab=ICP}
 C {lab_pin.sym} 280 2100 0 0 {name=l290 lab=gn1}
 C {lab_pin.sym} 320 2130 0 0 {name=l291 lab=icpx1}
 C {lab_pin.sym} 320 2100 0 0 {name=l292 lab=VSS}
-C {sg13cmos5l_pr/sg13_hv_nmos.sym} 600 2100 0 0 {name=MICPS1 model=sg13_hv_nmos w=1u l=8u ng=1 m=5 spiceprefix=X}
+C {sg13cmos5l_pr/sg13_hv_nmos.sym} 600 2100 0 0 {name=MICPS1 model=sg13_hv_nmos w=2u l=8u ng=1 m=5 spiceprefix=X}
 C {lab_pin.sym} 620 2070 0 0 {name=l293 lab=icpx1}
 C {lab_pin.sym} 580 2100 0 0 {name=l294 lab=vg}
 C {lab_pin.sym} 620 2130 0 0 {name=l295 lab=VSS}
@@ -394,22 +394,22 @@ C {lab_pin.sym} 1820 2130 0 0 {name=l309 lab=ICN}
 C {lab_pin.sym} 1780 2100 0 0 {name=l310 lab=gp1}
 C {lab_pin.sym} 1820 2070 0 0 {name=l311 lab=icnx1}
 C {lab_pin.sym} 1820 2100 0 0 {name=l312 lab=VDD}
-C {sg13cmos5l_pr/sg13_hv_nmos.sym} 2100 2100 0 0 {name=MIBPC2 model=sg13_hv_nmos w=2u l=1u ng=1 m=5 spiceprefix=X}
+C {sg13cmos5l_pr/sg13_hv_nmos.sym} 2100 2100 0 0 {name=MIBPC2 model=sg13_hv_nmos w=4u l=1u ng=1 m=5 spiceprefix=X}
 C {lab_pin.sym} 2120 2070 0 0 {name=l313 lab=IBP}
 C {lab_pin.sym} 2080 2100 0 0 {name=l314 lab=gn2}
 C {lab_pin.sym} 2120 2130 0 0 {name=l315 lab=ibpx2}
 C {lab_pin.sym} 2120 2100 0 0 {name=l316 lab=VSS}
-C {sg13cmos5l_pr/sg13_hv_nmos.sym} 2400 2100 0 0 {name=MIBPS2 model=sg13_hv_nmos w=1u l=8u ng=1 m=5 spiceprefix=X}
+C {sg13cmos5l_pr/sg13_hv_nmos.sym} 2400 2100 0 0 {name=MIBPS2 model=sg13_hv_nmos w=2u l=8u ng=1 m=5 spiceprefix=X}
 C {lab_pin.sym} 2420 2070 0 0 {name=l317 lab=ibpx2}
 C {lab_pin.sym} 2380 2100 0 0 {name=l318 lab=vg}
 C {lab_pin.sym} 2420 2130 0 0 {name=l319 lab=VSS}
 C {lab_pin.sym} 2420 2100 0 0 {name=l320 lab=VSS}
-C {sg13cmos5l_pr/sg13_hv_nmos.sym} 2700 2100 0 0 {name=MICPC2 model=sg13_hv_nmos w=2u l=1u ng=1 m=5 spiceprefix=X}
+C {sg13cmos5l_pr/sg13_hv_nmos.sym} 2700 2100 0 0 {name=MICPC2 model=sg13_hv_nmos w=4u l=1u ng=1 m=5 spiceprefix=X}
 C {lab_pin.sym} 2720 2070 0 0 {name=l321 lab=ICP}
 C {lab_pin.sym} 2680 2100 0 0 {name=l322 lab=gn2}
 C {lab_pin.sym} 2720 2130 0 0 {name=l323 lab=icpx2}
 C {lab_pin.sym} 2720 2100 0 0 {name=l324 lab=VSS}
-C {sg13cmos5l_pr/sg13_hv_nmos.sym} 0 2400 0 0 {name=MICPS2 model=sg13_hv_nmos w=1u l=8u ng=1 m=5 spiceprefix=X}
+C {sg13cmos5l_pr/sg13_hv_nmos.sym} 0 2400 0 0 {name=MICPS2 model=sg13_hv_nmos w=2u l=8u ng=1 m=5 spiceprefix=X}
 C {lab_pin.sym} 20 2370 0 0 {name=l325 lab=icpx2}
 C {lab_pin.sym} -20 2400 0 0 {name=l326 lab=vg}
 C {lab_pin.sym} 20 2430 0 0 {name=l327 lab=VSS}
@@ -434,22 +434,22 @@ C {lab_pin.sym} 1220 2430 0 0 {name=l341 lab=ICN}
 C {lab_pin.sym} 1180 2400 0 0 {name=l342 lab=gp2}
 C {lab_pin.sym} 1220 2370 0 0 {name=l343 lab=icnx2}
 C {lab_pin.sym} 1220 2400 0 0 {name=l344 lab=VDD}
-C {sg13cmos5l_pr/sg13_hv_nmos.sym} 1500 2400 0 0 {name=MIBPC3 model=sg13_hv_nmos w=2u l=1u ng=1 m=20 spiceprefix=X}
+C {sg13cmos5l_pr/sg13_hv_nmos.sym} 1500 2400 0 0 {name=MIBPC3 model=sg13_hv_nmos w=4u l=1u ng=1 m=20 spiceprefix=X}
 C {lab_pin.sym} 1520 2370 0 0 {name=l345 lab=IBP}
 C {lab_pin.sym} 1480 2400 0 0 {name=l346 lab=gn3}
 C {lab_pin.sym} 1520 2430 0 0 {name=l347 lab=ibpx3}
 C {lab_pin.sym} 1520 2400 0 0 {name=l348 lab=VSS}
-C {sg13cmos5l_pr/sg13_hv_nmos.sym} 1800 2400 0 0 {name=MIBPS3 model=sg13_hv_nmos w=1u l=8u ng=1 m=20 spiceprefix=X}
+C {sg13cmos5l_pr/sg13_hv_nmos.sym} 1800 2400 0 0 {name=MIBPS3 model=sg13_hv_nmos w=2u l=8u ng=1 m=20 spiceprefix=X}
 C {lab_pin.sym} 1820 2370 0 0 {name=l349 lab=ibpx3}
 C {lab_pin.sym} 1780 2400 0 0 {name=l350 lab=vg}
 C {lab_pin.sym} 1820 2430 0 0 {name=l351 lab=VSS}
 C {lab_pin.sym} 1820 2400 0 0 {name=l352 lab=VSS}
-C {sg13cmos5l_pr/sg13_hv_nmos.sym} 2100 2400 0 0 {name=MICPC3 model=sg13_hv_nmos w=2u l=1u ng=1 m=20 spiceprefix=X}
+C {sg13cmos5l_pr/sg13_hv_nmos.sym} 2100 2400 0 0 {name=MICPC3 model=sg13_hv_nmos w=4u l=1u ng=1 m=20 spiceprefix=X}
 C {lab_pin.sym} 2120 2370 0 0 {name=l353 lab=ICP}
 C {lab_pin.sym} 2080 2400 0 0 {name=l354 lab=gn3}
 C {lab_pin.sym} 2120 2430 0 0 {name=l355 lab=icpx3}
 C {lab_pin.sym} 2120 2400 0 0 {name=l356 lab=VSS}
-C {sg13cmos5l_pr/sg13_hv_nmos.sym} 2400 2400 0 0 {name=MICPS3 model=sg13_hv_nmos w=1u l=8u ng=1 m=20 spiceprefix=X}
+C {sg13cmos5l_pr/sg13_hv_nmos.sym} 2400 2400 0 0 {name=MICPS3 model=sg13_hv_nmos w=2u l=8u ng=1 m=20 spiceprefix=X}
 C {lab_pin.sym} 2420 2370 0 0 {name=l357 lab=icpx3}
 C {lab_pin.sym} 2380 2400 0 0 {name=l358 lab=vg}
 C {lab_pin.sym} 2420 2430 0 0 {name=l359 lab=VSS}
@@ -474,22 +474,22 @@ C {lab_pin.sym} 620 2730 0 0 {name=l373 lab=ICN}
 C {lab_pin.sym} 580 2700 0 0 {name=l374 lab=gp3}
 C {lab_pin.sym} 620 2670 0 0 {name=l375 lab=icnx3}
 C {lab_pin.sym} 620 2700 0 0 {name=l376 lab=VDD}
-C {sg13cmos5l_pr/sg13_hv_nmos.sym} 900 2700 0 0 {name=MIBPC4 model=sg13_hv_nmos w=2u l=1u ng=1 m=4 spiceprefix=X}
+C {sg13cmos5l_pr/sg13_hv_nmos.sym} 900 2700 0 0 {name=MIBPC4 model=sg13_hv_nmos w=4u l=1u ng=1 m=4 spiceprefix=X}
 C {lab_pin.sym} 920 2670 0 0 {name=l377 lab=IBP}
 C {lab_pin.sym} 880 2700 0 0 {name=l378 lab=gn4}
 C {lab_pin.sym} 920 2730 0 0 {name=l379 lab=ibpx4}
 C {lab_pin.sym} 920 2700 0 0 {name=l380 lab=VSS}
-C {sg13cmos5l_pr/sg13_hv_nmos.sym} 1200 2700 0 0 {name=MIBPS4 model=sg13_hv_nmos w=1u l=8u ng=1 m=4 spiceprefix=X}
+C {sg13cmos5l_pr/sg13_hv_nmos.sym} 1200 2700 0 0 {name=MIBPS4 model=sg13_hv_nmos w=2u l=8u ng=1 m=4 spiceprefix=X}
 C {lab_pin.sym} 1220 2670 0 0 {name=l381 lab=ibpx4}
 C {lab_pin.sym} 1180 2700 0 0 {name=l382 lab=vg}
 C {lab_pin.sym} 1220 2730 0 0 {name=l383 lab=VSS}
 C {lab_pin.sym} 1220 2700 0 0 {name=l384 lab=VSS}
-C {sg13cmos5l_pr/sg13_hv_nmos.sym} 1500 2700 0 0 {name=MICPC4 model=sg13_hv_nmos w=2u l=1u ng=1 m=4 spiceprefix=X}
+C {sg13cmos5l_pr/sg13_hv_nmos.sym} 1500 2700 0 0 {name=MICPC4 model=sg13_hv_nmos w=4u l=1u ng=1 m=4 spiceprefix=X}
 C {lab_pin.sym} 1520 2670 0 0 {name=l385 lab=ICP}
 C {lab_pin.sym} 1480 2700 0 0 {name=l386 lab=gn4}
 C {lab_pin.sym} 1520 2730 0 0 {name=l387 lab=icpx4}
 C {lab_pin.sym} 1520 2700 0 0 {name=l388 lab=VSS}
-C {sg13cmos5l_pr/sg13_hv_nmos.sym} 1800 2700 0 0 {name=MICPS4 model=sg13_hv_nmos w=1u l=8u ng=1 m=4 spiceprefix=X}
+C {sg13cmos5l_pr/sg13_hv_nmos.sym} 1800 2700 0 0 {name=MICPS4 model=sg13_hv_nmos w=2u l=8u ng=1 m=4 spiceprefix=X}
 C {lab_pin.sym} 1820 2670 0 0 {name=l389 lab=icpx4}
 C {lab_pin.sym} 1780 2700 0 0 {name=l390 lab=vg}
 C {lab_pin.sym} 1820 2730 0 0 {name=l391 lab=VSS}
@@ -514,22 +514,22 @@ C {lab_pin.sym} 20 3030 0 0 {name=l405 lab=ICN}
 C {lab_pin.sym} -20 3000 0 0 {name=l406 lab=gp4}
 C {lab_pin.sym} 20 2970 0 0 {name=l407 lab=icnx4}
 C {lab_pin.sym} 20 3000 0 0 {name=l408 lab=VDD}
-C {sg13cmos5l_pr/sg13_hv_nmos.sym} 300 3000 0 0 {name=MIBPC5 model=sg13_hv_nmos w=2u l=1u ng=1 m=36 spiceprefix=X}
+C {sg13cmos5l_pr/sg13_hv_nmos.sym} 300 3000 0 0 {name=MIBPC5 model=sg13_hv_nmos w=4u l=1u ng=1 m=36 spiceprefix=X}
 C {lab_pin.sym} 320 2970 0 0 {name=l409 lab=IBP}
 C {lab_pin.sym} 280 3000 0 0 {name=l410 lab=gn5}
 C {lab_pin.sym} 320 3030 0 0 {name=l411 lab=ibpx5}
 C {lab_pin.sym} 320 3000 0 0 {name=l412 lab=VSS}
-C {sg13cmos5l_pr/sg13_hv_nmos.sym} 600 3000 0 0 {name=MIBPS5 model=sg13_hv_nmos w=1u l=8u ng=1 m=36 spiceprefix=X}
+C {sg13cmos5l_pr/sg13_hv_nmos.sym} 600 3000 0 0 {name=MIBPS5 model=sg13_hv_nmos w=2u l=8u ng=1 m=36 spiceprefix=X}
 C {lab_pin.sym} 620 2970 0 0 {name=l413 lab=ibpx5}
 C {lab_pin.sym} 580 3000 0 0 {name=l414 lab=vg}
 C {lab_pin.sym} 620 3030 0 0 {name=l415 lab=VSS}
 C {lab_pin.sym} 620 3000 0 0 {name=l416 lab=VSS}
-C {sg13cmos5l_pr/sg13_hv_nmos.sym} 900 3000 0 0 {name=MICPC5 model=sg13_hv_nmos w=2u l=1u ng=1 m=36 spiceprefix=X}
+C {sg13cmos5l_pr/sg13_hv_nmos.sym} 900 3000 0 0 {name=MICPC5 model=sg13_hv_nmos w=4u l=1u ng=1 m=36 spiceprefix=X}
 C {lab_pin.sym} 920 2970 0 0 {name=l417 lab=ICP}
 C {lab_pin.sym} 880 3000 0 0 {name=l418 lab=gn5}
 C {lab_pin.sym} 920 3030 0 0 {name=l419 lab=icpx5}
 C {lab_pin.sym} 920 3000 0 0 {name=l420 lab=VSS}
-C {sg13cmos5l_pr/sg13_hv_nmos.sym} 1200 3000 0 0 {name=MICPS5 model=sg13_hv_nmos w=1u l=8u ng=1 m=36 spiceprefix=X}
+C {sg13cmos5l_pr/sg13_hv_nmos.sym} 1200 3000 0 0 {name=MICPS5 model=sg13_hv_nmos w=2u l=8u ng=1 m=36 spiceprefix=X}
 C {lab_pin.sym} 1220 2970 0 0 {name=l421 lab=icpx5}
 C {lab_pin.sym} 1180 3000 0 0 {name=l422 lab=vg}
 C {lab_pin.sym} 1220 3030 0 0 {name=l423 lab=VSS}
@@ -554,22 +554,22 @@ C {lab_pin.sym} 2420 3030 0 0 {name=l437 lab=ICN}
 C {lab_pin.sym} 2380 3000 0 0 {name=l438 lab=gp5}
 C {lab_pin.sym} 2420 2970 0 0 {name=l439 lab=icnx5}
 C {lab_pin.sym} 2420 3000 0 0 {name=l440 lab=VDD}
-C {sg13cmos5l_pr/sg13_hv_nmos.sym} 2700 3000 0 0 {name=MIBPC6 model=sg13_hv_nmos w=2u l=1u ng=1 m=80 spiceprefix=X}
+C {sg13cmos5l_pr/sg13_hv_nmos.sym} 2700 3000 0 0 {name=MIBPC6 model=sg13_hv_nmos w=4u l=1u ng=1 m=80 spiceprefix=X}
 C {lab_pin.sym} 2720 2970 0 0 {name=l441 lab=IBP}
 C {lab_pin.sym} 2680 3000 0 0 {name=l442 lab=gn6}
 C {lab_pin.sym} 2720 3030 0 0 {name=l443 lab=ibpx6}
 C {lab_pin.sym} 2720 3000 0 0 {name=l444 lab=VSS}
-C {sg13cmos5l_pr/sg13_hv_nmos.sym} 0 3300 0 0 {name=MIBPS6 model=sg13_hv_nmos w=1u l=8u ng=1 m=80 spiceprefix=X}
+C {sg13cmos5l_pr/sg13_hv_nmos.sym} 0 3300 0 0 {name=MIBPS6 model=sg13_hv_nmos w=2u l=8u ng=1 m=80 spiceprefix=X}
 C {lab_pin.sym} 20 3270 0 0 {name=l445 lab=ibpx6}
 C {lab_pin.sym} -20 3300 0 0 {name=l446 lab=vg}
 C {lab_pin.sym} 20 3330 0 0 {name=l447 lab=VSS}
 C {lab_pin.sym} 20 3300 0 0 {name=l448 lab=VSS}
-C {sg13cmos5l_pr/sg13_hv_nmos.sym} 300 3300 0 0 {name=MICPC6 model=sg13_hv_nmos w=2u l=1u ng=1 m=80 spiceprefix=X}
+C {sg13cmos5l_pr/sg13_hv_nmos.sym} 300 3300 0 0 {name=MICPC6 model=sg13_hv_nmos w=4u l=1u ng=1 m=80 spiceprefix=X}
 C {lab_pin.sym} 320 3270 0 0 {name=l449 lab=ICP}
 C {lab_pin.sym} 280 3300 0 0 {name=l450 lab=gn6}
 C {lab_pin.sym} 320 3330 0 0 {name=l451 lab=icpx6}
 C {lab_pin.sym} 320 3300 0 0 {name=l452 lab=VSS}
-C {sg13cmos5l_pr/sg13_hv_nmos.sym} 600 3300 0 0 {name=MICPS6 model=sg13_hv_nmos w=1u l=8u ng=1 m=80 spiceprefix=X}
+C {sg13cmos5l_pr/sg13_hv_nmos.sym} 600 3300 0 0 {name=MICPS6 model=sg13_hv_nmos w=2u l=8u ng=1 m=80 spiceprefix=X}
 C {lab_pin.sym} 620 3270 0 0 {name=l453 lab=icpx6}
 C {lab_pin.sym} 580 3300 0 0 {name=l454 lab=vg}
 C {lab_pin.sym} 620 3330 0 0 {name=l455 lab=VSS}
@@ -594,22 +594,22 @@ C {lab_pin.sym} 1820 3330 0 0 {name=l469 lab=ICN}
 C {lab_pin.sym} 1780 3300 0 0 {name=l470 lab=gp6}
 C {lab_pin.sym} 1820 3270 0 0 {name=l471 lab=icnx6}
 C {lab_pin.sym} 1820 3300 0 0 {name=l472 lab=VDD}
-C {sg13cmos5l_pr/sg13_hv_nmos.sym} 2100 3300 0 0 {name=MIBPC7 model=sg13_hv_nmos w=2u l=1u ng=1 m=160 spiceprefix=X}
+C {sg13cmos5l_pr/sg13_hv_nmos.sym} 2100 3300 0 0 {name=MIBPC7 model=sg13_hv_nmos w=4u l=1u ng=1 m=160 spiceprefix=X}
 C {lab_pin.sym} 2120 3270 0 0 {name=l473 lab=IBP}
 C {lab_pin.sym} 2080 3300 0 0 {name=l474 lab=gn7}
 C {lab_pin.sym} 2120 3330 0 0 {name=l475 lab=ibpx7}
 C {lab_pin.sym} 2120 3300 0 0 {name=l476 lab=VSS}
-C {sg13cmos5l_pr/sg13_hv_nmos.sym} 2400 3300 0 0 {name=MIBPS7 model=sg13_hv_nmos w=1u l=8u ng=1 m=160 spiceprefix=X}
+C {sg13cmos5l_pr/sg13_hv_nmos.sym} 2400 3300 0 0 {name=MIBPS7 model=sg13_hv_nmos w=2u l=8u ng=1 m=160 spiceprefix=X}
 C {lab_pin.sym} 2420 3270 0 0 {name=l477 lab=ibpx7}
 C {lab_pin.sym} 2380 3300 0 0 {name=l478 lab=vg}
 C {lab_pin.sym} 2420 3330 0 0 {name=l479 lab=VSS}
 C {lab_pin.sym} 2420 3300 0 0 {name=l480 lab=VSS}
-C {sg13cmos5l_pr/sg13_hv_nmos.sym} 2700 3300 0 0 {name=MICPC7 model=sg13_hv_nmos w=2u l=1u ng=1 m=160 spiceprefix=X}
+C {sg13cmos5l_pr/sg13_hv_nmos.sym} 2700 3300 0 0 {name=MICPC7 model=sg13_hv_nmos w=4u l=1u ng=1 m=160 spiceprefix=X}
 C {lab_pin.sym} 2720 3270 0 0 {name=l481 lab=ICP}
 C {lab_pin.sym} 2680 3300 0 0 {name=l482 lab=gn7}
 C {lab_pin.sym} 2720 3330 0 0 {name=l483 lab=icpx7}
 C {lab_pin.sym} 2720 3300 0 0 {name=l484 lab=VSS}
-C {sg13cmos5l_pr/sg13_hv_nmos.sym} 0 3600 0 0 {name=MICPS7 model=sg13_hv_nmos w=1u l=8u ng=1 m=160 spiceprefix=X}
+C {sg13cmos5l_pr/sg13_hv_nmos.sym} 0 3600 0 0 {name=MICPS7 model=sg13_hv_nmos w=2u l=8u ng=1 m=160 spiceprefix=X}
 C {lab_pin.sym} 20 3570 0 0 {name=l485 lab=icpx7}
 C {lab_pin.sym} -20 3600 0 0 {name=l486 lab=vg}
 C {lab_pin.sym} 20 3630 0 0 {name=l487 lab=VSS}

@@ -21,9 +21,9 @@ UNIT_UA = 0.25
 REF_UNITS = 40  # 10 uA external reference
 
 # unit devices (W, L)
-NS, NC = ("1u", "8u"), ("2u", "1u")    # NMOS source, NMOS cascode
+NS, NC = ("2u", "8u"), ("4u", "1u")    # NMOS source, NMOS cascode
 PS, PC = ("4u", "8u"), ("8u", "1u")    # PMOS source, PMOS cascode
-RBIAS = ("1u", "96u")                  # rppd in each wide-swing bias branch
+RBIAS = ("1u", "72u")                  # rppd in each wide-swing bias branch
 
 
 def mos(name, d, g, s, b, kind, wl, m=1):

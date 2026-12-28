@@ -47,7 +47,7 @@ on-chip current reference in the first version.
   that the pin voltage shift between codes changes the other segments by less
   than the step (checked, not assumed: see the Monte Carlo record).
 - An unused segment has its cascode gate tied to its rail.
-- Each polarity uses a wide-swing cascode: one `rppd` (`w=1u l=96u`) carries
+- Each polarity uses a wide-swing cascode: one `rppd` (`w=1u l=72u`) carries
   `IREF` between the cascode gate and the source gate. The resistor sets
   cascode headroom only, not the output current.
 - `IBP`/`ICP` are one mirror from `IREF`; `IBN`/`ICN` are two.
@@ -81,6 +81,13 @@ to `sg13g2-pll`.
 
 Loop-filter capacitor spread does not enter: the bias block has no capacitors,
 and no stability claim is made here.
+
+## Sizing history
+
+The first sizing missed the supply-sensitivity limit at one code and corner
+(2.53 %/V; record `20261228-224900-5679548`). The NMOS unit source and cascode
+were widened (1 to 2 um, 2 to 4 um) and the bias resistor shortened (96 to
+72 um). The limits above are unchanged.
 
 ## Trim and band rule
 
