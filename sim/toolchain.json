@@ -1,0 +1,12 @@
+{
+  "_comment": [
+    "Checked by the harness before any simulation (exit 3 on drift).",
+    "pdk_version: IHP-Open-PDK commit, the siblings' pin (sg13cmos5l-bandgap sim/pdk.json),",
+    "kept for comparability with sg13g2-pll records; v.0.4.0 was not adopted.",
+    "ngspice_min_major: 46 is the oldest OSDI-capable major a sibling has verified;",
+    "these models compile to OSDI 0.4, which the distro ngspice 42 cannot load."
+  ],
+  "pdk_version": "f7bca32694fe3d58be0cc7d9df4b9f5db7161a14",
+  "ngspice_min_major": 46,
+  "python_min": "3.10"
+}

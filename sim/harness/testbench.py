@@ -106,6 +106,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from . import evidence as evidence_mod
+from . import reuse as reuse_mod
 from .corners import (
     DEFAULT_CORNER_SET,
     DEFAULT_NOMINAL_SUPPLY_V,
@@ -225,6 +226,7 @@ MANIFEST_KEYS = (
     "checks",
     "options",
     "evidence",
+    "locked_inputs",
 )
 
 #: Parameter names the harness itself defines per PVT point. Manifest
@@ -471,6 +473,16 @@ class Testbench:
     frozen_netlist: Path | None = field(default=None, repr=False, compare=False)
     frozen_manifest: Path | None = field(default=None, repr=False, compare=False)
 
+    #: Files pinned by ``reuse.lock.json`` that the deck includes ahead of the
+    #: fragment, captured (and hash-verified) by :func:`load`.
+    locked_inputs: tuple[reuse_mod.LockedInput, ...] = ()
+    frozen_locked: tuple[Path, ...] = field(default=(), repr=False, compare=False)
+
+    @property
+    def locked_include_paths(self) -> tuple[Path, ...]:
+        """The frozen copies once :func:`freeze` has run, else the materialized files."""
+        return self.frozen_locked or tuple(item.source for item in self.locked_inputs)
+
     @property
     def experiment(self) -> str:
         """``sim/<experiment-slug>/testbench/tb.json`` -> ``<experiment-slug>``."""
@@ -528,8 +540,12 @@ class Testbench:
         netlist_ref = self._frozen_ref(self.frozen_netlist)
         if manifest_ref and netlist_ref:
             frozen = {"frozen_manifest": manifest_ref, "frozen_netlist": netlist_ref}
+        locked = {}
+        if self.locked_inputs:
+            locked = {"locked_inputs": [item.provenance() for item in self.locked_inputs]}
         return {
             **frozen,
+            **locked,
             "name": self.name,
             "description": self.description,
             "claim": self.claim,
@@ -836,6 +852,9 @@ def load(directory: str | Path, extra_keys: tuple[str, ...] = ()) -> Testbench:
         evidence=extensions,
         manifest_bytes=manifest_bytes,
         netlist_bytes=netlist_bytes,
+        locked_inputs=reuse_mod.load_inputs(
+            _manifest_string_array(manifest, manifest_path, "locked_inputs", (), True)
+        ),
     )
     validate_netlist(tb)
     return tb
@@ -872,6 +891,14 @@ def freeze(tb: Testbench, directory: str | Path) -> Path:
         raise OSError(f"{tb.netlist}: fragment name collides with {MANIFEST_NAME}")
     _write_frozen(manifest_dst, tb.captured_manifest())
     _write_frozen(netlist_dst, tb.captured_netlist())
+    locked = []
+    if tb.locked_inputs:
+        (out / "locked").mkdir(exist_ok=True)
+        for item in tb.locked_inputs:
+            destination = out / "locked" / Path(item.path).name
+            _write_frozen(destination, item.data)
+            locked.append(destination)
+    tb.frozen_locked = tuple(locked)
     tb.frozen_manifest = manifest_dst
     tb.frozen_netlist = netlist_dst
     return out

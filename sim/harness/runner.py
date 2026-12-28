@@ -31,7 +31,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from collections.abc import Callable
 
-from .corners import PvtPoint, check_unique_artifact_ids
+from .corners import FAMILIES, PvtPoint, check_unique_artifact_ids
 from .pdk import Pdk
 from .testbench import (
     _reserved_param_message,
@@ -52,6 +52,11 @@ _ERROR_RE = re.compile(
     r"^\s*(?:Error|ERROR|Fatal|fatal error|doAnalyses:|.*: no such command available)",
     re.MULTILINE,
 )
+
+# A model card whose type ngspice does not know (on SG13: an OSDI library that
+# was not loaded) is only warned about and dropped, so the run can exit 0 with
+# a full set of measurements from a circuit that is missing devices.
+_IGNORED_MODEL_RE = re.compile(r"Unknown model type .*ignored", re.IGNORECASE)
 
 # Exit codes `ngspice -b` may return for a run to count as completed.
 # Verified against ngspice-46: a clean batch run exits 0; a netlist/parse
@@ -143,8 +148,10 @@ def compose_deck(
     lines += ["", f"* ---- {pdk.name} models -----------------------------------------------"]
     if pdk.design_include is not None:
         lines.append(f'.include "{absolute_path(pdk.design_include)}"')
-    for section in point.corner.sections:
-        lines.append(f'.lib "{absolute_path(pdk.model_lib)}" {section}')
+    if len(point.corner.sections) != len(FAMILIES):
+        raise ValueError(f"corner {point.corner.name!r}: expected one section per {FAMILIES!r}")
+    for family, section in zip(FAMILIES, point.corner.sections):
+        lines.append(f'.lib "{absolute_path(pdk.lib_for(family))}" {section}')
 
     if extra_subckts is not None:
         lines += ["", *extra_subckts(pdk)]
@@ -159,6 +166,7 @@ def compose_deck(
     lines += [
         "",
         "* ---- testbench ------------------------------------------------------",
+        *(f'.include "{absolute_path(path)}"' for path in tb.locked_include_paths),
         f'.include "{absolute_path(tb.include_path)}"',
         "",
         "* ---- measurement ----------------------------------------------------",
@@ -168,6 +176,12 @@ def compose_deck(
     ]
     if num_threads:
         lines.append(f"set num_threads={num_threads}")
+    # pre_osdi takes an unquoted path and runs before the circuit is parsed.
+    for osdi in pdk.osdi_paths:
+        path = absolute_path(osdi)
+        if any(c.isspace() for c in str(path)):
+            raise ValueError(f"OSDI library path must not contain whitespace: {path}")
+        lines.append(f"  pre_osdi {path}")
     lines += [f"  {analysis}" for analysis in tb.analyses]
     for name, expr in tb.measure.items():
         lines.append(f"  let m_{name} = {expr}")
@@ -288,6 +302,12 @@ def run_point(
         "deck_path": kept_deck, "log_path": log_path,
     }
 
+    missing_osdi = pdk.missing_osdi()
+    if missing_osdi:
+        message = "required OSDI file missing: " + ", ".join(map(str, missing_osdi))
+        log_path.write_text(message + "\n")
+        return PointResult(point=point, status="error", message=message, **refs)
+
     started = time.monotonic()
     try:
         proc = subprocess.run(
@@ -329,6 +349,11 @@ def run_point(
     first_error = next(
         (line.strip() for line in output.splitlines() if _ERROR_RE.match(line)), ""
     )
+    ignored = _IGNORED_MODEL_RE.search(output)
+    if ignored:
+        dropped = ("ngspice dropped a device model (OSDI library not loaded?): "
+                   + ignored.group(0))
+        first_error = f"{dropped}; {first_error}" if first_error else dropped
     bad_exit = returncode not in ACCEPTED_EXIT_CODES
     # float() accepts overflow such as "1e999" -> inf; a nonfinite measurement
     # is never a result. Kept in `measurements` (and the raw log) for debugging.
