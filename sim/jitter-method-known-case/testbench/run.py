@@ -59,7 +59,7 @@ def period_stats(edges):
 
 def measure(outdir):
     m = {}
-    log = (outdir / "k0-noise" / "stdout").read_text()
+    log = (outdir / "k0-noise" / "stdout.bin").read_text(errors="replace")
     m["k0_noise_vrms"] = float(log.split("onoise_total =")[1].split()[0])
     t, v = read_raw(outdir / "k0-tran" / "out.raw")
     # time-weighted second moment after 20 time constants
