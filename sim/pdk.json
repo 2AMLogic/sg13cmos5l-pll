@@ -1,0 +1,16 @@
+{
+  "_comment": [
+    "IHP SG13CMOS5L, 3.3 V HV devices. The revision is checked from sim/toolchain.json.",
+    "PDK_ROOT must hold BOTH ihp-sg13g2/ and ihp-sg13cmos5l/: in a git checkout the",
+    "MOS and resistor corner files and several Verilog-A directories of cmos5l are",
+    "symlinks into ihp-sg13g2. See sim/README.md for the cold start and OSDI build."
+  ],
+  "name": "sg13cmos5l",
+  "default_variant": "ihp-sg13cmos5l",
+  "model_lib": "libs.tech/ngspice/models/cornerMOShv.lib",
+  "res_lib": "libs.tech/ngspice/models/cornerRES.lib",
+  "cap_lib": "libs.tech/ngspice/models/cornerCAP.lib",
+  "osdi_dir": "libs.tech/ngspice/osdi",
+  "osdi": ["psp103.osdi", "psp103_nqs.osdi", "r3_cmc.osdi", "mosvar.osdi", "cap_cmomi.osdi", "cap_cmomf.osdi"],
+  "search_roots": []
+}
