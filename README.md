@@ -64,36 +64,42 @@ result. Where the agents hit friction with the open-source tooling — most ofte
 filed as a public issue against the tool itself, so the fix benefits everyone
 using IHP SG13CMOS5L, not just this repo.
 
-## Target specification (DRAFT — engineering to ratify, see issue #1)
+## Target specification
 
-| Parameter | Target | Stretch | Source of the draft |
+[`spec/target-spec.md`](spec/target-spec.md) is the source; it gives each row's
+test condition and basis. A row binds only when marked RATIFIED. A target is a
+requirement, not a result: no row has been simulated in this repo. `OPEN` means
+there is no defensible number yet.
+
+| Parameter | Target | Stretch | Status |
 |---|---|---|---|
-| Supply | 3.3 V ± 10 %, `sg13_hv` devices in every internal domain | — | [sg13g2-pll draft spec](https://github.com/2AMLogic/sg13g2-pll/blob/main/spec/target-spec.md), rows 0 and 18 |
-| Temperature | −40 °C to 125 °C | — | sg13g2-pll benches; not yet ratified there |
-| Output frequency range | OPEN. Must be stated for the extracted VCO, at every PVT point | — | issue #4. Schematic-only range in sg13g2-pll: 445 to 1562 MHz across corners, not usable as a target |
-| Reference frequency | OPEN. Follows from the output range and N, taking the range every corner supports | — | sg13g2-pll DR-014 |
-| Multiplication ratio N | 64 to 127, every integer | — | sg13g2-pll row 3 |
-| Loop bandwidth | below one tenth of the reference frequency | — | sg13g2-pll row 6 |
-| Phase margin | ≥ 45° at every supported setting | — | sg13g2-pll row 6 |
-| Lock time | OPEN. Lock means frequency error < 1 % and phase error < 5 % of the reference period, held | — | criterion from sg13g2-pll `sim/sg13cmos5l-closed-loop-real-divider`; no time bound exists |
-| Period jitter | OPEN | — | needs a transient-noise method for the locked loop |
-| Reference spur | OPEN | — | sg13g2-pll row 10 |
-| Output duty cycle | 45 % to 55 % | — | sg13g2-pll row 13 |
-| Output levels | high ≥ 0.9 × `VDD`, low ≤ 0.1 × `VDD` into ≤ 50 fF | — | sg13g2-pll row 14 |
-| Lock flag | OPEN. Polarity and thresholds are unsettled in the source block | — | [sg13g2-pll#296](https://github.com/2AMLogic/sg13g2-pll/issues/296) |
-| Power | OPEN, stated at a named output frequency | — | sg13g2-pll row 11 |
-| Area | OPEN until the first assembled floorplan | — | sg13g2-pll row 15 |
+| Supply | 3.3 V ± 10 % (2.97 to 3.63 V), `sg13_hv` devices in every internal domain | — | PROPOSED |
+| Temperature | −40 °C to 125 °C | — | PROPOSED |
+| Process corners | 5 MOS × 3 resistor corners, capacitors nominal plus the #6 spread where it matters | — | PROPOSED |
+| Output frequency range | OPEN | — | OPEN |
+| Reference frequency | OPEN | — | OPEN |
+| Reference input signal | CMOS square wave, rising-edge triggered, 30 % to 70 % duty; input high and low levels OPEN | — | PROPOSED |
+| Multiplication ratio N | 64 to 127, every integer | — | PROPOSED |
+| Band selection | OPEN. `B0`, `B1` are static inputs; the rule for setting them and the charge-pump trim is not written | — | OPEN |
+| Loop bandwidth | below one tenth of the reference frequency, at every supported setting | — | PROPOSED |
+| Phase margin | ≥ 45° at every supported setting | — | PROPOSED |
+| Lock time | OPEN. Proposed lock criterion: frequency error < 1 % and phase error < 5 % of the reference period, held for at least 20 consecutive reference cycles | — | OPEN |
+| Period jitter | OPEN | — | OPEN |
+| Integrated jitter and phase noise | not specified | — | PROPOSED |
+| Reference spur | OPEN | — | OPEN |
+| Supply sensitivity | OPEN | — | OPEN |
+| Output duty cycle | 45 % to 55 % | — | PROPOSED |
+| Output levels | high ≥ 0.9 × `VDD`, low ≤ 0.1 × `VDD` into ≤ 50 fF | — | PROPOSED |
+| Lock flag | OPEN. Polarity and thresholds are unsettled in the source block | — | OPEN |
+| Power | OPEN, to be stated at a named output frequency | — | OPEN |
+| Area | OPEN | — | OPEN |
+| Standby and power-down | not specified: no power-down mode in the first version | — | PROPOSED |
 
-Every row is a draft. A target taken from a sibling block is a starting point, not
-a result: no row has been simulated in this repo. `OPEN` means there is no
-defensible number yet.
-
-Issue #1 takes this target spec through review. A separate EE reviewer and a
-separate market reviewer, neither the author of the PR or of the design, read centrally pinned
-instructions and record their reviews against the PR's current head; the
-operator then ratifies, and the `2am/ratification` status turns green. The
-review instructions are not stored in this repo, and a new push to the PR
-starts the reviews over.
+A separate EE reviewer and a separate market reviewer, neither the author of the
+PR or of the design, read centrally pinned instructions and record their reviews
+against the PR's current head; the operator then ratifies, and the
+`2am/ratification` status turns green. The review instructions are not stored in
+this repo, and a new push to the PR starts the reviews over.
 
 ## Repo layout
 

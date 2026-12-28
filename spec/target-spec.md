@@ -1,0 +1,91 @@
+# Target specification — sg13cmos5l-pll
+
+- **Status**: proposed
+- **Decision record**: [DR-001](decision-records/DR-001-initial-target-spec.md)
+- **Sibling draft read**: [`sg13g2-pll` `spec/target-spec.md` at `ed38c284`](https://github.com/2AMLogic/sg13g2-pll/blob/ed38c2847a5e5288d55516b733421a5e5ed4a6c4/spec/target-spec.md)
+  (marked DRAFT there)
+
+A target here is a requirement. It is not a measured result: **no row has been
+simulated in this repo**, and none is claimed as met.
+
+## Test conditions
+
+Every row is checked under these conditions unless the row says otherwise.
+
+| Condition | Value |
+|---|---|
+| Circuit | **extracted** (post-layout parasitics) whole PLL, or the extracted block the row names. A schematic result does not show a row is met |
+| Supply `VDD` | 2.97, 3.30 and 3.63 V, all supply pins together |
+| Temperature | −40, 27 and 125 °C (simulation device temperature) |
+| MOS corners | `mos_tt`, `mos_ff`, `mos_ss`, `mos_fs`, `mos_sf` (`cornerMOShv.lib`) |
+| Resistor corners | `res_typ`, `res_bcs`, `res_wcs` (`cornerRES.lib`) |
+| Capacitors | `cap_typ`. The PDK has no capacitor spread; a row that depends on a capacitor applies the assumed spread from issue #6 and states it |
+| Combination | every supply × temperature × MOS × resistor point, 135 in all. A run with no result is not a pass |
+| Statistics | device mismatch is not part of the corner set; a statistical row states its own sample plan |
+
+A frequency row means the range that **all** of these points support.
+
+## Rows
+
+Status is one of:
+
+- **RATIFIED**: binding once the PR that set the mark has passed review and the
+  operator has ratified it; ratified on merge.
+- **PROPOSED**: has a target, not yet binding.
+- **OPEN**: no defensible number yet; the closing issue is named.
+
+| Parameter | Target | Stretch | Status | Test condition and load | Basis, or issue that closes it |
+|---|---|---|---|---|---|
+| Supply | 3.3 V ± 10 % (2.97 to 3.63 V), `sg13_hv` devices in every internal domain | — | PROPOSED | all temperatures and corners; extracted; load as per the row being checked | DR-001 B1 |
+| Temperature | −40 °C to 125 °C | — | PROPOSED | all supplies and corners; extracted; load as per the row being checked | DR-001 B2 |
+| Process corners | 5 MOS × 3 resistor corners, capacitors nominal plus the #6 spread where it matters | — | PROPOSED | all supplies and temperatures; extracted; load as per the row being checked | DR-001 B3 |
+| Output frequency range | OPEN | — | OPEN | all 135 points; extracted; ≤ 50 fF external load | #4 |
+| Reference frequency | OPEN | — | OPEN | all 135 points; extracted; loop closed, N = 64 to 127 | #4 |
+| Reference input signal | CMOS square wave, rising-edge triggered, 30 % to 70 % duty; input high and low levels OPEN | — | PROPOSED | all 135 points; extracted; driven at `REF` | DR-001 B4; levels: #7 |
+| Multiplication ratio N | 64 to 127, every integer | — | PROPOSED | all 135 points; extracted; at each output frequency in the supported range | DR-001 B5 |
+| Band selection | OPEN. `B0`, `B1` are static inputs; the rule for setting them and the charge-pump trim is not written | — | OPEN | all 135 points; extracted | #5 (rule), #4 (frequency per band) |
+| Loop bandwidth | below one tenth of the reference frequency, at every supported setting | — | PROPOSED | all 135 points with the #6 capacitor spread; extracted loop filter; charge-pump output connected | DR-001 B6 |
+| Phase margin | ≥ 45° at every supported setting | — | PROPOSED | all 135 points with the #6 capacitor spread; extracted loop filter; charge-pump output connected | DR-001 B6 |
+| Lock time | OPEN. Proposed lock criterion: frequency error < 1 % and phase error < 5 % of the reference period, held for at least 20 consecutive reference cycles | — | OPEN | all 135 points; extracted; cold start; ≤ 50 fF external load | #7 |
+| Period jitter | OPEN | — | OPEN | all 135 points; extracted; locked; ≤ 50 fF external load; supply ripple to be stated | #8 |
+| Integrated jitter and phase noise | not specified | — | PROPOSED | none | DR-001 B9 |
+| Reference spur | OPEN | — | OPEN | all 135 points; extracted; locked; ≤ 50 fF external load | #7 |
+| Supply sensitivity | OPEN | — | OPEN | all temperatures and corners; extracted; ripple and DC excursion to be stated | #8 |
+| Output duty cycle | 45 % to 55 % | — | PROPOSED | all 135 points; extracted; whole output range; ≤ 50 fF external load | DR-001 B7; measured by #7 |
+| Output levels | high ≥ 0.9 × `VDD`, low ≤ 0.1 × `VDD` into ≤ 50 fF | — | PROPOSED | all 135 points; extracted; whole output range; ≤ 50 fF external load plus the on-die divider input | DR-001 B8 |
+| Lock flag | OPEN. Polarity and thresholds are unsettled in the source block | — | OPEN | all 135 points; extracted | [sg13g2-pll#296](https://github.com/2AMLogic/sg13g2-pll/issues/296) |
+| Power | OPEN, to be stated at a named output frequency | — | OPEN | all 135 points; extracted; locked; all supply domains summed; ≤ 50 fF external load | #7 |
+| Area | OPEN | — | OPEN | assembled layout; no electrical condition | #9 |
+| Standby and power-down | not specified: no power-down mode in the first version | — | PROPOSED | none | DR-001 B9 |
+
+## Sibling open points
+
+Each of R-0 to R-13 in the sibling draft, as it applies here.
+
+| Point | Ruling | Here |
+|---|---|---|
+| R-0 unratified records underneath | answered | No row rests on a sibling record's status. Each target has its own basis in DR-001 |
+| R-1 schematic or post-layout band | answered | Extracted, all corners. No sibling frequency is carried. #4 |
+| R-2 closed-loop and mismatch evidence | adopted | Lock time, spur and power stay OPEN (#7). The lock-detector mismatch margin goes with the lock flag (sg13g2-pll#296) |
+| R-3 divider retiming | adopted | Not relaxed. The output range may not exceed what the extracted divider divides correctly. #4; fixes go to `sg13g2-pll` |
+| R-4 Kvco bound and band rule | answered | No Kvco ceiling row: it is a design quantity, covered by the loop rows. Band rule is its own row (#5) |
+| R-5 reference input levels | adopted | Row "Reference input signal"; levels OPEN (#7) |
+| R-6 loop coverage and trim table | answered | Partial corner coverage does not count. This repo owns the trim rule (#5) and the stability proof (#6) |
+| R-7 jitter and supply-sensitivity method | adopted | Both rows stay, OPEN, method first (#8) |
+| R-8 duty cycle fails at −40 °C | answered | 45 % to 55 % is kept, not relaxed. A fault in the VCO is fixed in `sg13g2-pll` |
+| R-9 incomplete operating box | answered | "Test conditions" above; the supply endpoints are 2.97 and 3.63 V |
+| R-10 rows with no measurement | answered | Levels have a target; area OPEN (#9); phase noise and standby not specified |
+| R-11 two lock-detector sizings | not applicable | This repo uses only the SG13CMOS5L cells |
+| R-12 no charge-pump mismatch limit | not applicable | A block-internal quantity. Its effects are bounded by the lock-criterion and spur rows |
+| R-13 union or intersection window | adopted | Intersection, on the extracted circuit |
+
+## Boundary with `sg13g2-pll`
+
+| Item | Owner |
+|---|---|
+| Sources of the six SG13CMOS5L sub-blocks (`design/sg13cmos5l/`) and their layouts (`layout/sg13cmos5l-pll/`) | `sg13g2-pll` |
+| Top-level cell, bias and trim circuits, whole-PLL benches and layout, this specification | this repo |
+
+A fault inside a sub-block is filed and fixed in `sg13g2-pll`. This repo then
+moves its pinned commit with a decision record. No cell is copied here and
+edited.
