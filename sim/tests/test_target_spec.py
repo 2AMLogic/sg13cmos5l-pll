@@ -23,6 +23,11 @@ class TargetSpecTests(unittest.TestCase):
     def test_readme_mirrors_parameter_table(self):
         self.assertEqual(parameter_rows(README), parameter_rows(SPEC))
 
+    def test_boundary_cites_its_basis(self):
+        boundary = SPEC.split("## Boundary with `sg13g2-pll`", 1)[1].split("\n## ", 1)[0]
+        self.assertIn("DR-001 B13", boundary)
+        self.assertIn("**B13, sub-block ownership.**", DR)
+
     def test_model_geometry_bounds(self):
         # cornerMOShv.lib at f7bca326, lines 67–69.
         condition = next(line for line in SPEC.splitlines() if line.startswith("| Model validity |"))

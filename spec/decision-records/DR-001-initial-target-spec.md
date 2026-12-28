@@ -161,8 +161,34 @@ intersection rule then applies over the envelope #14 sets. An interim range over
 the 2.97 and 3.30 V points was not used: 3.30 V is not established either (B1),
 and a range that could shrink later would be taken as a promise.
 
+**B13, sub-block ownership.** The sources and layouts of the six SG13CMOS5L
+sub-blocks stay with `sg13g2-pll`, and this repo takes them by pinned commit.
+This repo owns the top level, bias and trim circuits, whole-PLL benches and
+layout, and this specification. The reasons are these:
+
+- The netlists and a layout of all six blocks already exist there at
+  `ed38c284` ([netlists](https://github.com/2AMLogic/sg13g2-pll/tree/ed38c2847a5e5288d55516b733421a5e5ed4a6c4/design/sg13cmos5l/netlist),
+  [layout](https://github.com/2AMLogic/sg13g2-pll/tree/ed38c2847a5e5288d55516b733421a5e5ed4a6c4/layout/sg13cmos5l-pll)),
+  and this repo already pins those netlists by hash (`reuse.lock.json`).
+- The block-level evidence is there too, and so is the open work on it, such as
+  the divider layout redraw
+  ([sg13g2-pll#735](https://github.com/2AMLogic/sg13g2-pll/issues/735), open).
+- The EE review findings on divider retiming (B11) and device geometry (B1) are
+  internal to the sub-blocks. A second copy here would split their fixes and
+  evidence between two sets of sources.
+
+Each sub-block has exactly one owner, and the other repo takes it by a pinned
+reference. That would hold had the choice gone the other way. The operator ruled
+on 2026-12-28
+([PR #10 comment](https://github.com/2AMLogic/sg13cmos5l-pll/pull/10#issuecomment-8165525763))
+that the EE and market reviews of this specification settle the choice on the
+evidence, without waiting for the operator, who may overrule it later. The
+reviews posted before this basis was written did not address ownership.
+
 ## Alternatives considered
 
+- **Move the sub-blocks into this repo**, with `sg13g2-pll` pinning them from
+  here: rejected, see B13.
 - **Adopt the sibling table as written**: rejected. Its bounds are schematic,
   and several rest on records still marked proposed.
 - **Quote a provisional extracted frequency range**: rejected. The sibling's

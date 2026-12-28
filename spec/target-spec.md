@@ -98,6 +98,8 @@ Each of R-0 to R-13 in the sibling draft, as it applies here.
 
 ## Boundary with `sg13g2-pll`
 
+The choice of owners and its reason are DR-001 B13.
+
 | Item | Owner |
 |---|---|
 | Sources of the six SG13CMOS5L sub-blocks (`design/sg13cmos5l/`) and their layouts (`layout/sg13cmos5l-pll/`) | `sg13g2-pll` |
