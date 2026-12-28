@@ -32,8 +32,8 @@ Design stage: spec
      — describing what this repo has produced and recorded evidence for, never
      what it is aiming at. One token; not a range, not a hedge, not prose. -->
 
-**Just opened, specification phase.** Nothing is designed yet, nothing has been
-taped out, and nothing has been measured.
+**The whole PLL is in the specification phase.** A nominal schematic smoke test of the pinned
+VCO measured a 1.41962 ns clock period. [Simulation record](sim/sg13cmos5l-vco-smoke/records/20261228-205139-e88dda1.md)
 
 **Not here yet:**
 
@@ -67,9 +67,8 @@ using IHP SG13CMOS5L, not just this repo.
 ## Target specification
 
 [`spec/target-spec.md`](spec/target-spec.md) is the source; it gives each row's
-test condition and basis. A row binds only when marked RATIFIED. A target is a
-requirement, not a result: no row has been simulated in this repo. `OPEN` means
-there is no defensible number yet.
+test condition and basis. A row binds only when marked RATIFIED. Extracted
+verification is still pending. `OPEN` means there is no defensible number yet.
 
 | Parameter | Target | Stretch | Status |
 |---|---|---|---|
@@ -83,7 +82,7 @@ there is no defensible number yet.
 | Band selection | OPEN. `B0`, `B1` are static inputs; the rule for setting them and the charge-pump trim is not written | — | OPEN |
 | Loop bandwidth | below one tenth of the reference frequency, at every supported setting | — | PROPOSED |
 | Phase margin | ≥ 45° at every supported setting | — | PROPOSED |
-| Lock time | OPEN. Proposed lock criterion: frequency error < 1 % and phase error < 5 % of the reference period, held for at least 20 consecutive reference cycles and on every one of the final 20 cycles of the run | — | OPEN |
+| Lock time | OPEN. Proposed lock requires both `abs(Δf / f_ref) < 0.01` and `abs(Δt_phase) < 0.05 × T_ref` on each of at least 20 consecutive reference cycles through the end of the run | — | OPEN |
 | Period jitter | OPEN | — | OPEN |
 | Integrated jitter and phase noise | not specified | — | PROPOSED |
 | Reference spur | OPEN | — | OPEN |

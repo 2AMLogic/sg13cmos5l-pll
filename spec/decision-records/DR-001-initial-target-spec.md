@@ -7,9 +7,12 @@
 ## Context
 
 The README table was a draft copied from `sg13g2-pll`, whose spec was never
-ratified and whose frequency numbers come from the schematic. Nothing has been
-simulated in this repo. `sg13g2-pll` record numbers below (for example its
-DR-014) are not numbers in this directory.
+ratified and whose frequency numbers come from the schematic. This repo's
+nominal schematic VCO smoke test measured a 1.41962 ns period at 3.30 V and
+27 °C. Extracted verification of the specification is still pending.
+[Smoke record](../../sim/sg13cmos5l-vco-smoke/records/20261228-205139-e88dda1.md)
+
+Sibling record numbers below, such as DR-014, belong to `sg13g2-pll`.
 
 ## Decision
 
@@ -41,19 +44,28 @@ temperature or a shorter gate was found. The pinned netlists at `ed38c284` use
 shorter gates: 0.5 µm NMOS in the divider, phase detector, lock detector,
 [VCO ring and `CLK` buffer](https://github.com/2AMLogic/sg13g2-pll/blob/ed38c2847a5e5288d55516b733421a5e5ed4a6c4/design/sg13cmos5l/netlist/vco.spice#L60-L83),
 0.3 µm devices in the charge pump and the VCO band switches, and 0.28 µm NMOS
-and PMOS in the five ring stages. The 0.28 and 0.3 µm devices are also below the
-[model's stated range](https://github.com/IHP-GmbH/IHP-Open-PDK/blob/f7bca32694fe3d58be0cc7d9df4b9f5db7161a14/ihp-sg13g2/libs.tech/ngspice/models/cornerMOShv.lib#L63-L69)
-(L ≥ 0.45 µm NMOS, ≥ 0.40 µm PMOS), so simulating them extrapolates the model.
-A bench that does so says so, and needs independent support before its result
-can show compliance. Also,
-[`cornerMOShv.lib`](https://github.com/IHP-GmbH/IHP-Open-PDK/blob/f7bca32694fe3d58be0cc7d9df4b9f5db7161a14/ihp-sg13g2/libs.tech/ngspice/models/cornerMOShv.lib)
-gives "Maximum drain-source voltage: 3.3". An off device in static CMOS holds
-the full rail. The `sg13cmos5l_io` liberty views are characterized up to 3.6 V,
-which is not a rating and is below 3.63 V. `gf180-pll`'s ±10 % is for another
-PDK's device and does not settle this. The target is kept and no other number is
-chosen here; #14 closes it, covering voltage, gate length and temperature. Until
-then 2.97, 3.30 and 3.63 V are design targets that are run and reported, and
-none is established as a supported operating voltage.
+and PMOS in the five ring stages.
+
+The pinned HV model specifies NMOS L = 0.45–10 µm, PMOS L = 0.40–10 µm,
+and W = 0.30–10 µm for both. The 0.28 and 0.3 µm gates fall below the length
+minima. The lock detector's `XMPD` falls outside two bounds at once (W = 0.25 µm,
+L = 16 µm). The charge pump's single-finger `XMN3` and `XMN4` in `cp_dumpbuf`
+each exceed the width maximum at 96 µm. [Model header](https://github.com/IHP-GmbH/IHP-Open-PDK/blob/f7bca32694fe3d58be0cc7d9df4b9f5db7161a14/ihp-sg13g2/libs.tech/ngspice/models/cornerMOShv.lib#L63-L69) · [Lock detector](https://github.com/2AMLogic/sg13g2-pll/blob/ed38c2847a5e5288d55516b733421a5e5ed4a6c4/design/sg13cmos5l/netlist/lock_detector.spice#L13-L17) · [Charge pump](https://github.com/2AMLogic/sg13g2-pll/blob/ed38c2847a5e5288d55516b733421a5e5ed4a6c4/design/sg13cmos5l/netlist/cp.spice#L86-L95)
+
+A whole-PLL or stand-alone block bench checks the dimensions in the netlist it
+grades. For example, if the extracted detector retains those `XMPD` dimensions,
+using its threshold for the lock-flag row requires disclosure and independent
+support for both extrapolations.
+
+The model header also gives a maximum drain-source voltage of 3.3 V. An off
+device in static CMOS holds the full rail. The `sg13cmos5l_io` liberty views
+are characterized up to 3.6 V, below the proposed 3.63 V endpoint. Those
+characterization points do not establish a device rating. The ±10 % tolerance
+in `gf180-pll` applies to a different PDK. To establish the supported supply
+envelope, #14 must cover voltage and temperature for the devices used, including
+independent evidence for every width or length extrapolation in the netlist
+being graded. The 2.97, 3.30 and 3.63 V points remain design targets to run and
+report.
 
 **B2, temperature.** −40 to 125 °C is the ambient range of
 [AEC-Q100](http://www.aecouncil.com/AECDocuments.html) Grade 1. Here it is the
@@ -119,15 +131,18 @@ flow has no direct phase-noise analysis of a free-running oscillator
 No power-down mode in the first version, a scope choice the README already
 states.
 
-**B10, lock criterion (proposed; the row is OPEN).** The error bounds, the
-20-cycle hold and the final-20-cycle condition are the sibling scorer's, as
-stated in
-[RECORD-005](https://github.com/2AMLogic/sg13g2-pll/blob/ed38c2847a5e5288d55516b733421a5e5ed4a6c4/sim/sg13cmos5l-closed-loop-real-divider/records/RECORD-005-row7-completed-amendment1-dr018-pvt-600mhz.md#the-17-unit-table).
-For #7: a run passes only if both bounds hold on every one of its final 20
-reference cycles. A trace that meets them for 20 cycles and is outside them
-anywhere in the final 20 is not locked. A trace that loses lock and re-acquires
-is timed from the start of its last unbroken in-bounds run, which must last to
-the end of the record and be at least 20 cycles long; the loss is reported.
+**B10, lock criterion (proposed, row OPEN).** For #7 and #11, a reference cycle
+is in bounds when both `abs(Δf / f_ref) < 0.01` and `abs(Δt_phase) < 0.05 × T_ref`.
+Δf is the difference between the feedback and reference frequencies for that
+cycle. Δt_phase is the time of the nearest rising feedback edge minus the time of
+the rising reference edge. Both limits are strict. [Sibling scorer criterion](https://github.com/2AMLogic/sg13g2-pll/blob/ed38c2847a5e5288d55516b733421a5e5ed4a6c4/sim/sg13cmos5l-closed-loop-real-divider/records/RECORD-005-row7-completed-amendment1-dr018-pvt-600mhz.md#L132-L135)
+
+A run passes when it ends with at least 20 consecutive in-bounds reference
+cycles. For example, at equal frequencies a constant phase offset of either
+−0.10 or +0.10 reference periods over the final 20 cycles fails. An offset of
+−0.04 or +0.04 periods over those same cycles passes. If lock is lost and
+reacquired, report the loss and record the start of the final qualifying run
+as the acquisition time.
 
 **B11, feedback capture edge (OPEN).** A divider can count exactly while its
 retimed `FB` is captured one VCO cycle late. In

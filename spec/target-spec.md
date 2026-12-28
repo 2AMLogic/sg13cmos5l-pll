@@ -5,8 +5,7 @@
 - **Sibling draft read**: [`sg13g2-pll` `spec/target-spec.md` at `ed38c284`](https://github.com/2AMLogic/sg13g2-pll/blob/ed38c2847a5e5288d55516b733421a5e5ed4a6c4/spec/target-spec.md)
   (marked DRAFT there)
 
-A target here is a requirement. It is not a measured result: **no row has been
-simulated in this repo**, and none is claimed as met.
+The rows state requirements. Extracted verification is still pending.
 
 ## Test conditions
 
@@ -24,7 +23,7 @@ Every row is checked under these conditions unless the row says otherwise.
 | Capacitors | `cap_typ` (`cornerCAP.lib`). The PDK has no capacitor spread; a row that depends on a capacitor applies the assumed spread from issue #6 and states it. Until #6 states it, such a row cannot be graded |
 | Combination | every supply × temperature × MOS × resistor point, 135 in all. All 135 are run and reported. A run with no result is not a pass |
 | Statistics | device mismatch is not part of the corner set; a statistical row states its own sample plan |
-| Model validity | a bench with a device outside the model's stated gate-length range (L ≥ 0.45 µm NMOS, ≥ 0.40 µm PMOS) says so. Its result cannot show a row is met without independent support for that extrapolation (#14; DR-001 B1) |
+| Model validity | Check every HV MOS instance in the netlist being graded against the pinned model ranges. NMOS L = 0.45–10 µm, PMOS L = 0.40–10 µm, and W = 0.30–10 µm for both. Report each out-of-range dimension. A row relying on that result requires independent evidence supporting each extrapolation (#14, DR-001 B1). |
 
 A frequency row means the range that **all** points of the supply envelope
 support. That envelope is not settled, so no output or reference frequency
@@ -64,7 +63,7 @@ Status is one of:
 | Band selection | OPEN. `B0`, `B1` are static inputs; the rule for setting them and the charge-pump trim is not written | — | OPEN | all 135 points; extracted | #5 (rule), #4 (frequency per band) |
 | Loop bandwidth | below one tenth of the reference frequency, at every supported setting | — | PROPOSED | all 135 points with the #6 capacitor spread; extracted loop filter; charge-pump output connected | DR-001 B6; extracted-loop sweep: #6 |
 | Phase margin | ≥ 45° at every supported setting | — | PROPOSED | all 135 points with the #6 capacitor spread; extracted loop filter; charge-pump output connected | DR-001 B6; extracted-loop sweep: #6 |
-| Lock time | OPEN. Proposed lock criterion: frequency error < 1 % and phase error < 5 % of the reference period, held for at least 20 consecutive reference cycles and on every one of the final 20 cycles of the run | — | OPEN | all 135 points; extracted; cold start; ≤ 50 fF external load | #7; criterion: DR-001 B10 |
+| Lock time | OPEN. Proposed lock requires both `abs(Δf / f_ref) < 0.01` and `abs(Δt_phase) < 0.05 × T_ref` on each of at least 20 consecutive reference cycles through the end of the run | — | OPEN | all 135 points; extracted; cold start; ≤ 50 fF external load | #7; criterion: DR-001 B10 |
 | Period jitter | OPEN | — | OPEN | all 135 points; extracted; locked; ≤ 50 fF external load; supply ripple to be stated | #8 |
 | Integrated jitter and phase noise | not specified | — | PROPOSED | none | DR-001 B9 |
 | Reference spur | OPEN | — | OPEN | all 135 points; extracted; locked; ≤ 50 fF external load | #7 |
