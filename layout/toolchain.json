@@ -55,10 +55,15 @@
     "2026-12-28, issue #2: verified `klt drc --deck sg13cmos5l` at the",
     "bootstrap commit 06e558f0 (klt 0.10.14) on one device cell; see",
     "layout/README.md. klt_install is unchanged. klayout>=0.30 matches that",
-    "commit's pyproject.toml."
+    "commit's pyproject.toml.",
+    "",
+    "2026-12-28, issue #4: verified `klt extract --parasitics` and `klt lvs`",
+    "at the same commit on the pinned pll_vco layout (LVS match, 45/45",
+    "devices, 33/33 nets); runner sim/sg13cmos5l-vco-range/testbench/",
+    "extract.sh. klt_install is unchanged."
   ],
   "klt_install": "git+https://github.com/2AMLogic/klayout-tools@06e558f074904665748c3c4c62f544a0a5dba083",
-  "klt_required_commands": ["drc"],
+  "klt_required_commands": ["drc", "extract", "lvs"],
   "klt_last_verified_commit": "06e558f074904665748c3c4c62f544a0a5dba083",
   "klayout_package_min": "klayout>=0.30"
 }

@@ -1,0 +1,774 @@
+{
+  "device_count": 44,
+  "net_count": 33,
+  "provenance": {
+    "klt_version": "0.10.14",
+    "klt_git_commit": "06e558f074904665748c3c4c62f544a0a5dba083",
+    "klt_reinstall_spec": "klayout-tools==0.10.14",
+    "klayout_version": "0.30.14",
+    "pdk": {
+      "name": "ihp-sg13cmos5l",
+      "source": "--pdk-root flag",
+      "version": "store:f7bca32694fe3d58be0cc7d9df4b9f5db7161a14",
+      "install": {
+        "sha256": "3195ba7f3a74e91fc4eced64102c9d61b00d8eadcf5e795d36d926d40ab4ad31",
+        "version": "f7bca32694fe3d58be0cc7d9df4b9f5db7161a14",
+        "via": "artifact-broker",
+        "synced": "2026-12-26T06:20:26Z"
+      },
+      "store_layout": "flat"
+    },
+    "deck": {
+      "name": "sg13cmos5l",
+      "content_hash": "sha256:418c3ca27bfa5003ac09f169eeb794e4f6cc6941770d625ed7aa8b6c8a0ef86a",
+      "released": true,
+      "options": {
+        "parasitic_corner": "nominal"
+      },
+      "options_explicit": {
+        "parasitic_corner": false
+      },
+      "options_hash": "sha256:a433e944a4ca6fd4ae89a3d0239b2c0eb35742dd4ccc3b013da947e9d8c0913d"
+    },
+    "input": {
+      "content_hash": "sha256:da68ade1f2abd50a443628bd536a1cec2f3147d03c93c184afb4b47479b3f356",
+      "role": "layout"
+    },
+    "klayout_version_mismatch": false
+  },
+  "parasitics": {
+    "total_resistance_ohm": 4071.472,
+    "total_capacitance_ff": 1038.792778,
+    "total_coupling_capacitance_ff": 2.716124,
+    "r_count": 170,
+    "c_count": 33,
+    "nets": [
+      {
+        "net": "B0",
+        "resistance_ohm": 25.8031,
+        "capacitance_ff": 6.803719,
+        "by_layer": [
+          {
+            "layer": "metal0",
+            "resistance_ohm": 0.11,
+            "capacitance_ff": 0.068783
+          },
+          {
+            "layer": "metal1",
+            "resistance_ohm": 25.6051,
+            "capacitance_ff": 6.697068
+          },
+          {
+            "layer": "metal2",
+            "resistance_ohm": 0.088,
+            "capacitance_ff": 0.037868
+          }
+        ]
+      },
+      {
+        "net": "B1",
+        "resistance_ohm": 25.9791,
+        "capacitance_ff": 6.848004,
+        "by_layer": [
+          {
+            "layer": "metal0",
+            "resistance_ohm": 0.11,
+            "capacitance_ff": 0.068783
+          },
+          {
+            "layer": "metal1",
+            "resistance_ohm": 25.7811,
+            "capacitance_ff": 6.741352
+          },
+          {
+            "layer": "metal2",
+            "resistance_ohm": 0.088,
+            "capacitance_ff": 0.037868
+          }
+        ]
+      },
+      {
+        "net": "CLK",
+        "resistance_ohm": 83.9263,
+        "capacitance_ff": 20.368903,
+        "by_layer": [
+          {
+            "layer": "metal0",
+            "resistance_ohm": 5.9231,
+            "capacitance_ff": 1.268724
+          },
+          {
+            "layer": "metal1",
+            "resistance_ohm": 45.5664,
+            "capacitance_ff": 11.919986
+          },
+          {
+            "layer": "metal2",
+            "resistance_ohm": 32.4368,
+            "capacitance_ff": 7.180193
+          }
+        ]
+      },
+      {
+        "net": "GND_VCO",
+        "resistance_ohm": 623.9991,
+        "capacitance_ff": 161.662605,
+        "by_layer": [
+          {
+            "layer": "metal0",
+            "resistance_ohm": 41.2191,
+            "capacitance_ff": 14.791405
+          },
+          {
+            "layer": "metal1",
+            "resistance_ohm": 443.2091,
+            "capacitance_ff": 116.09323
+          },
+          {
+            "layer": "metal2",
+            "resistance_ohm": 139.5709,
+            "capacitance_ff": 30.777971
+          }
+        ]
+      },
+      {
+        "net": "VBN",
+        "resistance_ohm": 235.5855,
+        "capacitance_ff": 59.043928,
+        "by_layer": [
+          {
+            "layer": "metal0",
+            "resistance_ohm": 6.5831,
+            "capacitance_ff": 1.681423
+          },
+          {
+            "layer": "metal1",
+            "resistance_ohm": 165.9181,
+            "capacitance_ff": 43.429431
+          },
+          {
+            "layer": "metal2",
+            "resistance_ohm": 63.0843,
+            "capacitance_ff": 13.933075
+          }
+        ]
+      },
+      {
+        "net": "VBP",
+        "resistance_ohm": 246.2905,
+        "capacitance_ff": 63.091887,
+        "by_layer": [
+          {
+            "layer": "metal0",
+            "resistance_ohm": 8.3854,
+            "capacitance_ff": 2.120328
+          },
+          {
+            "layer": "metal1",
+            "resistance_ohm": 205.4331,
+            "capacitance_ff": 53.780338
+          },
+          {
+            "layer": "metal2",
+            "resistance_ohm": 32.472,
+            "capacitance_ff": 7.191221
+          }
+        ]
+      },
+      {
+        "net": "VCTRL",
+        "resistance_ohm": 26.0524,
+        "capacitance_ff": 6.868773,
+        "by_layer": [
+          {
+            "layer": "metal0",
+            "resistance_ohm": 0.11,
+            "capacitance_ff": 0.068783
+          },
+          {
+            "layer": "metal1",
+            "resistance_ohm": 25.8544,
+            "capacitance_ff": 6.762122
+          },
+          {
+            "layer": "metal2",
+            "resistance_ohm": 0.088,
+            "capacitance_ff": 0.037868
+          }
+        ]
+      },
+      {
+        "net": "VDD_VCO",
+        "resistance_ohm": 601.4857,
+        "capacitance_ff": 156.738744,
+        "by_layer": [
+          {
+            "layer": "metal0",
+            "resistance_ohm": 79.3641,
+            "capacitance_ff": 24.803438
+          },
+          {
+            "layer": "metal1",
+            "resistance_ohm": 406.0349,
+            "capacitance_ff": 106.317504
+          },
+          {
+            "layer": "metal2",
+            "resistance_ohm": 116.0867,
+            "capacitance_ff": 25.617802
+          }
+        ]
+      },
+      {
+        "net": "XBIAS_VFIX",
+        "resistance_ohm": 95.3221,
+        "capacitance_ff": 24.654812,
+        "by_layer": [
+          {
+            "layer": "metal0",
+            "resistance_ohm": 2.3354,
+            "capacitance_ff": 0.613571
+          },
+          {
+            "layer": "metal1",
+            "resistance_ohm": 85.3659,
+            "capacitance_ff": 22.338586
+          },
+          {
+            "layer": "metal2",
+            "resistance_ohm": 7.6208,
+            "capacitance_ff": 1.702654
+          }
+        ]
+      },
+      {
+        "net": "XBIAS_dega",
+        "resistance_ohm": 93.579,
+        "capacitance_ff": 22.709477,
+        "by_layer": [
+          {
+            "layer": "metal0",
+            "resistance_ohm": 1.9563,
+            "capacitance_ff": 0.528122
+          },
+          {
+            "layer": "metal1",
+            "resistance_ohm": 47.0829,
+            "capacitance_ff": 12.314249
+          },
+          {
+            "layer": "metal2",
+            "resistance_ohm": 44.5397,
+            "capacitance_ff": 9.867106
+          }
+        ]
+      },
+      {
+        "net": "XBIAS_degb",
+        "resistance_ohm": 138.7049,
+        "capacitance_ff": 34.303157,
+        "by_layer": [
+          {
+            "layer": "metal0",
+            "resistance_ohm": 5.3409,
+            "capacitance_ff": 1.268366
+          },
+          {
+            "layer": "metal1",
+            "resistance_ohm": 86.9,
+            "capacitance_ff": 22.747258
+          },
+          {
+            "layer": "metal2",
+            "resistance_ohm": 46.464,
+            "capacitance_ff": 10.287533
+          }
+        ]
+      },
+      {
+        "net": "XBIAS_n2s",
+        "resistance_ohm": 55.6009,
+        "capacitance_ff": 14.304573,
+        "by_layer": [
+          {
+            "layer": "metal0",
+            "resistance_ohm": 3.6486,
+            "capacitance_ff": 0.880441
+          },
+          {
+            "layer": "metal1",
+            "resistance_ohm": 47.4349,
+            "capacitance_ff": 12.40609
+          },
+          {
+            "layer": "metal2",
+            "resistance_ohm": 4.5173,
+            "capacitance_ff": 1.018042
+          }
+        ]
+      },
+      {
+        "net": "XBIAS_nb0",
+        "resistance_ohm": 52.2659,
+        "capacitance_ff": 13.561113,
+        "by_layer": [
+          {
+            "layer": "metal0",
+            "resistance_ohm": 1.9563,
+            "capacitance_ff": 0.528122
+          },
+          {
+            "layer": "metal1",
+            "resistance_ohm": 46.6136,
+            "capacitance_ff": 12.196703
+          },
+          {
+            "layer": "metal2",
+            "resistance_ohm": 3.696,
+            "capacitance_ff": 0.836288
+          }
+        ]
+      },
+      {
+        "net": "XBIAS_nb1",
+        "resistance_ohm": 60.8899,
+        "capacitance_ff": 15.502369,
+        "by_layer": [
+          {
+            "layer": "metal0",
+            "resistance_ohm": 1.9563,
+            "capacitance_ff": 0.528122
+          },
+          {
+            "layer": "metal1",
+            "resistance_ohm": 47.5523,
+            "capacitance_ff": 12.43834
+          },
+          {
+            "layer": "metal2",
+            "resistance_ohm": 11.3813,
+            "capacitance_ff": 2.535908
+          }
+        ]
+      },
+      {
+        "net": "XBIAS_vb1",
+        "resistance_ohm": 120.033,
+        "capacitance_ff": 30.950438,
+        "by_layer": [
+          {
+            "layer": "metal0",
+            "resistance_ohm": 3.7146,
+            "capacitance_ff": 0.946594
+          },
+          {
+            "layer": "metal1",
+            "resistance_ohm": 105.0603,
+            "capacitance_ff": 27.501675
+          },
+          {
+            "layer": "metal2",
+            "resistance_ohm": 11.2581,
+            "capacitance_ff": 2.502168
+          }
+        ]
+      },
+      {
+        "net": "XBIAS_vb2",
+        "resistance_ohm": 127.74,
+        "capacitance_ff": 32.72961,
+        "by_layer": [
+          {
+            "layer": "metal0",
+            "resistance_ohm": 6.2971,
+            "capacitance_ff": 1.513317
+          },
+          {
+            "layer": "metal1",
+            "resistance_ohm": 106.7939,
+            "capacitance_ff": 27.957264
+          },
+          {
+            "layer": "metal2",
+            "resistance_ohm": 14.6491,
+            "capacitance_ff": 3.25903
+          }
+        ]
+      },
+      {
+        "net": "XBIAS_vfixmid",
+        "resistance_ohm": 71.2871,
+        "capacitance_ff": 18.592009,
+        "by_layer": [
+          {
+            "layer": "metal0",
+            "resistance_ohm": 1.8023,
+            "capacitance_ff": 0.459439
+          },
+          {
+            "layer": "metal1",
+            "resistance_ohm": 68.0592,
+            "capacitance_ff": 17.798702
+          },
+          {
+            "layer": "metal2",
+            "resistance_ohm": 1.4256,
+            "capacitance_ff": 0.333867
+          }
+        ]
+      },
+      {
+        "net": "XS1_nh",
+        "resistance_ohm": 83.9387,
+        "capacitance_ff": 20.44534,
+        "by_layer": [
+          {
+            "layer": "metal0",
+            "resistance_ohm": 6.3462,
+            "capacitance_ff": 1.359535
+          },
+          {
+            "layer": "metal1",
+            "resistance_ohm": 47.6315,
+            "capacitance_ff": 12.445914
+          },
+          {
+            "layer": "metal2",
+            "resistance_ohm": 29.9611,
+            "capacitance_ff": 6.639891
+          }
+        ]
+      },
+      {
+        "net": "XS1_nt",
+        "resistance_ohm": 60.5246,
+        "capacitance_ff": 15.327801,
+        "by_layer": [
+          {
+            "layer": "metal0",
+            "resistance_ohm": 2.5385,
+            "capacitance_ff": 0.566816
+          },
+          {
+            "layer": "metal1",
+            "resistance_ohm": 47.9835,
+            "capacitance_ff": 12.534482
+          },
+          {
+            "layer": "metal2",
+            "resistance_ohm": 10.0027,
+            "capacitance_ff": 2.226503
+          }
+        ]
+      },
+      {
+        "net": "XS2_nh",
+        "resistance_ohm": 68.568,
+        "capacitance_ff": 17.075594,
+        "by_layer": [
+          {
+            "layer": "metal0",
+            "resistance_ohm": 6.3462,
+            "capacitance_ff": 1.359535
+          },
+          {
+            "layer": "metal1",
+            "resistance_ohm": 48.3355,
+            "capacitance_ff": 12.627959
+          },
+          {
+            "layer": "metal2",
+            "resistance_ohm": 13.8864,
+            "capacitance_ff": 3.088099
+          }
+        ]
+      },
+      {
+        "net": "XS2_nt",
+        "resistance_ohm": 54.8339,
+        "capacitance_ff": 14.105066,
+        "by_layer": [
+          {
+            "layer": "metal0",
+            "resistance_ohm": 2.5385,
+            "capacitance_ff": 0.566816
+          },
+          {
+            "layer": "metal1",
+            "resistance_ohm": 48.6875,
+            "capacitance_ff": 12.721436
+          },
+          {
+            "layer": "metal2",
+            "resistance_ohm": 3.608,
+            "capacitance_ff": 0.816814
+          }
+        ]
+      },
+      {
+        "net": "XS3_nh",
+        "resistance_ohm": 70.7387,
+        "capacitance_ff": 17.584916,
+        "by_layer": [
+          {
+            "layer": "metal0",
+            "resistance_ohm": 6.3462,
+            "capacitance_ff": 1.359535
+          },
+          {
+            "layer": "metal1",
+            "resistance_ohm": 49.0395,
+            "capacitance_ff": 12.811641
+          },
+          {
+            "layer": "metal2",
+            "resistance_ohm": 15.3531,
+            "capacitance_ff": 3.41374
+          }
+        ]
+      },
+      {
+        "net": "XS3_nt",
+        "resistance_ohm": 63.6926,
+        "capacitance_ff": 16.091148,
+        "by_layer": [
+          {
+            "layer": "metal0",
+            "resistance_ohm": 2.5385,
+            "capacitance_ff": 0.566816
+          },
+          {
+            "layer": "metal1",
+            "resistance_ohm": 49.3915,
+            "capacitance_ff": 12.905118
+          },
+          {
+            "layer": "metal2",
+            "resistance_ohm": 11.7627,
+            "capacitance_ff": 2.619215
+          }
+        ]
+      },
+      {
+        "net": "XS4_nh",
+        "resistance_ohm": 72.9094,
+        "capacitance_ff": 18.094238,
+        "by_layer": [
+          {
+            "layer": "metal0",
+            "resistance_ohm": 6.3462,
+            "capacitance_ff": 1.359535
+          },
+          {
+            "layer": "metal1",
+            "resistance_ohm": 49.7435,
+            "capacitance_ff": 12.995323
+          },
+          {
+            "layer": "metal2",
+            "resistance_ohm": 16.8197,
+            "capacitance_ff": 3.73938
+          }
+        ]
+      },
+      {
+        "net": "XS4_nt",
+        "resistance_ohm": 63.8099,
+        "capacitance_ff": 16.142813,
+        "by_layer": [
+          {
+            "layer": "metal0",
+            "resistance_ohm": 2.5385,
+            "capacitance_ff": 0.566816
+          },
+          {
+            "layer": "metal1",
+            "resistance_ohm": 50.0955,
+            "capacitance_ff": 13.085527
+          },
+          {
+            "layer": "metal2",
+            "resistance_ohm": 11.176,
+            "capacitance_ff": 2.49047
+          }
+        ]
+      },
+      {
+        "net": "XS5_nh",
+        "resistance_ohm": 75.08,
+        "capacitance_ff": 18.60356,
+        "by_layer": [
+          {
+            "layer": "metal0",
+            "resistance_ohm": 6.3462,
+            "capacitance_ff": 1.359535
+          },
+          {
+            "layer": "metal1",
+            "resistance_ohm": 50.4475,
+            "capacitance_ff": 13.179004
+          },
+          {
+            "layer": "metal2",
+            "resistance_ohm": 18.2864,
+            "capacitance_ff": 4.065021
+          }
+        ]
+      },
+      {
+        "net": "XS5_nt",
+        "resistance_ohm": 63.9273,
+        "capacitance_ff": 16.194477,
+        "by_layer": [
+          {
+            "layer": "metal0",
+            "resistance_ohm": 2.5385,
+            "capacitance_ff": 0.566816
+          },
+          {
+            "layer": "metal1",
+            "resistance_ohm": 50.7995,
+            "capacitance_ff": 13.265936
+          },
+          {
+            "layer": "metal2",
+            "resistance_ohm": 10.5893,
+            "capacitance_ff": 2.361725
+          }
+        ]
+      },
+      {
+        "net": "bufmid",
+        "resistance_ohm": 131.4893,
+        "capacitance_ff": 32.657569,
+        "by_layer": [
+          {
+            "layer": "metal0",
+            "resistance_ohm": 5.5085,
+            "capacitance_ff": 1.27417
+          },
+          {
+            "layer": "metal1",
+            "resistance_ohm": 87.2139,
+            "capacitance_ff": 22.82075
+          },
+          {
+            "layer": "metal2",
+            "resistance_ohm": 38.7669,
+            "capacitance_ff": 8.562648
+          }
+        ]
+      },
+      {
+        "net": "ring1",
+        "resistance_ohm": 158.3754,
+        "capacitance_ff": 40.303574,
+        "by_layer": [
+          {
+            "layer": "metal0",
+            "resistance_ohm": 3.4015,
+            "capacitance_ff": 0.927297
+          },
+          {
+            "layer": "metal1",
+            "resistance_ohm": 125.8869,
+            "capacitance_ff": 32.947096
+          },
+          {
+            "layer": "metal2",
+            "resistance_ohm": 29.0869,
+            "capacitance_ff": 6.429181
+          }
+        ]
+      },
+      {
+        "net": "ring2",
+        "resistance_ohm": 102.7858,
+        "capacitance_ff": 26.382479,
+        "by_layer": [
+          {
+            "layer": "metal0",
+            "resistance_ohm": 3.1815,
+            "capacitance_ff": 0.789731
+          },
+          {
+            "layer": "metal1",
+            "resistance_ohm": 88.1115,
+            "capacitance_ff": 23.045127
+          },
+          {
+            "layer": "metal2",
+            "resistance_ohm": 11.4928,
+            "capacitance_ff": 2.547621
+          }
+        ]
+      },
+      {
+        "net": "ring3",
+        "resistance_ohm": 104.3698,
+        "capacitance_ff": 26.759784,
+        "by_layer": [
+          {
+            "layer": "metal0",
+            "resistance_ohm": 3.1815,
+            "capacitance_ff": 0.789731
+          },
+          {
+            "layer": "metal1",
+            "resistance_ohm": 88.8155,
+            "capacitance_ff": 23.225537
+          },
+          {
+            "layer": "metal2",
+            "resistance_ohm": 12.3728,
+            "capacitance_ff": 2.744517
+          }
+        ]
+      },
+      {
+        "net": "ring4",
+        "resistance_ohm": 105.9538,
+        "capacitance_ff": 27.137089,
+        "by_layer": [
+          {
+            "layer": "metal0",
+            "resistance_ohm": 3.1815,
+            "capacitance_ff": 0.789731
+          },
+          {
+            "layer": "metal1",
+            "resistance_ohm": 89.5195,
+            "capacitance_ff": 23.405946
+          },
+          {
+            "layer": "metal2",
+            "resistance_ohm": 13.2528,
+            "capacitance_ff": 2.941412
+          }
+        ]
+      },
+      {
+        "net": "ring5",
+        "resistance_ohm": 105.9303,
+        "capacitance_ff": 27.153209,
+        "by_layer": [
+          {
+            "layer": "metal0",
+            "resistance_ohm": 3.1815,
+            "capacitance_ff": 0.789731
+          },
+          {
+            "layer": "metal1",
+            "resistance_ohm": 90.2235,
+            "capacitance_ff": 23.57981
+          },
+          {
+            "layer": "metal2",
+            "resistance_ohm": 12.5253,
+            "capacitance_ff": 2.783668
+          }
+        ]
+      }
+    ]
+  }
+}
