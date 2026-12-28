@@ -176,12 +176,10 @@ def compose_deck(
     ]
     if num_threads:
         lines.append(f"set num_threads={num_threads}")
-    # pre_osdi takes an unquoted path and runs before the circuit is parsed.
+    # pre_osdi runs before the circuit is parsed. Quoted so that a PDK path
+    # containing spaces stays one argument.
     for osdi in pdk.osdi_paths:
-        path = absolute_path(osdi)
-        if any(c.isspace() for c in str(path)):
-            raise ValueError(f"OSDI library path must not contain whitespace: {path}")
-        lines.append(f"  pre_osdi {path}")
+        lines.append(f"  pre_osdi '{absolute_path(osdi)}'")
     lines += [f"  {analysis}" for analysis in tb.analyses]
     for name, expr in tb.measure.items():
         lines.append(f"  let m_{name} = {expr}")

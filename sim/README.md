@@ -56,7 +56,9 @@ with OSDI; the distro's ngspice 42 cannot load these objects.
 
 The harness finds the tree through `PDK_ROOT`, `SG13CMOS5L_PDK_PATH` or the
 usual prefixes. It reads the revision from `SOURCES`, `.pdk-revision`, an
-artifact-store `.pdk-store.json`, or the checkout's git HEAD.
+artifact-store `.pdk-store.json`, or the checkout's git HEAD. A git checkout
+with uncommitted changes to tracked files reports `<HEAD>-dirty` and fails the
+pin check; the untracked OSDI objects do not count.
 
 ## Run
 

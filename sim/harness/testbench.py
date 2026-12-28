@@ -480,8 +480,17 @@ class Testbench:
 
     @property
     def locked_include_paths(self) -> tuple[Path, ...]:
-        """The frozen copies once :func:`freeze` has run, else the materialized files."""
-        return self.frozen_locked or tuple(item.source for item in self.locked_inputs)
+        """The frozen copies of :attr:`locked_inputs`.
+
+        Raises ValueError before :func:`freeze` has run: the materialized files
+        may have changed since they were hash-verified, so they are never
+        simulated directly.
+        """
+        if self.locked_inputs and not self.frozen_locked:
+            raise ValueError(
+                f"{self.name}: locked inputs are not frozen; call freeze() before "
+                "composing or running a deck")
+        return self.frozen_locked
 
     @property
     def experiment(self) -> str:

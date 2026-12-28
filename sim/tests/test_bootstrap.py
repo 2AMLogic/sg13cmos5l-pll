@@ -18,7 +18,7 @@ from unittest import mock
 from sim.harness import cli, reuse, runner
 from sim.harness.corners import build_grid, resolve_corners
 from sim.harness.pdk import find_pdk
-from sim.harness.testbench import load
+from sim.harness.testbench import freeze, load
 
 SIM_DIR = Path(__file__).resolve().parents[1]
 SMOKE = SIM_DIR / "sg13cmos5l-vco-smoke"
@@ -83,6 +83,11 @@ class Sandbox(unittest.TestCase):
                              "--workdir", str(self.tmp / "work")])
         return code, out.getvalue() + err.getvalue()
 
+    def frozen_tb(self):
+        tb = load(SMOKE)
+        freeze(tb, Path(tempfile.mkdtemp(dir=self.tmp)))
+        return tb
+
     def point(self):
         return build_grid(resolve_corners(["tt"]), [27], [3.3])[0]
 
@@ -97,13 +102,13 @@ class Sandbox(unittest.TestCase):
         self.assertIn("required OSDI file missing", output)
         self.assertIn("psp103.osdi", output)
         self.assertFalse((self.tmp / "launched").exists())
-        result = runner.run_point(load(SMOKE), find_pdk(SIM_DIR), self.point(), self.tmp / "p")
+        result = runner.run_point(self.frozen_tb(), find_pdk(SIM_DIR), self.point(), self.tmp / "p")
         self.assertEqual(result.status, "error")
         self.assertIn("psp103.osdi", result.message)
 
     def test_ignored_model_fails_despite_exit_zero_and_valid_period(self):
         os.environ["FAKE_WARNING"] = "Unknown model type psp103va - ignored"
-        result = runner.run_point(load(SMOKE), find_pdk(SIM_DIR), self.point(), self.tmp / "p")
+        result = runner.run_point(self.frozen_tb(), find_pdk(SIM_DIR), self.point(), self.tmp / "p")
         self.assertEqual(result.status, "failed")
         self.assertEqual(result.measurements["clk_period_s"], 1.41962e-9)
         self.assertIn("dropped a device model", result.message)
@@ -117,6 +122,65 @@ class Sandbox(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertIn("does not match the reuse.lock.json entry", output)
         self.assertFalse((self.tmp / "launched").exists())
+
+    def test_unfrozen_locked_input_is_not_launched(self):
+        tb = load(SMOKE)
+        self.cached.write_bytes(self.netlist + b"* edited after load\n")
+        with self.assertRaisesRegex(ValueError, "not frozen"):
+            runner.run_point(tb, find_pdk(SIM_DIR), self.point(), self.tmp / "p")
+        self.assertFalse((self.tmp / "launched").exists())
+
+    def test_frozen_locked_input_ignores_later_cache_edits(self):
+        tb = self.frozen_tb()
+        self.cached.write_bytes(self.netlist + b"* edited after load\n")
+        deck = runner.compose_deck(tb, find_pdk(SIM_DIR), self.point())
+        self.assertNotIn(str(self.cached), deck)
+        self.assertEqual(tb.locked_include_paths[0].read_bytes(), self.netlist)
+
+    def test_modified_git_checkout_is_refused(self):
+        (self.pdk_dir / ".pdk-revision").unlink()
+        root = self.pdk_dir.parent
+        # A model file reached through a symlink into a sibling variant.
+        target = root / "ihp-sg13g2" / "cornerMOShv.lib"
+        target.parent.mkdir()
+        lib = self.pdk_dir / CONFIG["model_lib"]
+        lib.rename(target)
+        lib.symlink_to(target)
+
+        def git(*args):
+            return subprocess.run(
+                ["git", "-C", str(root), "-c", "user.name=t", "-c", "user.email=t@t",
+                 "-c", "commit.gpgsign=false", "-c", "core.hooksPath=/dev/null", *args],
+                capture_output=True, text=True, check=True).stdout.strip()
+
+        git("init", "-q")
+        git("add", "-A", "--", ".", ":!*.osdi")
+        git("commit", "-qm", "pdk")
+        head = git("rev-parse", "HEAD")
+        pdk = find_pdk(SIM_DIR)
+        self.assertEqual(pdk.version, head)  # untracked OSDI files do not count
+        original = target.read_text()
+        target.write_text(original + "* edited\n")
+        self.assertEqual(pdk.version, head + "-dirty")
+        code, output = self.run_cli()
+        self.assertEqual(code, 3, output)
+        self.assertFalse((self.tmp / "launched").exists())
+        git("add", "-u")
+        self.assertEqual(pdk.version, head + "-dirty")  # staged counts too
+
+    def test_pdk_path_with_a_space_is_quoted(self):
+        moved = self.tmp / "PDK checkout"
+        (self.tmp / "pdk").rename(moved)
+        os.environ["SG13CMOS5L_PDK_PATH"] = str(moved / "ihp-sg13cmos5l")
+        code, output = self.run_cli()
+        self.assertEqual(code, 0, output)
+        deck = runner.compose_deck(self.frozen_tb(), find_pdk(SIM_DIR), self.point())
+        self.assertIn(f"pre_osdi '{moved}/ihp-sg13cmos5l/", deck)
+
+    def test_manifest_evidence_states_no_run_results(self):
+        evidence = json.dumps(load(SMOKE).evidence.as_dict())
+        for claim in ("is 0 to", "moved the period", "store marker", "Operating point"):
+            self.assertNotIn(claim, evidence)
 
     def test_undefined_section_is_refused(self):
         (self.pdk_dir / CONFIG["res_lib"]).write_text(".LIB res_other\n.ENDL\n")

@@ -167,6 +167,12 @@ class Pdk:
         directory or its parent), ``.pdk-store.json`` (artifact-store installs;
         its ``name`` must match the variant), or the HEAD of a git checkout
         of the combined PDK tree.
+
+        A git checkout with staged or unstaged changes to tracked files reports
+        ``<HEAD>-dirty``, which matches no pin: HEAD does not describe the
+        models that would be simulated. The whole checkout is examined because
+        variants symlink into their siblings. Untracked files (the locally
+        built OSDI libraries) are ignored.
         """
         for marker in (self.path / "SOURCES", self.path / ".pdk-revision",
                        self.path.parent / ".pdk-revision"):
@@ -184,14 +190,19 @@ class Pdk:
                 pass
             return "unknown"
         if (self.path.parent / ".git").exists():
+            git = ["git", "--no-optional-locks", "-C", str(self.path.parent)]
             try:
-                proc = subprocess.run(
-                    ["git", "-C", str(self.path.parent), "rev-parse", "HEAD"],
+                head = subprocess.run(
+                    [*git, "rev-parse", "HEAD"],
+                    capture_output=True, text=True, check=False)
+                status = subprocess.run(
+                    [*git, "status", "--porcelain", "--untracked-files=no"],
                     capture_output=True, text=True, check=False)
             except OSError:
                 return "unknown"
-            if proc.returncode == 0:
-                return proc.stdout.strip()
+            if head.returncode == 0 and status.returncode == 0:
+                dirty = "-dirty" if status.stdout.strip() else ""
+                return head.stdout.strip() + dirty
         return "unknown"
 
     def provenance(self) -> dict:
