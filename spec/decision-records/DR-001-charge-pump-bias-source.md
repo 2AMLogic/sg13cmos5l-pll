@@ -21,7 +21,7 @@ on-chip current reference in the first version.
 | `IREF` value | 10 µA |
 | `IREF` tolerance assumed in the error budget | ±1 % over temperature and supply (user's source) |
 | `IREF` polarity | flows **into** the `IREF` pin (source to `VDD`, sink on chip) |
-| `IREF` pin voltage | sits about 0.9 to 1.2 V above `VSS`; the source must comply up to 1.3 V |
+| `IREF` pin voltage | sits about 0.75 to 1.05 V above `VSS` (design probes at four corners); the source must comply up to 1.3 V |
 | `IBP`, `ICP` | the block **sinks** the trimmed current |
 | `IBN`, `ICN` | the block **pushes** the trimmed current |
 | Trim | `B2:B0`, binary; code 0 to 7 = 2.5, 3.75, 5, 10, 11, 20, 40, 80 µA |
@@ -99,5 +99,5 @@ were widened (1 to 2 um, 2 to 4 um) and the bias resistor shortened (96 to
 
 - The PLL gains pins: `IREF` and `B2:B0`.
 - Results are schematic level. Layout matching of 0.25 µA units is untested.
-- Current draw from `VDD` for the bias itself: 20 µA of internal reference
-  branches plus the four pin currents.
+- Current draw from `VDD`: the 10 µA `IREF`, one internal 10 µA branch for the
+  PMOS bias, and the four pin currents.

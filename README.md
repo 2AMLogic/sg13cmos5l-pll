@@ -37,7 +37,7 @@ taped out, and nothing has been measured.
 
 **Not here yet:**
 
-- **Any design file.** The six sub-blocks (phase detector, charge pump, loop
+- **Sub-block schematics here.** The six sub-blocks (phase detector, charge pump, loop
   filter, VCO, divider, lock detector) already exist for SG13CMOS5L in
   [sg13g2-pll](https://github.com/2AMLogic/sg13g2-pll/tree/main/design/sg13cmos5l). They have layouts there; the
   divider's is being redrawn after a design change
@@ -45,8 +45,12 @@ taped out, and nothing has been measured.
   does not plan a second design.
 - **A whole PLL.** No top-level cell joins the six blocks, on any PDK flavor in
   that repo. That assembly, and proving it as one circuit, is this repo's work.
-- **A bias source.** The charge pump takes its reference currents from pins, and
-  the trim that sets them is not drawn.
+- **A verified bias in the loop.** The bias source and trim are drawn
+  ([DR-001](spec/decision-records/DR-001-charge-pump-bias-source.md), proposed:
+  external 10 µA reference, on-chip mirrors and 3-bit trim) and simulated
+  against the charge pump at schematic level. It has not been run in a closed
+  loop or laid out, and the [trim rule](spec/trim-rule.md) covers only points
+  the sibling simulated.
 - **A frequency range that survives layout.** The extracted VCO is much slower
   than its schematic (issue #4), so no output range is offered yet.
 
