@@ -79,17 +79,17 @@ there is no defensible number yet.
 | Output frequency range | OPEN | — | OPEN |
 | Reference frequency | OPEN | — | OPEN |
 | Reference input signal | CMOS square wave, rising-edge triggered, 30 % to 70 % duty; input high and low levels OPEN | — | PROPOSED |
-| Multiplication ratio N | 64 to 127, every integer | — | RATIFIED |
+| Multiplication ratio N | 64 to 127, every integer | — | PROPOSED |
 | Band selection | OPEN. `B0`, `B1` are static inputs; the rule for setting them and the charge-pump trim is not written | — | OPEN |
-| Loop bandwidth | below one tenth of the reference frequency, at every supported setting | — | RATIFIED |
-| Phase margin | ≥ 45° at every supported setting | — | RATIFIED |
+| Loop bandwidth | below one tenth of the reference frequency, at every supported setting | — | PROPOSED |
+| Phase margin | ≥ 45° at every supported setting | — | PROPOSED |
 | Lock time | OPEN. Proposed lock criterion: frequency error < 1 % and phase error < 5 % of the reference period, held for at least 20 consecutive reference cycles and on every one of the final 20 cycles of the run | — | OPEN |
 | Period jitter | OPEN | — | OPEN |
 | Integrated jitter and phase noise | not specified | — | PROPOSED |
 | Reference spur | OPEN | — | OPEN |
 | Supply sensitivity | OPEN | — | OPEN |
 | Output duty cycle | 45 % to 55 % | — | PROPOSED |
-| Output levels | high ≥ 0.9 × `VDD`, low ≤ 0.1 × `VDD` into ≤ 50 fF | — | RATIFIED |
+| Output levels | high ≥ 0.9 × `VDD`, low ≤ 0.1 × `VDD` into ≤ 50 fF | — | PROPOSED |
 | Lock flag | OPEN. Polarity and thresholds are unsettled in the source block | — | OPEN |
 | Power | OPEN, to be stated at a named output frequency | — | OPEN |
 | Area | OPEN | — | OPEN |
