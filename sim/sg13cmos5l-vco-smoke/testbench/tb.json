@@ -1,0 +1,36 @@
+{
+  "name": "sg13cmos5l-vco-smoke",
+  "netlist": "vco-smoke.spice",
+  "locked_inputs": ["design/sg13cmos5l/netlist/vco.spice"],
+  "description": "One CLK period of the pinned schematic VCO (VCTRL=1.65 V, B1:B0=00).",
+  "claim": "Harness bootstrap: the pinned schematic VCO oscillates on SG13CMOS5L at the points listed in this record. Not a spec verification.",
+  "netlist_provenance": "schematic",
+  "nominal_supply_v": 3.3,
+  "supply_tolerance": 0,
+  "temperatures_c": [27],
+  "corners": ["tt"],
+  "analyses": [
+    "tran 20p 150n",
+    "meas tran clk_period trig v(clk) val=1.65 rise=8 targ v(clk) val=1.65 rise=9"
+  ],
+  "measure": {
+    "clk_period_s": "clk_period",
+    "delta_vs_sibling_pct": "(clk_period/1.41962e-9-1)*100"
+  },
+  "evidence": {
+    "record_kind": "characterization",
+    "data_provenance": "simulated (ngspice, schematic netlist)",
+    "extra": {
+      "Stimulus": "VCTRL 1.65 V, B1:B0 = 00; period between CLK rising crossings 8 and 9 at 1.65 V",
+      "Reference": "1.41962 ns schematic, sg13g2-pll@ed38c284 sim/sg13cmos5l-klt-pex-signoff RECORD-014"
+    },
+    "notes": [
+      "delta_vs_sibling_pct compares this run's period with the reference, which was taken at mos_tt / res_typ / cap_typ, 27 C, VDD 3.3 V and is given to 6 significant figures.",
+      "Deck differences from the reference: this deck includes the locked hierarchical `vco` subckt, the reference a flattened copy (`pll_vco`, device cards verbatim); the reference adds an unconnected 0 V source on `vsubs`; this harness runs ngspice directly with num_threads=1 rather than through `klt sim`, and also preloads cap_cmomf.osdi.",
+      "The sibling record does not attest the PDK it ran (it cites the install marker)."
+    ]
+  },
+  "checks": {
+    "clk_period_s": {"min": 1e-12, "description": "finite positive period"}
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "_comment": "Sub-block netlists reused from 2AMLogic/sg13g2-pll (schematic, not extracted). Read at the pinned commit, never edited here. sim/tools/fetch-reuse.py materializes and verifies them. Move the pin only with a decision record naming the old and new commit.",
+  "schema_version": 1,
+  "sources": [
+    {
+      "repo": "2AMLogic/sg13g2-pll",
+      "commit": "ed38c2847a5e5288d55516b733421a5e5ed4a6c4",
+      "mode": "pin",
+      "files": [
+        {
+          "path": "design/sg13cmos5l/netlist/pfd.spice",
+          "sha256": "c4a848e83ceeb1f8440609b629575b4266bf72eb1c3f2a308882ed7a99597587"
+        },
+        {
+          "path": "design/sg13cmos5l/netlist/cp.spice",
+          "sha256": "f2f1e8887861508d3aea27f2830a7bc86dc708ee0d63b8d0e5161fd8d5e45a75"
+        },
+        {
+          "path": "design/sg13cmos5l/netlist/loop_filter.spice",
+          "sha256": "0a3f551bffdbc76388011d873b85f159ad066489b09970600495e255edd6724d"
+        },
+        {
+          "path": "design/sg13cmos5l/netlist/vco.spice",
+          "sha256": "cbca345d40c5be4b8c8686451c53304600b29fbde6b0349c8d306e11092435c8"
+        },
+        {
+          "path": "design/sg13cmos5l/netlist/divider_chain.spice",
+          "sha256": "38d700beef5fe89011d398b9cf34fd32a25e2c93d65fe20843bad01cd9e92d4c"
+        },
+        {
+          "path": "design/sg13cmos5l/netlist/lock_detector.spice",
+          "sha256": "0730a067c2a37041a1814be8d31177986da1d0b0c5583f8ca0b04986e27cc1a9"
+        }
+      ]
+    }
+  ]
+}
