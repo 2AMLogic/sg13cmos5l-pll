@@ -1,0 +1,308 @@
+{
+ "engine": "ngspice",
+ "netlist": "tb_dc.sp",
+ "netlist_source": "schematic",
+ "models": {
+  "lib": "$PDK_ROOT/ihp-sg13cmos5l/libs.tech/ngspice/models/cornerMOShv.lib"
+ },
+ "analysis": {
+  "kind": "dc",
+  "args": "Vs 0 1 0.5 Vsel 0 1 1"
+ },
+ "measurements": [
+  {
+   "name": "c0_ibp_a",
+   "expr": "i(vibp0)[1]",
+   "unit": "A"
+  },
+  {
+   "name": "c0_icp_a",
+   "expr": "i(vicp0)[1]",
+   "unit": "A"
+  },
+  {
+   "name": "c0_ibn_a",
+   "expr": "i(vibn0)[1]",
+   "unit": "A"
+  },
+  {
+   "name": "c0_icn_a",
+   "expr": "i(vicn0)[1]",
+   "unit": "A"
+  },
+  {
+   "name": "c0_dn10",
+   "expr": "i(vo0)[1]",
+   "unit": "A"
+  },
+  {
+   "name": "c0_up10",
+   "expr": "-i(vo0)[4]",
+   "unit": "A"
+  },
+  {
+   "name": "c1_ibp_a",
+   "expr": "i(vibp1)[1]",
+   "unit": "A"
+  },
+  {
+   "name": "c1_icp_a",
+   "expr": "i(vicp1)[1]",
+   "unit": "A"
+  },
+  {
+   "name": "c1_ibn_a",
+   "expr": "i(vibn1)[1]",
+   "unit": "A"
+  },
+  {
+   "name": "c1_icn_a",
+   "expr": "i(vicn1)[1]",
+   "unit": "A"
+  },
+  {
+   "name": "c1_dn10",
+   "expr": "i(vo1)[1]",
+   "unit": "A"
+  },
+  {
+   "name": "c1_up10",
+   "expr": "-i(vo1)[4]",
+   "unit": "A"
+  },
+  {
+   "name": "c2_ibp_a",
+   "expr": "i(vibp2)[1]",
+   "unit": "A"
+  },
+  {
+   "name": "c2_icp_a",
+   "expr": "i(vicp2)[1]",
+   "unit": "A"
+  },
+  {
+   "name": "c2_ibn_a",
+   "expr": "i(vibn2)[1]",
+   "unit": "A"
+  },
+  {
+   "name": "c2_icn_a",
+   "expr": "i(vicn2)[1]",
+   "unit": "A"
+  },
+  {
+   "name": "c2_dn10",
+   "expr": "i(vo2)[1]",
+   "unit": "A"
+  },
+  {
+   "name": "c2_up10",
+   "expr": "-i(vo2)[4]",
+   "unit": "A"
+  },
+  {
+   "name": "c3_ibp_a",
+   "expr": "i(vibp3)[1]",
+   "unit": "A"
+  },
+  {
+   "name": "c3_icp_a",
+   "expr": "i(vicp3)[1]",
+   "unit": "A"
+  },
+  {
+   "name": "c3_ibn_a",
+   "expr": "i(vibn3)[1]",
+   "unit": "A"
+  },
+  {
+   "name": "c3_icn_a",
+   "expr": "i(vicn3)[1]",
+   "unit": "A"
+  },
+  {
+   "name": "c3_dn10",
+   "expr": "i(vo3)[1]",
+   "unit": "A"
+  },
+  {
+   "name": "c3_up10",
+   "expr": "-i(vo3)[4]",
+   "unit": "A"
+  },
+  {
+   "name": "c4_ibp_a",
+   "expr": "i(vibp4)[1]",
+   "unit": "A"
+  },
+  {
+   "name": "c4_icp_a",
+   "expr": "i(vicp4)[1]",
+   "unit": "A"
+  },
+  {
+   "name": "c4_ibn_a",
+   "expr": "i(vibn4)[1]",
+   "unit": "A"
+  },
+  {
+   "name": "c4_icn_a",
+   "expr": "i(vicn4)[1]",
+   "unit": "A"
+  },
+  {
+   "name": "c4_dn10",
+   "expr": "i(vo4)[1]",
+   "unit": "A"
+  },
+  {
+   "name": "c4_up10",
+   "expr": "-i(vo4)[4]",
+   "unit": "A"
+  },
+  {
+   "name": "c5_ibp_a",
+   "expr": "i(vibp5)[1]",
+   "unit": "A"
+  },
+  {
+   "name": "c5_icp_a",
+   "expr": "i(vicp5)[1]",
+   "unit": "A"
+  },
+  {
+   "name": "c5_ibn_a",
+   "expr": "i(vibn5)[1]",
+   "unit": "A"
+  },
+  {
+   "name": "c5_icn_a",
+   "expr": "i(vicn5)[1]",
+   "unit": "A"
+  },
+  {
+   "name": "c5_dn10",
+   "expr": "i(vo5)[1]",
+   "unit": "A"
+  },
+  {
+   "name": "c5_up10",
+   "expr": "-i(vo5)[4]",
+   "unit": "A"
+  },
+  {
+   "name": "c6_ibp_a",
+   "expr": "i(vibp6)[1]",
+   "unit": "A"
+  },
+  {
+   "name": "c6_icp_a",
+   "expr": "i(vicp6)[1]",
+   "unit": "A"
+  },
+  {
+   "name": "c6_ibn_a",
+   "expr": "i(vibn6)[1]",
+   "unit": "A"
+  },
+  {
+   "name": "c6_icn_a",
+   "expr": "i(vicn6)[1]",
+   "unit": "A"
+  },
+  {
+   "name": "c6_dn10",
+   "expr": "i(vo6)[1]",
+   "unit": "A"
+  },
+  {
+   "name": "c6_up10",
+   "expr": "-i(vo6)[4]",
+   "unit": "A"
+  },
+  {
+   "name": "c7_ibp_a",
+   "expr": "i(vibp7)[1]",
+   "unit": "A"
+  },
+  {
+   "name": "c7_icp_a",
+   "expr": "i(vicp7)[1]",
+   "unit": "A"
+  },
+  {
+   "name": "c7_ibn_a",
+   "expr": "i(vibn7)[1]",
+   "unit": "A"
+  },
+  {
+   "name": "c7_icn_a",
+   "expr": "i(vicn7)[1]",
+   "unit": "A"
+  },
+  {
+   "name": "c7_dn10",
+   "expr": "i(vo7)[1]",
+   "unit": "A"
+  },
+  {
+   "name": "c7_up10",
+   "expr": "-i(vo7)[4]",
+   "unit": "A"
+  }
+ ],
+ "corners": {
+  "process": [
+   {
+    "name": "tt_rtyp_mismatch",
+    "sections": [
+     "mos_tt_mismatch",
+     {
+      "lib": "$PDK_ROOT/ihp-sg13cmos5l/libs.tech/ngspice/models/cornerRES.lib",
+      "section": "res_typ_mismatch"
+     }
+    ]
+   }
+  ],
+  "temperature_c": [
+   -40,
+   27,
+   125
+  ],
+  "supply_v": {
+   "vdd": [
+    3.3
+   ]
+  }
+ },
+ "options": {
+  "osdi_preload": [
+   "$PDK_ROOT/ihp-sg13cmos5l/libs.tech/ngspice/osdi/psp103.osdi",
+   "$PDK_ROOT/ihp-sg13cmos5l/libs.tech/ngspice/osdi/psp103_nqs.osdi",
+   "$PDK_ROOT/ihp-sg13cmos5l/libs.tech/ngspice/osdi/r3_cmc.osdi",
+   "$PDK_ROOT/ihp-sg13cmos5l/libs.tech/ngspice/osdi/mosvar.osdi"
+  ],
+  "stage_model_inputs": true,
+  "ngspice_init": [
+   "set numdgt=10",
+   "set num_threads=1"
+  ],
+  "timeout_s": 900,
+  "keep_artifacts": true
+ },
+ "backend": "batch",
+ "batch": {
+  "capacity_wait_s": 600,
+  "job_timeout_s": 3400
+ },
+ "monte_carlo": {
+  "n": 100,
+  "seed": 5,
+  "vary": "mismatch",
+  "quantiles": [
+   0.5,
+   50,
+   99.5
+  ]
+ }
+}
