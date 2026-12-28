@@ -12,7 +12,7 @@ Rule: set `B1:B0` of the VCO to *band* and the bias `B2:B0` to *code*. A code is
 listed only if `f_c < f_ref/10` and PM >= 45 deg at **every** PVT bundle and
 control-voltage interval the sibling simulated for that exact (`f_ref`, `N`, band).
 The code shown first has the largest worst-case PM. `marginal` = that worst case is
-within 2 deg of 45, or `f_c` within 6 % of the ceiling (the bias current limit).
+within 2 deg of 45, or `f_c` within 6 % of the ceiling (DR-001 allows the current 6 % error).
 Any (`f_ref`, `N`, band) not in the table is **unsupported: no simulation**.
 Bundles: fast = ff/-40 C/res_bcs, typ = tt/27 C, slow = ss/125 C/res_wcs.
 Supply was not swept in the sibling runs.
