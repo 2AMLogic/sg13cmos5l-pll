@@ -54,7 +54,7 @@ def check_grid(report, label, problems):
     expected = {(p["name"], t, v, s) for p in grid["process"] for t in grid["temperature_c"]
                 for v in grid["supply_v"]["vdd"] for s in samples}
     got = Counter((c["process"], c["temperature_c"], c["supply_v"]["vdd"],
-                   c.get("monte_carlo", {}).get("sample_index")) for c in report["corners"])
+                   (c.get("monte_carlo") or {}).get("sample_index")) for c in report["corners"])
     for what, keys in (("missing", expected - set(got)), ("unexpected", set(got) - expected),
                        ("repeated", {k for k, n in got.items() if n > 1})):
         if keys:

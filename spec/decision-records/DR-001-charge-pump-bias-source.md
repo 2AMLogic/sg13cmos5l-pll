@@ -45,7 +45,7 @@ on-chip current reference in the first version.
   code below it, plus one more. Adding a segment adds a positive current, so
   codes stay ordered under device mismatch **by construction**, to the extent
   that the pin voltage shift between codes changes the other segments by less
-  than the step (checked, not assumed: see the Monte Carlo record).
+  than the step. Under mismatch this is not yet checked (see Evidence still open).
 - An unused segment has its cascode gate tied to its rail.
 - Each polarity uses a wide-swing cascode: one `rppd` (`w=1u l=72u`) carries
   `IREF` between the cascode gate and the source gate. The resistor sets
@@ -73,7 +73,7 @@ written; the grid results had not.
 | Supply sensitivity of a pin current | at most 2 %/V |
 | Ordering | strictly increasing with code on each pin at every PVT point |
 | Control-voltage range for `cp` checks | 0.3 V to `VDD` − 0.4 V |
-| Startup | from all nodes at 0 V, `VDD` ramp 0 to nominal in 10 µs: every pin within 5 % of its nominal at 60 µs and at 100 µs; also with `IREF` switched on at 30 µs |
+| Startup | from all nodes at 0 V, the `cp` output included (it follows `VDD` up to 1.5 V), `VDD` ramp 0 to nominal in 10 µs: every pin within 5 % of its nominal at 60 µs and at 100 µs; also with `IREF` switched on at 30 µs |
 
 Up/down mismatch and pump-current flatness over the control-voltage range are
 **recorded, without a limit here**. They are properties of `cp`, which belongs
@@ -81,6 +81,15 @@ to `sg13g2-pll`.
 
 Loop-filter capacitor spread does not enter: the bias block has no capacitors,
 and no stability claim is made here.
+
+## Evidence still open
+
+Record `20261228-231800-ce4b8a0` does not establish two things this record
+states. Its startup runs held the `cp` output at 1.5 V throughout the supply
+ramp, so the startup limit is **not yet shown**. Its Monte Carlo runs put each
+code on a different bias instance, so ordering under mismatch is **untested**.
+The benches are corrected; neither grid has been rerun. See
+[the superseding record](../../sim/sg13cmos5l-bias-trim/records/20261229-034000-96a61c2.md).
 
 ## Sizing history
 

@@ -1,10 +1,15 @@
 """Static checks on the charge-pump bias source (DR-001). No simulator needed."""
+import contextlib
+import copy
 import importlib.util
+import io
 import json
 import re
+import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -18,6 +23,8 @@ def _load(path, name):
 
 GEN = _load(ROOT / "design" / "gen_bias_trim.py", "gen_bias_trim")
 BENCH = _load(ROOT / "sim" / "sg13cmos5l-bias-trim" / "testbench" / "gen_requests.py", "gen_requests")
+TB = Path(BENCH.__file__).parent
+RECORD = TB.parent / "corners" / "20261228-231800-ce4b8a0"
 NETLIST = (ROOT / "design" / "netlist" / "bias_trim.spice").read_text()
 
 
@@ -91,7 +98,7 @@ class BiasTrimTest(unittest.TestCase):
             self.assertIn("mm_ok=1", words, words[0])
 
         analyzer = _load(tb / "analyze.py", "bias_trim_analysis")
-        report = tb.parent / "corners" / "20261228-231800-ce4b8a0" / "mc.report.json.gz"
+        report = RECORD / "mc.report.json.gz"
         lines = []
         with tempfile.TemporaryDirectory() as out:
             analyzer.analyze_mc(analyzer.load(report), Path(out), [], lines)
@@ -102,7 +109,74 @@ class BiasTrimTest(unittest.TestCase):
     def test_committed_decks_match_generator(self):
         tb = ROOT / "sim" / "sg13cmos5l-bias-trim" / "testbench"
         self.assertEqual((tb / "tb_dc.sp").read_text(), BENCH.dc_deck())
+        self.assertEqual((tb / "tb_mc.sp").read_text(), BENCH.mc_deck())
         self.assertEqual((tb / "tb_startup.sp").read_text(), BENCH.startup_deck())
+
+    def test_mismatch_ordering_is_measured_on_one_instance(self):
+        deck = BENCH.mc_deck()
+        self.assertEqual(len(re.findall(r"^X\S+ .* bias_trim$", deck, re.M)), 1)
+        for name, expr in BENCH.mc_measurements():
+            code = int(name[1])
+            self.assertIn(f"0)[{code + 8 * name.endswith('_up10')}]", expr, name)
+
+    def test_startup_pump_output_is_not_driven_before_the_supply(self):
+        outputs = re.findall(r"^\S*vo\S* vo\S+ 0 (.*)$", BENCH.startup_deck(), re.M | re.I)
+        self.assertEqual(outputs, ["v=min(v(vdd),1.5)"] * 4)
+
+
+class AnalyzerTest(unittest.TestCase):
+    """The reducer must not certify a partial run or a rounded-down miss."""
+
+    def setUp(self):
+        self.tool = _load(TB / "analyze.py", "bias_trim_analysis")
+        self.startup = self.tool.load(RECORD / "startup.report.json.gz")
+        # the archived run predates the initial-condition measurements
+        for corner in self.startup["corners"]:
+            corner["measurements"] += [{"name": f"{tag}_vout_t0_v", "value": 0.0}
+                                       for tag in ("a0", "a7", "b0", "b7")]
+
+    def _grid_problems(self, corners):
+        problems = []
+        self.tool.check_grid({"corners": corners}, "startup", problems)
+        return "\n".join(problems)
+
+    def test_grid_must_be_complete(self):
+        corners = self.startup["corners"]
+        self.assertEqual(self._grid_problems(corners), "")
+        self.assertIn("134 missing units of 135", self._grid_problems(corners[:1]))
+        self.assertIn("1 repeated units", self._grid_problems(corners + corners[:1]))
+        stray = {**corners[0], "temperature_c": 85}
+        self.assertIn("1 unexpected units", self._grid_problems(corners + [stray]))
+
+    def test_partial_run_exits_nonzero_and_writes_nothing(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            partial = Path(tmp) / "startup.json"
+            partial.write_text(json.dumps({"corners": self.startup["corners"][:1]}))
+            out = Path(tmp) / "out"
+            argv = ["analyze.py", str(RECORD / "dc.report.json.gz"),
+                    str(RECORD / "mc.report.json.gz"), str(partial), str(out)]
+            with mock.patch.object(sys, "argv", argv), contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(self.tool.main(), 1)
+            self.assertFalse(out.exists())
+
+    def _startup_problems(self, name, value):
+        report = copy.deepcopy(self.startup)
+        for m in report["corners"][0]["measurements"]:
+            if m["name"] == name:
+                m["value"] = value
+        problems = []
+        with tempfile.TemporaryDirectory() as out:
+            self.tool.analyze_startup(report, Path(out), problems, [])
+        return problems
+
+    def test_limit_is_applied_before_rounding(self):
+        # +5.0004 %, which rounds to 5.000
+        self.assertIn("startup limit missed", self._startup_problems("a0_ibp_t60_a", 2.62501e-6))
+
+    def test_pump_output_must_start_at_zero(self):
+        self.assertEqual(self._startup_problems("a0_vout_t0_v", 0.0), [])
+        self.assertIn("startup did not begin with the pump output at 0 V",
+                      self._startup_problems("a0_vout_t0_v", 1.5))
 
 
 if __name__ == "__main__":
