@@ -3,7 +3,8 @@
 
     study.py <klt sim outdir> <result dir>
 
-Writes settings.csv (every band / interval / f_ref / trim code), pvt.csv.gz
+Writes settings.csv (every band / interval / f_ref / trim code), filter.csv,
+mos_cv.csv, pvt.csv.gz
 (every PVT point of every setting) and summary.json.
 """
 
@@ -152,7 +153,13 @@ def detail(best):
         for k in corners(SPREAD):
             fc, pm = lp.sampled_margins(fref * 1e6, k)
             sampled.append(-999.0 if pm is None else pm)
-    out = dict(pm_interior_min_deg=round(interior, 3),
+    # Extracted wiring capacitance may overlap the MoM model's own substrate
+    # term, so also evaluate with it removed.
+    bare = [(k1, k2, 0.0) for k1, k2 in itertools.product((1 - SPREAD, 1, 1 + SPREAD), repeat=2)]
+    pm_bare, fc_bare, _ = evaluate([lp for _, lp in loops], bare)
+    out = dict(passes_no_wiring_c=pm_bare >= PM_MIN and fc_bare < fref * 1e5,
+               pm_no_wiring_c_deg=round(pm_bare, 3), fc_no_wiring_c_khz=round(fc_bare / 1e3, 1),
+               pm_interior_min_deg=round(interior, 3),
                pm_sampled_min_deg=round(min(sampled), 2), mos={})
     ref_c1 = DATA.lf["typ", 27][1].at(1e6)[0].imag / (2 * 3.141592653589793 * 1e6)
     for name in MOS_CANDIDATES:
@@ -189,6 +196,35 @@ def write_csv(path, rows, compress=False):
     path.write_bytes(gzip.compress(data, mtime=0) if compress else data)
 
 
+def filter_table():
+    """Filter zero from the measured elements, at zero and +/- spread."""
+    par, rows = DATA.par, []
+    for res, temp in itertools.product(g.RES, g.TEMPS):
+        yr, yc = DATA.lf[res, temp]
+        r1 = (-1 / yr.at(1e5)[1]).real
+        c1, c2 = (y.imag / 6.283185307e5 for y in yc.at(1e5))
+        series = r1 + par["RNZ_t1"] + par["RNZ_t0"] + par["RVSS_t0"]
+        for name, k in (("low", 1 - SPREAD), ("nominal", 1.0), ("high", 1 + SPREAD)):
+            cz = k * (c1 + par["CNZ"])
+            rows.append(dict(res=res, temp_c=temp, capacitors=name, r1_ohm=round(r1, 1),
+                             c1_device_pf=round(k * c1 * 1e12, 4),
+                             c2_device_pf=round(k * c2 * 1e12, 4),
+                             zero_khz=round(1 / (6.283185307 * series * cz) / 1e3, 2)))
+    return rows
+
+
+def mos_table():
+    """C(V) and gate leakage of each MOS candidate (700 um^2), all corners."""
+    rows = []
+    for name, v in itertools.product(MOS_CANDIDATES, sorted({k[4] for k in DATA.mc})):
+        cs = {(m, t): DATA.mc["CAP", m, t, name, v] for m in g.MOS for t in g.TEMPS}
+        rows.append(dict(device=name, v=v, c_tt27_pf=round(cs["tt", 27] * 1e12, 4),
+                         c_min_pf=round(min(cs.values()) * 1e12, 4),
+                         c_max_pf=round(max(cs.values()) * 1e12, 4),
+                         leak_abs_max_a=f"{max(abs(DATA.mc['LEAK', m, t, name, v]) for m in g.MOS for t in g.TEMPS):.3g}"))
+    return rows
+
+
 def main(out, dest):
     init(out)
     dest = Path(dest)
@@ -214,8 +250,12 @@ def main(out, dest):
             s.update(d)
     write_csv(dest / "settings.csv", [{k: v for k, v in s.items()
                                        if k not in ("mos", "pm_interior_min_deg",
-                                                    "pm_sampled_min_deg")} for s in settings])
+                                                    "pm_sampled_min_deg", "passes_no_wiring_c",
+                                                    "pm_no_wiring_c_deg",
+                                                    "fc_no_wiring_c_khz")} for s in settings])
     write_csv(dest / "pvt.csv.gz", [row for r in results for row in r[1]], compress=True)
+    write_csv(dest / "filter.csv", filter_table())
+    write_csv(dest / "mos_cv.csv", mos_table())
     never = [f"{b}/{i}/{f}" for b in g.BANDS for i in g.INTERVALS for f in g.FREFS_MHZ
              if not points(b, i, f)[0]]
     summary = dict(spread=SPREAD, mos_spread=MOS_SPREAD, composition_error=err,
