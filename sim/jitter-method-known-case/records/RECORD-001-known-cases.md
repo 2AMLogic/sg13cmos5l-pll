@@ -7,8 +7,13 @@
   ngspice-47 (runner klt 0.10.0, client klt 0.10.15.dev615+ga14b44f11295).
   9/9 units ran. Seed 8101, 2000 periods.
 - **Reproduce**: `python3 sim/jitter-method-known-case/testbench/run.py OUTDIR`
-- **Data**: `../corners/20261228-224713-2b0a95f/`. Rawfiles (about 17 MB each)
-  are not committed; their sha256 are in `report-summary.json`.
+- **Data**: `../corners/20261228-224713-2b0a95f/`. `report-summary.json` holds
+  the sha256 of each deck and of the ngspice binary; the seed is above.
+  **The rawfiles are neither committed nor hashed**: the eight `out.raw` entries
+  there are `null`, so a rerun cannot be checked against the original outputs.
+  Reproduce from the decks and compare the measured values. The likely cause is
+  that the fleet runner (klt 0.10.0) predates per-output hashing in deck reports
+  (2AMLogic/klayout-tools#10397).
 
 ## Result: 14 of 14 checks pass
 

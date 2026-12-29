@@ -88,8 +88,8 @@ over the cycle (the inequality then rests on
 the bias-generator analysis. Each needs its own control when first applied.
 
 One finding carries over: an event switch in the oscillator left a solver
-floor of 4.2 ps (local debug probe), above the known case's 2.5 ps limit. The
-noise-off control is what finds this.
+floor of 4.2 ps (local debug probe), above the K4 limit (5 % of K1,
+2.42 ps in this run). The noise-off control is what finds this.
 
 ## Proposed targets
 
