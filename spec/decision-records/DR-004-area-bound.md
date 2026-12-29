@@ -5,6 +5,10 @@ Status: proposed
 Issue #9. This record changes a spec row, so it needs an EE review and a market
 review before ratification.
 
+Revised for issue #30: `bias_trim` is now drawn, and its box replaces the
+estimate (twice the device arrays, 0.1722 mm², outline 0.9647 mm²) that this
+record first carried. The bound is unchanged.
+
 ## Decision
 
 **Area ≤ 1.20 mm²**, measured as the bounding box of `pll_top` as one macro,
@@ -14,13 +18,14 @@ top cell's bounding box in `klt stats`, on the assembled GDS. No pads.
 
 ## Measurement
 
-`layout/floorplan/floorplan.py` places the pinned sub-block layouts unedited,
-with placeholder rectangles for what is not drawn, and measures the result:
+`layout/floorplan/floorplan.py` places the pinned sub-block layouts and the
+[`bias_trim` cell](../../layout/bias_trim/) unedited, with placeholder
+rectangles for what is not drawn, and measures the result:
 
-**2870.33 µm × 336.08 µm = 0.9647 mm²** (aspect 8.5:1).
+**3277.346 µm × 292.6 µm = 0.959 mm²** (aspect 11.2:1).
 
 This is a floorplan, not a layout. Nothing between blocks is routed, no guard
-ring is drawn, and it has had no DRC or LVS. The outline is the smallest-area
+ring is drawn, and the assembly has had no DRC or LVS. The outline is the smallest-area
 slicing placement of these rectangles with no block rotated. It takes no
 account of noise: it does not keep the divider away from the VCO or the loop
 filter.
@@ -31,7 +36,7 @@ python3 layout/floorplan/floorplan.py --check   # recomputes report.json
 ```
 
 It needs `uvx` (klt at the `layout/toolchain.json` pin) and the
-`ihp-sg13cmos5l` PDK for `klt gen`. Numbers:
+`ihp-sg13cmos5l` PDK. Numbers:
 [`report.json`](../../layout/floorplan/report.json). Outline and named
 rectangles: `layout/floorplan/abstract.gds`.
 
@@ -61,21 +66,20 @@ decoupling capacitor in any netlist (`XCDECAP`) is inside `pll_vco`.
 | Part | mm² | Basis |
 |---|---|---|
 | Six sub-block boxes | 0.4672 | measured |
-| `bias_trim` (all 2896 unit devices, trim logic included) | 0.1722 | **estimate** |
+| `bias_trim` (all 2896 unit devices, trim logic included) | 0.1003 | measured |
 | Divider redraw allowance | 0.0294 | **estimate** |
 | Extra supply decoupling | 0.0147 | **estimate** |
-| Channels, margin and unused space in the outline | 0.2811 | **assumption** |
-| **Floorplan outline** | **0.9647** | |
-| Contingency to the bound (24 %) | 0.2353 | **judgement** |
+| Channels, margin and unused space in the outline | 0.3473 | **assumption** |
+| **Floorplan outline** | **0.959** | |
+| Contingency to the bound (25 %) | 0.241 | **judgement** |
 | **Bound** | **1.20** | |
 
-- **`bias_trim`** has no layout. Its devices in
-  `design/netlist/bias_trim.spice` (schematic) are grouped by type and size,
-  and each group is drawn as one array with `klt gen mos_array` or
-  `res_array`. The arrays measure 0.0861 mm². They have no interconnect or
-  shared wells and are not DRC-checked (on this PDK the generator draws no
-  implant or thick-oxide marker). The estimate doubles that area for wiring,
-  wells and taps. The factor 2 is an assumption.
+- **`bias_trim`** is 397.1 µm × 252.6 µm, 1.65 times its device footprint
+  (the `cp` strip is 11.5 times). It is DRC clean against klt's curated deck,
+  which skips foundry rules, and LVS `match`; see
+  [the layout record](../../layout/bias_trim/README.md). Its shape was chosen
+  with this outline in view: the first one drawn, 217 µm × 405 µm and smaller,
+  gave 1.377 mm², over the bound, because the other blocks are long strips.
 - **Divider.** The pinned netlist is a later front end than the layout: 314
   devices against 394, and 22 % less device footprint
   ([sg13g2-pll#735](https://github.com/2AMLogic/sg13g2-pll/issues/735) is
@@ -91,21 +95,19 @@ decoupling capacitor in any netlist (`XCDECAP`) is inside `pll_vco`.
 
 | Change | Outline (mm²) |
 |---|---|
-| Channels and margin 0 µm | 0.7355 |
-| Channels and margin 10 µm | 0.8280 |
-| Channels and margin 40 µm | **1.2997** |
-| `bias_trim` overhead factor 1.5 | 0.9461 |
-| `bias_trim` overhead factor 3 | 1.0821 |
-| `bias_trim` drawn as sparsely as the sibling draws `cp` (11.5 × its device footprint) | **1.5747** |
+| Channels and margin 0 µm | 0.8127 |
+| Channels and margin 10 µm | 0.8852 |
+| Channels and margin 40 µm | 1.1738 |
 
-The bound covers a factor of 3 on `bias_trim`. It does **not** cover 40 µm
-channels, or `bias_trim` drawn as a sparse single-row strip.
+The bound covers 40 µm channels with little left. It depends on the shape of
+`bias_trim`, not only its area: a tall cell next to these strips raises the
+outline past the bound.
 
 ## Why 1.20 and not another number
 
 - The outline is set mostly by block shape. The divider is 2.56 mm wide and
   the other blocks are long strips.
-- 24 % covers what an unrouted floorplan leaves out: routing that does not fit
+- 25 % covers what an unrouted floorplan leaves out: routing that does not fit
   the channels, noise separation and block growth.
 - A bound at the outline itself would fail on the first of those.
 - Against it: folded or re-shaped sibling layouts could make the macro far
@@ -116,7 +118,7 @@ channels, or `bias_trim` drawn as a sparse single-row strip.
 
 **Not supported.** The floorplan is 1.6 times that. PR #10 added 25 % to about
 0.464 mm² of block boxes. The block boxes agree (0.467 mm²), but with no
-channels at all and `bias_trim` estimated the smallest outline is 0.7355 mm².
+channels at all the smallest outline is 0.8127 mm².
 PR #10's area row should take this record's bound, or wait for smaller layouts.
 `spec/target-spec.md` is not on `main`, so this record does not create it.
 
@@ -126,4 +128,4 @@ PR #10's area row should take this record's bound, or wait for smaller layouts.
 - The VCO re-floorplan
   ([sg13g2-pll#761](https://github.com/2AMLogic/sg13g2-pll/pull/761), open)
   lands and the pin moves.
-- `bias_trim` is drawn, or a routed `pll_top` exists.
+- `bias_trim` changes size or shape, or a routed `pll_top` exists.
