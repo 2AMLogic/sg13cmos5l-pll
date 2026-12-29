@@ -45,9 +45,29 @@ class Criterion(unittest.TestCase):
     def test_short_simulation_is_no_verdict(self):
         self.assertEqual(lock.grade(REF[:40], REF[:40])["verdict"], "no_verdict")
 
+    def test_limits_scale_with_the_stated_reference_frequency(self):
+        ref = [i / 9e6 for i in range(91)]
+        fb = [t + 0.01 / 9e6 for t in ref]
+        self.assertEqual(lock.grade(ref, fb, fref=9e6)["verdict"], "locked")
+        late = [t + 0.051 / 9e6 for t in ref]
+        self.assertEqual(lock.grade(ref, late, fref=9e6)["verdict"], "not_locked")
+
     def test_errored_run_is_no_verdict(self):
         row = lock.grade_corner({"status": "error", "measurements": []})
         self.assertEqual(row["verdict"], "no_verdict")
+
+
+class TopNetlist(unittest.TestCase):
+    def test_bias_trim_drives_the_charge_pump(self):
+        cards = dict((c.split()[0], c.split()) for c in
+                     (ROOT / "design/netlist/pll_top.spice").read_text().splitlines()
+                     if c.startswith("X"))
+        bias, cp = cards["XBIAS"], cards["XCP"]
+        self.assertEqual(bias[-1], "bias_trim")
+        # bias_trim IREF B2 B1 B0 IBP ICP IBN ICN VDD VSS
+        self.assertEqual(bias[1:5], ["IREF", "T2", "T1", "T0"])
+        # cp up dn IBP ICP IBN ICN out VDD VSS
+        self.assertEqual(bias[5:9], cp[3:7])
 
 
 def can_netlist():

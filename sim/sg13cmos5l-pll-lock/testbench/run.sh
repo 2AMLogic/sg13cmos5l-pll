@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Whole-PLL lock bench (issue #3): generate, submit to the batch fleet, grade.
+# Whole-PLL lock bench (issues #3, #29): generate, submit to the batch fleet, grade.
 #   PDK_ROOT=<pinned combined PDK tree> testbench/run.sh
 # Nothing here runs ngspice on the calling host.
 set -euo pipefail
@@ -10,6 +10,12 @@ W="$ROOT/sim/build/pll-lock"
 python3 "$ROOT/sim/tools/fetch-reuse.py" >/dev/null
 python3 "$ROOT/design/netlist.py" --check
 python3 "$HERE/gen.py" "$W"
-klt sim --batch-set "$W/lock.request.json" "$W/swapped/swapped.request.json" -o "$W/out" \
+RUNS=(trim-code3 trim-code7-wrong rule-code2 rule-code7-wrong)
+REQUESTS=() REPORTS=()
+for r in "${RUNS[@]}"; do
+  REQUESTS+=("$W/$r/$r.request.json")
+  REPORTS+=("$r=$W/out/$r/report.json")
+done
+klt sim --batch-set "${REQUESTS[@]}" -o "$W/out" \
     --wait-for-capacity "${CAPACITY_WAIT:-3000}" --format json > "$W/batch-set.json" || echo "batch-set exit $?"
-python3 "$HERE/lock.py" lock="$W/out/lock/report.json" swapped="$W/out/swapped/report.json"
+python3 "$HERE/lock.py" "${REPORTS[@]}" --fref rule-code2=9e6 --fref rule-code7-wrong=9e6
