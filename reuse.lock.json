@@ -1,5 +1,5 @@
 {
-  "_comment": "Sub-block netlists (schematic) and VCO layout inputs (issue #4: current and RECORD-002 GDS, LVS reference, compose reports, the older schematic snapshot) reused from 2AMLogic/sg13g2-pll. Read at the pinned commit, never edited here. sim/tools/fetch-reuse.py materializes and verifies them. Move the pin only with a decision record naming the old and new commit.",
+  "_comment": "Sub-block netlists (schematic), sub-block layouts and their LVS references for the floorplan (issue #9), and VCO layout inputs (issue #4: current and RECORD-002 GDS, LVS reference, compose reports, the older schematic snapshot) reused from 2AMLogic/sg13g2-pll. Read at the pinned commit, never edited here. sim/tools/fetch-reuse.py materializes and verifies them. Move the pin only with a decision record naming the old and new commit.",
   "schema_version": 1,
   "sources": [
     {
@@ -298,6 +298,50 @@
         {
           "path": "design/sg13cmos5l/xor2_hv.sym",
           "sha256": "aacd51b4ad983de66d48f4b2185c6224adf8928396eb952b9901a78761f9a9f9"
+        },
+        {
+          "path": "layout/sg13cmos5l-pll/reports/objects/30588e30497221d5211eec168e71a1e326a821c65e4cb43b18aab622729f16a7",
+          "sha256": "30588e30497221d5211eec168e71a1e326a821c65e4cb43b18aab622729f16a7"
+        },
+        {
+          "path": "layout/sg13cmos5l-pll/reports/objects/80a59b149f4342b455ffb4bdd4b72d93732fef4fa52c4b4a6d1626e88dfc577f",
+          "sha256": "80a59b149f4342b455ffb4bdd4b72d93732fef4fa52c4b4a6d1626e88dfc577f"
+        },
+        {
+          "path": "layout/sg13cmos5l-pll/reports/objects/8a3c9e3ee57f2b414133b9a4b0ff7a0cf3a8be889940cfaa3780587565debce3",
+          "sha256": "8a3c9e3ee57f2b414133b9a4b0ff7a0cf3a8be889940cfaa3780587565debce3"
+        },
+        {
+          "path": "layout/sg13cmos5l-pll/reports/objects/7a6e5b3e85ba11c7324115fcbb60fec17e3c8803742ce12a896374874b0d0d28",
+          "sha256": "7a6e5b3e85ba11c7324115fcbb60fec17e3c8803742ce12a896374874b0d0d28"
+        },
+        {
+          "path": "layout/sg13cmos5l-pll/reports/objects/54bea524f81541c7c3be3fdad14423acf47eb7a0972c07932701c3e691ac2afc",
+          "sha256": "54bea524f81541c7c3be3fdad14423acf47eb7a0972c07932701c3e691ac2afc"
+        },
+        {
+          "path": "layout/sg13cmos5l-pll/reports/objects/068778e4cfe3e6932c50ffb64bb7faf80831ea6bd167a74d7da00720e18f4b72",
+          "sha256": "068778e4cfe3e6932c50ffb64bb7faf80831ea6bd167a74d7da00720e18f4b72"
+        },
+        {
+          "path": "layout/sg13cmos5l-pll/reports/20261225-163316-cc8284e2/pfd.reference.spice",
+          "sha256": "dc53018f65a100f252cfecf73618aa1b4fe006195e195d513f270625a145a5fc"
+        },
+        {
+          "path": "layout/sg13cmos5l-pll/reports/20261225-163316-cc8284e2/cp.reference.spice",
+          "sha256": "1334c63f30735b1fd5ac9aab1a5f8d5511ac423fcdbddeac664a9d2481b6144f"
+        },
+        {
+          "path": "layout/sg13cmos5l-pll/reports/20261225-163316-cc8284e2/loop_filter.reference.spice",
+          "sha256": "998a654ddae833fe361fa0ba836d821218849285916e3a5b267aee08795b13a6"
+        },
+        {
+          "path": "layout/sg13cmos5l-pll/reports/20261225-163316-cc8284e2/divider_chain.reference.spice",
+          "sha256": "90c409fc5c47158546dbc135ca2e85dd6009a063df0d01db4ed3fc8d4273d040"
+        },
+        {
+          "path": "layout/sg13cmos5l-pll/reports/20261225-163316-cc8284e2/lock_detector.reference.spice",
+          "sha256": "6ab48601e9ec796f30992ddcbd53df1a4dfa4cd06a1ba4de0bcc5a1bc95688a8"
         }
       ]
     }
