@@ -1,0 +1,89 @@
+[
+ {
+  "request": "lock",
+  "corner_id": "tt/novdd/27C/params:vc0=1.23",
+  "klt_status": "pass",
+  "params": {
+   "vc0": 1.23
+  },
+  "measured": {
+   "vc_start": 1.22997,
+   "vc_avg": 1.18935,
+   "vc_max": 1.29984,
+   "vc_min": 1.16937,
+   "lock_avg": 2.73217e-08,
+   "lock_max": 3.88244e-06,
+   "lock_min": -3.80754e-06
+  },
+  "verdict": "locked",
+  "cycles": 93,
+  "longest_run_cycles": 91,
+  "longest_run_start_s": 3.2005010000000006e-07,
+  "settled_at_s": 3.2005010000000006e-07,
+  "final20_max_abs_df_frac": 0.000560319048996369,
+  "final20_max_abs_phase_frac": 0.0189332145952157,
+  "final20_mean_phase_frac": 0.018515550500738442,
+  "window_s": 1e-05,
+  "f_vco_hz_tail": 600029788.6837587,
+  "f_fb_hz_tail": 9375520.006437957,
+  "lock_flag_rising_edges_s": []
+ },
+ {
+  "request": "lock",
+  "corner_id": "tt/novdd/27C/params:vc0=0",
+  "klt_status": "pass",
+  "params": {
+   "vc0": 0
+  },
+  "measured": {
+   "vc_start": 1.60807e-05,
+   "vc_avg": 1.18957,
+   "vc_max": 1.30064,
+   "vc_min": 1.16943,
+   "lock_avg": 1.68716e-06,
+   "lock_max": 5.79992e-06,
+   "lock_min": -2.06161e-06
+  },
+  "verdict": "locked",
+  "cycles": 93,
+  "longest_run_cycles": 79,
+  "longest_run_start_s": 1.6000505e-06,
+  "settled_at_s": 1.6000505e-06,
+  "final20_max_abs_df_frac": 0.000744827021946311,
+  "final20_max_abs_phase_frac": 0.01910270264933081,
+  "final20_mean_phase_frac": 0.0185528088939359,
+  "window_s": 1e-05,
+  "f_vco_hz_tail": 599986766.8367546,
+  "f_fb_hz_tail": 9374700.489390943,
+  "lock_flag_rising_edges_s": []
+ },
+ {
+  "request": "lock",
+  "corner_id": "tt/novdd/27C/params:vc0=3.3",
+  "klt_status": "pass",
+  "params": {
+   "vc0": 3.3
+  },
+  "measured": {
+   "vc_start": 3.29975,
+   "vc_avg": 1.18977,
+   "vc_max": 1.30162,
+   "vc_min": 1.16894,
+   "lock_avg": 3.75956e-06,
+   "lock_max": 8.04162e-06,
+   "lock_min": -1.33472e-07
+  },
+  "verdict": "locked",
+  "cycles": 93,
+  "longest_run_cycles": 81,
+  "longest_run_start_s": 1.3867170999999998e-06,
+  "settled_at_s": 1.3867170999999998e-06,
+  "final20_max_abs_df_frac": 0.0007625758713157972,
+  "final20_max_abs_phase_frac": 0.019158413876451653,
+  "final20_mean_phase_frac": 0.01858180596688449,
+  "window_s": 1e-05,
+  "f_vco_hz_tail": 599992783.1346039,
+  "f_fb_hz_tail": 9374932.090575097,
+  "lock_flag_rising_edges_s": []
+ }
+]

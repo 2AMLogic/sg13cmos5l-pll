@@ -97,7 +97,7 @@ def request(netlist, starts):
         },
         "backend": "batch",
         "batch": {"capacity_wait_s": 600, "image_profile": "simlong", "job_timeout_s": 7200,
-                  "max_units_per_job": 1},
+                  "max_units_per_job": 4},
     }
 
 

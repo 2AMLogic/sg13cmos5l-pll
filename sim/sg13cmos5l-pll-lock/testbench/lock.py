@@ -2,6 +2,10 @@
 """Apply the lock criterion to `klt sim` reports of the whole-PLL bench (issue #3).
 
     python3 lock.py NAME=REPORT.json [NAME=REPORT.json ...] [-o verdicts.json]
+                    [--window NAME=SECONDS]
+
+`--window` states the simulated length of a request that did not run the
+bench's 10 us; the criterion itself does not change.
 
 Criterion (sg13g2-pll `pvt_metrics.py` / RECORD-005, unchanged): for each
 reference cycle, |delta f| / f_ref < 1 % and |phase error| < 5 % of T_ref;
@@ -23,7 +27,6 @@ TSTOP = 10e-6
 HOLD_N = 20
 DF_LIMIT = 0.01
 PH_LIMIT = 0.05
-AVG_FROM = 8e-6
 
 
 def trace(ref, fb):
@@ -92,7 +95,7 @@ def frequency(edges, since):
     return (len(window) - 1) / (window[-1] - window[0]) if len(window) > 1 else None
 
 
-def grade_corner(corner):
+def grade_corner(corner, tstop=TSTOP):
     """Grade one `klt sim` report row."""
     meas = {m["name"]: m for m in corner.get("measurements", [])}
     values = {n: m.get("value") for n, m in meas.items() if not m.get("crossings")}
@@ -109,9 +112,11 @@ def grade_corner(corner):
     if any(e.get("truncated") for e in edges.values()):
         return {**out, "verdict": "no_verdict", "reason": "truncated edge series"}
     times = {n: e.get("times") or [] for n, e in edges.items()}
-    out.update(grade(times["t_ref"], times["t_fb"]))
-    out["f_vco_hz_8_10us"] = frequency(times["t_clk"], AVG_FROM)
-    out["f_fb_hz_8_10us"] = frequency(times["t_fb"], AVG_FROM)
+    out.update(grade(times["t_ref"], times["t_fb"], tstop))
+    since = tstop - min(2e-6, tstop / 3)  # 8 us of the 10 us window
+    out["window_s"] = tstop
+    out["f_vco_hz_tail"] = frequency(times["t_clk"], since)
+    out["f_fb_hz_tail"] = frequency(times["t_fb"], since)
     out["lock_flag_rising_edges_s"] = times.get("t_lock")
     return out
 
@@ -120,8 +125,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("reports", nargs="+", metavar="NAME=REPORT")
     parser.add_argument("-o", "--output", type=Path)
+    parser.add_argument("--window", action="append", default=[], metavar="NAME=SECONDS")
     args = parser.parse_args()
     results = []
+    windows = {n: float(s) for n, s in (w.split("=", 1) for w in args.window)}
     for item in args.reports:
         name, path = item.split("=", 1)
         data = Path(path).read_bytes()
@@ -132,7 +139,8 @@ def main():
         if not corners:
             results.append({"request": name, "verdict": "no_verdict",
                             "reason": "report has no corner rows"})
-        results += [{"request": name, **grade_corner(c)} for c in corners]
+        results += [{"request": name, **grade_corner(c, windows.get(name, TSTOP))}
+                    for c in corners]
     text = json.dumps(results, indent=1) + "\n"
     if args.output:
         args.output.write_text(text)
