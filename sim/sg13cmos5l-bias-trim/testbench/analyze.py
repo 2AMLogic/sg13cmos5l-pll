@@ -4,14 +4,16 @@
     python3 -I analyze.py <dc.json[.gz]> <mc.json[.gz]> <startup.json[.gz]> <outdir>
 
 Limits are those of spec/decision-records/DR-001. Nothing is simulated here.
-Exit status 1 when a limit is missed or a unit did not finish.
+Each report must hold exactly the units its request (next to this file) declares.
+Exit status 1 when a unit is missing, repeated or did not finish, or a limit is
+missed. With an incomplete grid nothing is written.
 """
 import csv
 import gzip
 import json
 import statistics
 import sys
-from collections import defaultdict
+from collections import Counter, defaultdict
 from pathlib import Path
 
 CODES = [2.5, 3.75, 5, 10, 11, 20, 40, 80]  # uA
@@ -20,6 +22,8 @@ NPTS = 21
 ERR_LIMIT = 5.0          # %
 SUPPLY_LIMIT = 2.0       # %/V
 CP_BAND = 10.0           # %, only used to report a compliance window
+VOUT_T0_LIMIT = 0.05     # V, pump output at the first startup time step
+HERE = Path(__file__).resolve().parent
 
 
 def load(path):
@@ -42,6 +46,22 @@ def finished(report, label, problems):
     return good
 
 
+def check_grid(report, label, problems):
+    """The report's units must be exactly those of `<label>.request.json`."""
+    request = json.loads((HERE / f"{label}.request.json").read_text())
+    grid = request["corners"]
+    samples = range(request["monte_carlo"]["n"]) if "monte_carlo" in request else [None]
+    expected = {(p["name"], t, v, s) for p in grid["process"] for t in grid["temperature_c"]
+                for v in grid["supply_v"]["vdd"] for s in samples}
+    got = Counter((c["process"], c["temperature_c"], c["supply_v"]["vdd"],
+                   c.get("monte_carlo", {}).get("sample_index")) for c in report["corners"])
+    for what, keys in (("missing", expected - set(got)), ("unexpected", set(got) - expected),
+                       ("repeated", {k for k, n in got.items() if n > 1})):
+        if keys:
+            problems.append(f"{label}: {len(keys)} {what} units of {len(expected)}, "
+                            f"e.g. {sorted(keys, key=str)[0]}")
+
+
 def pct(x, nominal):
     return (x / nominal - 1) * 100
 
@@ -56,6 +76,7 @@ def write_csv(path, header, rows):
 def analyze_dc(report, out, problems, lines):
     good = finished(report, "dc", problems)
     pins, cp, bysupply = [], [], defaultdict(dict)
+    errors = []  # unrounded, for the limit
     nonmono = []
     for c, v in good:
         vdd = c["supply_v"]["vdd"]
@@ -66,6 +87,7 @@ def analyze_dc(report, out, problems, lines):
                 nonmono.append((*key, pin))
             for i, x in enumerate(series):
                 nom = CODES[i] * 1e-6
+                errors.append((pct(x, nom), *key, i, pin))
                 pins.append([*key, i, pin, f"{x:.6e}", f"{pct(x, nom):.3f}",
                              f"{v[f'c{i}_vp{pin[1:]}']:.4f}"])
                 bysupply[(c["process"], c["temperature_c"], i, pin)][vdd] = x
@@ -104,7 +126,7 @@ def analyze_dc(report, out, problems, lines):
             if s > sens.get((i, pin), (0,))[0]:
                 sens[(i, pin)] = (s, proc, temp)
 
-    worst_err = max(pins, key=lambda r: abs(float(r[6])))
+    worst_err = max(errors, key=lambda r: abs(r[0]))
     worst_sens = max(sens.items(), key=lambda kv: kv[1][0])
     lines += ["## PVT grid", "",
               f"{len(good)} of {len(report['corners'])} PVT points finished.", "",
@@ -122,13 +144,13 @@ def analyze_dc(report, out, problems, lines):
         for pin in PINS:
             ratios += [(v[f"c{i + 1}_{pin}_a"] / v[f"c{i}_{pin}_a"], i) for i in range(7)]
     lines += ["",
-              f"- Worst pin error: {float(worst_err[6]):+.2f} % (limit ±{ERR_LIMIT} %) at "
-              f"{worst_err[0]}, {worst_err[1]} C, {worst_err[2]} V, code {worst_err[3]}, {worst_err[4]}.",
+              f"- Worst pin error: {worst_err[0]:+.2f} % (limit ±{ERR_LIMIT} %) at "
+              f"{worst_err[1]}, {worst_err[2]} C, {worst_err[3]} V, code {worst_err[4]}, {worst_err[5]}.",
               f"- Worst supply sensitivity: {worst_sens[1][0]:.2f} %/V (limit {SUPPLY_LIMIT}) at code "
               f"{worst_sens[0][0]}, {worst_sens[0][1]}, {worst_sens[1][1]}, {worst_sens[1][2]} C.",
               f"- Non-increasing steps: {len(nonmono)}. Smallest step ratio "
               f"{min(ratios)[0]:.4f} (code {min(ratios)[1]} to {min(ratios)[1] + 1}).", ""]
-    if abs(float(worst_err[6])) > ERR_LIMIT:
+    if abs(worst_err[0]) > ERR_LIMIT:
         problems.append("pin current error limit missed")
     if worst_sens[1][0] > SUPPLY_LIMIT:
         problems.append("supply sensitivity limit missed")
@@ -185,6 +207,8 @@ def analyze_mc(report, out, problems, lines):
     lines += ["## Monte Carlo (device mismatch)", "",
               f"`mos_tt_mismatch` / `res_typ_mismatch`, 3.3 V, {len(good)} of "
               f"{len(report['corners'])} units (100 samples at each of −40, 27, 125 C).",
+              "One bias instance per unit is swept through codes 0 to 7, so each step compares",
+              "the same devices under one mismatch draw.",
               "Both cascode-bias resistors (`XRN` and `XRP`) use `rppd` with `mm_ok=1`,",
               "which enables local resistor mismatch in `res_typ_mismatch`.", "",
               "| code | pin error %: mean / sigma / worst (all pins and temperatures) | up-down "
@@ -203,36 +227,50 @@ def analyze_mc(report, out, problems, lines):
 
 def analyze_startup(report, out, problems, lines):
     good = finished(report, "startup", problems)
-    rows = []
+    rows, samples, vout_t0 = [], [], []
     for c, v in good:
         for tag, code in (("a0", 0), ("a7", 7), ("b0", 0), ("b7", 7)):
+            vout_t0.append(v[f"{tag}_vout_t0_v"])
             for pin in PINS:
                 for t in ("t60", "t100"):
                     x = v[f"{tag}_{pin}_{t}_a"]
+                    samples.append((pct(x, CODES[code] * 1e-6), c["process"], c["temperature_c"],
+                                    c["supply_v"]["vdd"], tag, pin, t))
                     rows.append([c["process"], c["temperature_c"], c["supply_v"]["vdd"], tag, code,
                                  pin, t, f"{x:.6e}", f"{pct(x, CODES[code] * 1e-6):.3f}"])
     write_csv(out / "startup.csv", ["process", "temp_c", "vdd_v", "case", "code", "pin", "time",
                                     "current_a", "error_pct"], rows)
-    bad = [r for r in rows if abs(float(r[8])) > ERR_LIMIT]
-    worst = max(rows, key=lambda r: abs(float(r[8])))
+    bad = [s for s in samples if abs(s[0]) > ERR_LIMIT]
+    worst = max(samples, key=lambda s: abs(s[0]))
+    t0 = max(vout_t0, key=abs)
     lines += ["## Startup from 0 V", "",
               f"{len(good)} of {len(report['corners'])} PVT points finished. Case `a`: `IREF` follows "
               "the supply (10 us ramp). Case `b`: `IREF` switched on at 30 us.", "",
+              f"- Initial condition: the pump output follows the supply from 0 V; largest value at "
+              f"the first time step (20 ns) {t0 * 1e3:.1f} mV (limit {VOUT_T0_LIMIT * 1e3:.0f} mV).",
               f"- Samples outside ±{ERR_LIMIT} % at 60 us or 100 us: {len(bad)} of {len(rows)}.",
-              f"- Worst: {float(worst[8]):+.2f} % ({worst[3]}, {worst[5]}, {worst[6]}, {worst[0]}, "
-              f"{worst[1]} C, {worst[2]} V).", ""]
+              f"- Worst: {worst[0]:+.2f} % ({worst[4]}, {worst[5]}, {worst[6]}, {worst[1]}, "
+              f"{worst[2]} C, {worst[3]} V).", ""]
     if bad:
         problems.append("startup limit missed")
+    if abs(t0) > VOUT_T0_LIMIT:
+        problems.append("startup did not begin with the pump output at 0 V")
 
 
 def main():
     dc, mc, su, out = sys.argv[1:5]
     out = Path(out)
-    out.mkdir(parents=True, exist_ok=True)
     problems, lines = [], []
-    analyze_dc(load(dc), out, problems, lines)
-    analyze_mc(load(mc), out, problems, lines)
-    analyze_startup(load(su), out, problems, lines)
+    reports = {"dc": load(dc), "mc": load(mc), "startup": load(su)}
+    for label, report in reports.items():
+        check_grid(report, label, problems)
+    if problems:
+        print("\n".join(["Incomplete run, nothing written:", *(f"- {p}" for p in problems)]))
+        return 1
+    out.mkdir(parents=True, exist_ok=True)
+    analyze_dc(reports["dc"], out, problems, lines)
+    analyze_mc(reports["mc"], out, problems, lines)
+    analyze_startup(reports["startup"], out, problems, lines)
     lines += ["## Verdict against DR-001 limits", "",
               *(["All limits met."] if not problems else [f"- {p}" for p in problems[:40]]), ""]
     (out / "summary.md").write_text("\n".join(lines))

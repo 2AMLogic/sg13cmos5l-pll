@@ -11,6 +11,10 @@
  },
  "measurements": [
   {
+   "name": "a0_vout_t0_v",
+   "spice": ".meas tran a0_vout_t0_v find v(voa0) at=20n"
+  },
+  {
    "name": "a0_ibp_t60_a",
    "spice": ".meas tran a0_ibp_t60_a find i(vibpa0) at=60u"
   },
@@ -41,6 +45,10 @@
   {
    "name": "a0_icn_t100_a",
    "spice": ".meas tran a0_icn_t100_a find i(vicna0) at=100u"
+  },
+  {
+   "name": "a7_vout_t0_v",
+   "spice": ".meas tran a7_vout_t0_v find v(voa7) at=20n"
   },
   {
    "name": "a7_ibp_t60_a",
@@ -75,6 +83,10 @@
    "spice": ".meas tran a7_icn_t100_a find i(vicna7) at=100u"
   },
   {
+   "name": "b0_vout_t0_v",
+   "spice": ".meas tran b0_vout_t0_v find v(vob0) at=20n"
+  },
+  {
    "name": "b0_ibp_t60_a",
    "spice": ".meas tran b0_ibp_t60_a find i(vibpb0) at=60u"
   },
@@ -105,6 +117,10 @@
   {
    "name": "b0_icn_t100_a",
    "spice": ".meas tran b0_icn_t100_a find i(vicnb0) at=100u"
+  },
+  {
+   "name": "b7_vout_t0_v",
+   "spice": ".meas tran b7_vout_t0_v find v(vob7) at=20n"
   },
   {
    "name": "b7_ibp_t60_a",
