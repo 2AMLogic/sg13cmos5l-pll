@@ -24,7 +24,8 @@ def _load(path, name):
 GEN = _load(ROOT / "design" / "gen_bias_trim.py", "gen_bias_trim")
 BENCH = _load(ROOT / "sim" / "sg13cmos5l-bias-trim" / "testbench" / "gen_requests.py", "gen_requests")
 TB = Path(BENCH.__file__).parent
-RECORD = TB.parent / "corners" / "20261228-231800-ce4b8a0"
+DC_RECORD = TB.parent / "corners" / "20261228-231800-ce4b8a0"
+RECORD = TB.parent / "corners" / "20261229-140923-c2f7f02"  # Monte Carlo and startup
 NETLIST = (ROOT / "design" / "netlist" / "bias_trim.spice").read_text()
 
 
@@ -130,10 +131,6 @@ class AnalyzerTest(unittest.TestCase):
     def setUp(self):
         self.tool = _load(TB / "analyze.py", "bias_trim_analysis")
         self.startup = self.tool.load(RECORD / "startup.report.json.gz")
-        # the archived run predates the initial-condition measurements
-        for corner in self.startup["corners"]:
-            corner["measurements"] += [{"name": f"{tag}_vout_t0_v", "value": 0.0}
-                                       for tag in ("a0", "a7", "b0", "b7")]
 
     def _grid_problems(self, corners):
         problems = []
@@ -153,11 +150,24 @@ class AnalyzerTest(unittest.TestCase):
             partial = Path(tmp) / "startup.json"
             partial.write_text(json.dumps({"corners": self.startup["corners"][:1]}))
             out = Path(tmp) / "out"
-            argv = ["analyze.py", str(RECORD / "dc.report.json.gz"),
+            argv = ["analyze.py", str(DC_RECORD / "dc.report.json.gz"),
                     str(RECORD / "mc.report.json.gz"), str(partial), str(out)]
             with mock.patch.object(sys, "argv", argv), contextlib.redirect_stdout(io.StringIO()):
                 self.assertEqual(self.tool.main(), 1)
             self.assertFalse(out.exists())
+
+    def test_recorded_reports_reproduce_the_record(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp)
+            argv = ["analyze.py", str(DC_RECORD / "dc.report.json.gz"),
+                    str(RECORD / "mc.report.json.gz"),
+                    str(RECORD / "startup.report.json.gz"), str(out)]
+            with mock.patch.object(sys, "argv", argv), contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(self.tool.main(), 0)
+            for directory, names in ((DC_RECORD, ("pins.csv", "cp.csv")),
+                                     (RECORD, ("mc_pins.csv", "startup.csv", "summary.md"))):
+                for name in names:
+                    self.assertEqual((out / name).read_text(), (directory / name).read_text(), name)
 
     def _startup_problems(self, name, value):
         report = copy.deepcopy(self.startup)

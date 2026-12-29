@@ -52,8 +52,7 @@ after a design change
   external 10 µA reference, on-chip mirrors and 3-bit trim) and simulated
   against the charge pump at schematic level. They are not joined into
   `pll_top`, which still takes the pump's currents from pins, and have not been
-  run in a closed loop or laid out. The startup limit and code ordering under
-  mismatch are not yet shown (issue #5). The [trim rule](spec/trim-rule.md) covers
+  run in a closed loop or laid out. The [trim rule](spec/trim-rule.md) covers
   only points the sibling simulated.
 - **A frequency range that survives layout.** The extracted VCO is much slower
   than its schematic (issue #4), so no output range is offered yet.
