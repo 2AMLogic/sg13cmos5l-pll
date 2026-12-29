@@ -10,8 +10,7 @@
     "sd_pitch_um": 0.38,
     "device_edge_um": 0.6,
     "decap_domains": 3,
-    "divider_allowance": 0.1,
-    "array_overhead": 2.0
+    "divider_allowance": 0.1
   },
   "blocks": {
     "pfd": {
@@ -89,155 +88,74 @@
   },
   "bias_trim": {
     "devices": 2896,
-    "arrays_um2": 86079.8,
-    "arrays": [
-      {
-        "model": "nmos",
-        "w_um": 2.0,
-        "l_um": 0.5,
-        "ng": 1,
-        "units": 37,
-        "box_um2": 288.7
-      },
-      {
-        "model": "nmos",
-        "w_um": 2.0,
-        "l_um": 8.0,
-        "ng": 1,
-        "units": 720,
-        "box_um2": 23063.0
-      },
-      {
-        "model": "nmos",
-        "w_um": 4.0,
-        "l_um": 0.5,
-        "ng": 1,
-        "units": 10,
-        "box_um2": 153.2
-      },
-      {
-        "model": "nmos",
-        "w_um": 4.0,
-        "l_um": 1.0,
-        "ng": 1,
-        "units": 720,
-        "box_um2": 9039.4
-      },
-      {
-        "model": "pmos",
-        "w_um": 4.0,
-        "l_um": 0.5,
-        "ng": 1,
-        "units": 14,
-        "box_um2": 203.6
-      },
-      {
-        "model": "pmos",
-        "w_um": 4.0,
-        "l_um": 8.0,
-        "ng": 1,
-        "units": 680,
-        "box_um2": 36478.8
-      },
-      {
-        "model": "pmos",
-        "w_um": 5.0,
-        "l_um": 0.5,
-        "ng": 1,
-        "units": 27,
-        "box_um2": 458.4
-      },
-      {
-        "model": "pmos",
-        "w_um": 8.0,
-        "l_um": 1.0,
-        "ng": 1,
-        "units": 680,
-        "box_um2": 15768.8
-      },
-      {
-        "model": "pmos",
-        "w_um": 10.0,
-        "l_um": 0.5,
-        "ng": 1,
-        "units": 6,
-        "box_um2": 213.6
-      },
-      {
-        "model": "rppd",
-        "w_um": 1.0,
-        "l_um": 72.0,
-        "ng": 1,
-        "units": 2,
-        "box_um2": 412.3
-      }
-    ],
-    "estimate_um2": 172159.6,
+    "gds_sha256": "49ff537bdec98f272c25f4219dd230b86c44a9826ce9dcc468a5e3cc423abd7e",
+    "width_um": 397.1,
+    "height_um": 252.6,
+    "box_um2": 100307.5,
+    "footprint_um2": 60686.8,
+    "box_over_footprint": 1.653,
     "sibling_cp_box_over_footprint": 11.495
   },
   "outline": {
-    "width_um": 2870.33,
-    "height_um": 336.08,
-    "area_mm2": 0.9647
+    "width_um": 3277.346,
+    "height_um": 292.6,
+    "area_mm2": 0.959
   },
   "split_mm2": {
     "measured_block_boxes": 0.4672,
+    "bias_trim_box": 0.1003,
     "estimates": {
-      "bias_trim": 0.1722,
       "divider_redraw": 0.0294,
       "decap_extra": 0.0147
     },
-    "spacing_margin_and_dead_space": 0.2811
+    "spacing_margin_and_dead_space": 0.3473
   },
   "sensitivity_outline_mm2": {
-    "spacing_and_margin_0um": 0.7355,
-    "spacing_and_margin_10um": 0.828,
-    "spacing_and_margin_20um": 0.9647,
-    "spacing_and_margin_40um": 1.2997,
-    "bias_overhead_1.5": 0.9461,
-    "bias_overhead_3": 1.0821,
-    "bias_as_sibling_strip": 1.5747
+    "spacing_and_margin_0um": 0.8127,
+    "spacing_and_margin_10um": 0.8852,
+    "spacing_and_margin_20um": 0.959,
+    "spacing_and_margin_40um": 1.1738
   },
   "placement_um": {
     "bias_trim": {
-      "x": 1676.33,
+      "x": 2860.246,
       "y": 20.0,
-      "w": 1174.0,
-      "h": 147.0
+      "w": 397.1,
+      "h": 252.6
     },
     "cp": {
-      "x": 585.46,
-      "y": 83.55,
+      "x": 1498.6,
+      "y": 95.55,
       "w": 705.06,
       "h": 21.63
     },
     "decap_extra": {
-      "x": 1478.46,
+      "x": 992.6,
       "y": 20.0,
-      "w": 172.0,
-      "h": 86.0
+      "w": 486.0,
+      "h": 31.0
     },
     "divider_chain": {
       "x": 20.0,
-      "y": 201.55,
+      "y": 137.18,
       "w": 2820.246,
       "h": 114.53
     },
     "lock_detector": {
-      "x": 585.46,
-      "y": 126.0,
+      "x": 1498.6,
+      "y": 20.0,
       "w": 1070.87,
       "h": 55.55
     },
     "loop_filter": {
       "x": 585.46,
-      "y": 20.0,
+      "y": 71.0,
       "w": 873.0,
       "h": 43.55
     },
     "pfd": {
-      "x": 20.0,
-      "y": 131.55,
+      "x": 585.46,
+      "y": 20.0,
       "w": 387.14,
       "h": 28.13
     },

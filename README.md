@@ -47,13 +47,17 @@ after a design change
 
 - **Whole-PLL results beyond one point.** No PVT grid, no extracted netlist, no
   top-level layout. A [floorplan](layout/floorplan/) places the sub-block
-  layouts and sizes what is not drawn; it is not routed or checked.
+  layouts and `bias_trim` and sizes what is not drawn; it is not routed or
+  checked as a whole.
 - **A verified bias beyond nominal.** The bias trim
   ([DR-001](spec/decision-records/DR-001-charge-pump-bias-source.md), proposed:
   external 10 µA reference, on-chip mirrors and 3-bit trim) is in `pll_top` and
-  has run in the closed loop at the nominal corner only, with an ideal reference
-  current and supplies present from time zero. It is not laid out or routed,
-  and the closed loop has not been powered up from zero. The
+  has run in the closed loop at the nominal corner only, schematic level, with
+  an ideal reference current and supplies present from time zero. The closed
+  loop has not been powered up from zero. The bias cell has a
+  [layout](layout/bias_trim/) (DRC clean on a partial deck, LVS match, extracted
+  currents checked at one nominal point only) that is not routed into a top
+  level. The
   [trim rule](spec/trim-rule.md) covers only points the sibling simulated.
 - **A frequency range that survives layout.** The extracted VCO is much slower
   than its schematic (issue #4), so no output range is offered yet.
@@ -90,7 +94,7 @@ using IHP SG13CMOS5L, not just this repo.
 | Output levels | high ≥ 0.9 × `VDD`, low ≤ 0.1 × `VDD` into ≤ 50 fF | — | sg13g2-pll row 14 |
 | Lock flag | OPEN. Polarity and thresholds are unsettled in the source block | — | [sg13g2-pll#296](https://github.com/2AMLogic/sg13g2-pll/issues/296) |
 | Power | OPEN, stated at a named output frequency | — | sg13g2-pll row 11 |
-| Area | ≤ 1.20 mm², bounding box of `pll_top` including bias, trim, decoupling, guard rings, supply ring and routing; no pads (PROPOSED) | — | [DR-004](spec/decision-records/DR-004-area-bound.md) (#9), from an unrouted floorplan of 0.9647 mm² |
+| Area | ≤ 1.20 mm², bounding box of `pll_top` including bias, trim, decoupling, guard rings, supply ring and routing; no pads (PROPOSED) | — | [DR-004](spec/decision-records/DR-004-area-bound.md) (#9), from an unrouted floorplan of 0.959 mm² |
 
 Every row is a draft. A target taken from a sibling block is a starting point, not
 a result: no row has been simulated in this repo. `OPEN` means there is no

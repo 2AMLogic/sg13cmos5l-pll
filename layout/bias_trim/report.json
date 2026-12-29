@@ -1,0 +1,562 @@
+{
+  "netlist_sha256": "620765c63c8b24f4f69ce2e8f88b886c09dffaa832f3161c64d85bac31423a51",
+  "gds_sha256": "49ff537bdec98f272c25f4219dd230b86c44a9826ce9dcc468a5e3cc423abd7e",
+  "devices": 2896,
+  "bbox": {
+    "width_um": 397.1,
+    "height_um": 252.6,
+    "area_um2": 100307.5
+  },
+  "matching": {
+    "nmos_source": {
+      "rows": 18,
+      "cols": 44,
+      "reference": "XMNRS",
+      "units": 720,
+      "segments": {
+        "0": {
+          "units": 20,
+          "dx_um": 0.0,
+          "dy_um": 0.0
+        },
+        "1": {
+          "units": 10,
+          "dx_um": 0.0,
+          "dy_um": 0.0
+        },
+        "2": {
+          "units": 10,
+          "dx_um": 0.0,
+          "dy_um": 0.0
+        },
+        "3": {
+          "units": 40,
+          "dx_um": 0.0,
+          "dy_um": 0.0
+        },
+        "4": {
+          "units": 8,
+          "dx_um": 0.0,
+          "dy_um": 0.0
+        },
+        "5": {
+          "units": 72,
+          "dx_um": 0.0,
+          "dy_um": 0.0
+        },
+        "6": {
+          "units": 160,
+          "dx_um": 0.0,
+          "dy_um": 0.0
+        },
+        "7": {
+          "units": 320,
+          "dx_um": 0.0,
+          "dy_um": 0.0
+        }
+      },
+      "outputs": {
+        "XMIBPS0": {
+          "units": 10,
+          "dx_um": 0.0,
+          "dy_um": 0.0
+        },
+        "XMIBPS1": {
+          "units": 5,
+          "dx_um": -4.5,
+          "dy_um": 0.37
+        },
+        "XMIBPS2": {
+          "units": 5,
+          "dx_um": 8.1,
+          "dy_um": 0.37
+        },
+        "XMIBPS3": {
+          "units": 20,
+          "dx_um": 0.0,
+          "dy_um": 0.0
+        },
+        "XMIBPS4": {
+          "units": 4,
+          "dx_um": 0.0,
+          "dy_um": 0.0
+        },
+        "XMIBPS5": {
+          "units": 36,
+          "dx_um": 0.0,
+          "dy_um": 0.0
+        },
+        "XMIBPS6": {
+          "units": 80,
+          "dx_um": 0.0,
+          "dy_um": 0.0
+        },
+        "XMIBPS7": {
+          "units": 160,
+          "dx_um": 0.0,
+          "dy_um": 0.0
+        },
+        "XMICPS0": {
+          "units": 10,
+          "dx_um": 0.0,
+          "dy_um": 0.0
+        },
+        "XMICPS1": {
+          "units": 5,
+          "dx_um": 4.5,
+          "dy_um": -0.37
+        },
+        "XMICPS2": {
+          "units": 5,
+          "dx_um": -8.1,
+          "dy_um": -0.37
+        },
+        "XMICPS3": {
+          "units": 20,
+          "dx_um": 0.0,
+          "dy_um": 0.0
+        },
+        "XMICPS4": {
+          "units": 4,
+          "dx_um": 0.0,
+          "dy_um": 0.0
+        },
+        "XMICPS5": {
+          "units": 36,
+          "dx_um": 0.0,
+          "dy_um": 0.0
+        },
+        "XMICPS6": {
+          "units": 80,
+          "dx_um": 0.0,
+          "dy_um": 0.0
+        },
+        "XMICPS7": {
+          "units": 160,
+          "dx_um": 0.0,
+          "dy_um": 0.0
+        },
+        "XMNRS": {
+          "units": 40,
+          "dx_um": 0.0,
+          "dy_um": 0.0
+        },
+        "XMPBS": {
+          "units": 40,
+          "dx_um": 0.0,
+          "dy_um": 0.0
+        }
+      }
+    },
+    "nmos_cascode": {
+      "rows": 4,
+      "cols": 180,
+      "reference": "XMNRC",
+      "units": 720,
+      "segments": {
+        "0": {
+          "units": 20,
+          "dx_um": 0.0,
+          "dy_um": 0.0
+        },
+        "1": {
+          "units": 10,
+          "dx_um": 0.0,
+          "dy_um": 0.0
+        },
+        "2": {
+          "units": 10,
+          "dx_um": 0.0,
+          "dy_um": 0.0
+        },
+        "3": {
+          "units": 40,
+          "dx_um": 0.0,
+          "dy_um": 0.0
+        },
+        "4": {
+          "units": 8,
+          "dx_um": 0.0,
+          "dy_um": 0.0
+        },
+        "5": {
+          "units": 72,
+          "dx_um": 0.0,
+          "dy_um": 0.0
+        },
+        "6": {
+          "units": 160,
+          "dx_um": 0.0,
+          "dy_um": 0.0
+        },
+        "7": {
+          "units": 320,
+          "dx_um": 0.0,
+          "dy_um": 0.0
+        }
+      },
+      "outputs": {
+        "XMIBPC0": {
+          "units": 10,
+          "dx_um": 0.0,
+          "dy_um": 0.0
+        },
+        "XMIBPC1": {
+          "units": 5,
+          "dx_um": -1.0,
+          "dy_um": 0.92
+        },
+        "XMIBPC2": {
+          "units": 5,
+          "dx_um": 1.8,
+          "dy_um": 0.92
+        },
+        "XMIBPC3": {
+          "units": 20,
+          "dx_um": 0.0,
+          "dy_um": 0.0
+        },
+        "XMIBPC4": {
+          "units": 4,
+          "dx_um": 0.0,
+          "dy_um": 0.0
+        },
+        "XMIBPC5": {
+          "units": 36,
+          "dx_um": 0.0,
+          "dy_um": 0.0
+        },
+        "XMIBPC6": {
+          "units": 80,
+          "dx_um": 0.0,
+          "dy_um": 0.0
+        },
+        "XMIBPC7": {
+          "units": 160,
+          "dx_um": 0.0,
+          "dy_um": 0.0
+        },
+        "XMICPC0": {
+          "units": 10,
+          "dx_um": 0.0,
+          "dy_um": 0.0
+        },
+        "XMICPC1": {
+          "units": 5,
+          "dx_um": 1.0,
+          "dy_um": -0.92
+        },
+        "XMICPC2": {
+          "units": 5,
+          "dx_um": -1.8,
+          "dy_um": -0.92
+        },
+        "XMICPC3": {
+          "units": 20,
+          "dx_um": 0.0,
+          "dy_um": 0.0
+        },
+        "XMICPC4": {
+          "units": 4,
+          "dx_um": 0.0,
+          "dy_um": 0.0
+        },
+        "XMICPC5": {
+          "units": 36,
+          "dx_um": 0.0,
+          "dy_um": 0.0
+        },
+        "XMICPC6": {
+          "units": 80,
+          "dx_um": 0.0,
+          "dy_um": 0.0
+        },
+        "XMICPC7": {
+          "units": 160,
+          "dx_um": 0.0,
+          "dy_um": 0.0
+        },
+        "XMNRC": {
+          "units": 40,
+          "dx_um": 0.0,
+          "dy_um": 0.0
+        },
+        "XMPBC": {
+          "units": 40,
+          "dx_um": 0.0,
+          "dy_um": 0.0
+        }
+      }
+    },
+    "pmos_cascode": {
+      "rows": 4,
+      "cols": 180,
+      "reference": "XMPRC",
+      "units": 680,
+      "segments": {
+        "0": {
+          "units": 20,
+          "dx_um": 0.0,
+          "dy_um": 0.0
+        },
+        "1": {
+          "units": 10,
+          "dx_um": 0.0,
+          "dy_um": 0.0
+        },
+        "2": {
+          "units": 10,
+          "dx_um": 0.0,
+          "dy_um": 0.0
+        },
+        "3": {
+          "units": 40,
+          "dx_um": 0.0,
+          "dy_um": 0.0
+        },
+        "4": {
+          "units": 8,
+          "dx_um": 0.0,
+          "dy_um": 0.0
+        },
+        "5": {
+          "units": 72,
+          "dx_um": 0.0,
+          "dy_um": 0.0
+        },
+        "6": {
+          "units": 160,
+          "dx_um": 0.0,
+          "dy_um": 0.0
+        },
+        "7": {
+          "units": 320,
+          "dx_um": 0.0,
+          "dy_um": 0.0
+        }
+      },
+      "outputs": {
+        "XMIBNC0": {
+          "units": 10,
+          "dx_um": 0.0,
+          "dy_um": 0.0
+        },
+        "XMIBNC1": {
+          "units": 5,
+          "dx_um": -1.0,
+          "dy_um": 1.03
+        },
+        "XMIBNC2": {
+          "units": 5,
+          "dx_um": 1.8,
+          "dy_um": 1.03
+        },
+        "XMIBNC3": {
+          "units": 20,
+          "dx_um": 0.0,
+          "dy_um": 0.0
+        },
+        "XMIBNC4": {
+          "units": 4,
+          "dx_um": 0.0,
+          "dy_um": 0.0
+        },
+        "XMIBNC5": {
+          "units": 36,
+          "dx_um": 0.0,
+          "dy_um": 0.0
+        },
+        "XMIBNC6": {
+          "units": 80,
+          "dx_um": 0.0,
+          "dy_um": 0.0
+        },
+        "XMIBNC7": {
+          "units": 160,
+          "dx_um": 0.0,
+          "dy_um": 0.0
+        },
+        "XMICNC0": {
+          "units": 10,
+          "dx_um": 0.0,
+          "dy_um": 0.0
+        },
+        "XMICNC1": {
+          "units": 5,
+          "dx_um": 1.0,
+          "dy_um": -1.03
+        },
+        "XMICNC2": {
+          "units": 5,
+          "dx_um": -1.8,
+          "dy_um": -1.03
+        },
+        "XMICNC3": {
+          "units": 20,
+          "dx_um": 0.0,
+          "dy_um": 0.0
+        },
+        "XMICNC4": {
+          "units": 4,
+          "dx_um": 0.0,
+          "dy_um": 0.0
+        },
+        "XMICNC5": {
+          "units": 36,
+          "dx_um": 0.0,
+          "dy_um": 0.0
+        },
+        "XMICNC6": {
+          "units": 80,
+          "dx_um": 0.0,
+          "dy_um": 0.0
+        },
+        "XMICNC7": {
+          "units": 160,
+          "dx_um": 0.0,
+          "dy_um": 0.0
+        },
+        "XMPRC": {
+          "units": 40,
+          "dx_um": 0.0,
+          "dy_um": 0.0
+        }
+      }
+    },
+    "pmos_source": {
+      "rows": 16,
+      "cols": 44,
+      "reference": "XMPRS",
+      "units": 680,
+      "segments": {
+        "0": {
+          "units": 20,
+          "dx_um": 0.0,
+          "dy_um": 0.0
+        },
+        "1": {
+          "units": 10,
+          "dx_um": 0.0,
+          "dy_um": 0.0
+        },
+        "2": {
+          "units": 10,
+          "dx_um": 0.0,
+          "dy_um": 0.0
+        },
+        "3": {
+          "units": 40,
+          "dx_um": 0.0,
+          "dy_um": 0.0
+        },
+        "4": {
+          "units": 8,
+          "dx_um": 0.0,
+          "dy_um": 0.0
+        },
+        "5": {
+          "units": 72,
+          "dx_um": 0.0,
+          "dy_um": 0.0
+        },
+        "6": {
+          "units": 160,
+          "dx_um": 0.0,
+          "dy_um": 0.0
+        },
+        "7": {
+          "units": 320,
+          "dx_um": 0.0,
+          "dy_um": 0.0
+        }
+      },
+      "outputs": {
+        "XMIBNS0": {
+          "units": 10,
+          "dx_um": 0.0,
+          "dy_um": 0.0
+        },
+        "XMIBNS1": {
+          "units": 5,
+          "dx_um": -4.5,
+          "dy_um": 0.495
+        },
+        "XMIBNS2": {
+          "units": 5,
+          "dx_um": 8.1,
+          "dy_um": 0.495
+        },
+        "XMIBNS3": {
+          "units": 20,
+          "dx_um": 0.0,
+          "dy_um": 0.0
+        },
+        "XMIBNS4": {
+          "units": 4,
+          "dx_um": 0.0,
+          "dy_um": 0.0
+        },
+        "XMIBNS5": {
+          "units": 36,
+          "dx_um": 0.0,
+          "dy_um": 0.0
+        },
+        "XMIBNS6": {
+          "units": 80,
+          "dx_um": 0.0,
+          "dy_um": 0.0
+        },
+        "XMIBNS7": {
+          "units": 160,
+          "dx_um": 0.0,
+          "dy_um": 0.0
+        },
+        "XMICNS0": {
+          "units": 10,
+          "dx_um": 0.0,
+          "dy_um": 0.0
+        },
+        "XMICNS1": {
+          "units": 5,
+          "dx_um": 4.5,
+          "dy_um": -0.495
+        },
+        "XMICNS2": {
+          "units": 5,
+          "dx_um": -8.1,
+          "dy_um": -0.495
+        },
+        "XMICNS3": {
+          "units": 20,
+          "dx_um": 0.0,
+          "dy_um": 0.0
+        },
+        "XMICNS4": {
+          "units": 4,
+          "dx_um": 0.0,
+          "dy_um": 0.0
+        },
+        "XMICNS5": {
+          "units": 36,
+          "dx_um": 0.0,
+          "dy_um": 0.0
+        },
+        "XMICNS6": {
+          "units": 80,
+          "dx_um": 0.0,
+          "dy_um": 0.0
+        },
+        "XMICNS7": {
+          "units": 160,
+          "dx_um": 0.0,
+          "dy_um": 0.0
+        },
+        "XMPRS": {
+          "units": 40,
+          "dx_um": 0.0,
+          "dy_um": 0.0
+        }
+      }
+    }
+  }
+}
