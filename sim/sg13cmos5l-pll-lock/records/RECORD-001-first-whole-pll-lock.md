@@ -26,15 +26,40 @@ needs such a run of at least 20 cycles and all of the last 20 inside.
 | `lock` | operating point | **locked** | 91 | 0.32 µs | 0.056 % | 1.89 % | 9.376 | 600.03 | 1.189 | 1.230 |
 | `lock` | cold, ground | **locked** | 79 | 1.60 µs | 0.074 % | 1.91 % | 9.375 | 599.99 | 1.190 | 0.000 |
 | `lock` | cold, supply | **locked** | 81 | 1.39 µs | 0.076 % | 1.92 % | 9.375 | 599.99 | 1.190 | 3.300 |
-@@SWAPPED@@
 
-Feedback frequency is taken over 8 to 10 µs. In every locked run the feedback
+### Negative control: UP and DN swapped at the charge pump
+
+| Run | Window | Verdict | Longest run (cycles) | Last 20: max \|Δf\|/f_ref | f_fb (MHz), tail | f_CLK (MHz), tail | `vctrl` avg (V) |
+|---|---|---|---|---|---|---|---|
+| `swapped` | 10 µs | **not locked** | 0 of 93 | 15.8 % | 7.896 | 505.37 | 0.018 |
+| `swapped-local-3us` | 3 µs | **not locked** | 0 of 28 | 15.8 % | 7.898 | 505.46 | 0.030 |
+
+Both start at the operating point (1.23 V); the control voltage falls to ground.
+`swapped` is the control: same window, point and script as the `lock` runs, on
+the fleet. Its netlist is `netlist-snapshots/swapped.pll_top.spice`, which differs
+from the committed one only in `XCP dn up`.
+
+`swapped-local-3us` is an extra run, started as a hedge while `swapped` waited for
+fleet capacity: one unit on the dispatch host (`--backend local`), one ngspice
+thread, 3 µs (`--window swapped-local-3us=3e-6`). It agrees, and is kept because
+recorded results are not dropped.
+
+Frequencies are taken over 8 to 10 µs. In every locked run the feedback
 edge sits a steady 1.9 % of T_ref (about 2 ns) after the reference edge: inside
 the 5 % limit, and not explained here.
 
 ## Lock flag, as observed (not graded)
 
-@@FLAG@@
+The lock flag is active-low as drawn and its thresholds are not settled
+([sg13g2-pll#296](https://github.com/2AMLogic/sg13g2-pll/issues/296)).
+
+- In the three locked runs `LOCK` never crossed 1.65 V in 0 to 10 µs, and stayed
+  within 10 µV of 0 V over 8 to 10 µs. That includes the 1.4 to 1.6 µs in which
+  the two cold starts were not yet locked.
+- In the swapped run `LOCK` rose through 1.65 V once, at 2.17 µs, and stayed at
+  3.3 V over 8 to 10 µs.
+
+So a low `LOCK` in the first 2 µs says nothing about lock here.
 
 ## Initial conditions (all of them)
 
@@ -78,7 +103,9 @@ token that the installed PDK symbols add.
 
 The first two submissions were withdrawn before any job launched (the fleet's
 instance cap; then this session's own cleanup removed the output directory), so
-they produced no result. @@HISTORY@@
+they produced no result. In the third, `lock` ran as `klt-sim-ccfc30fb7c08` and
+the swapped request was refused for Spot capacity until its wait ran out; it was
+resubmitted alone and ran as `klt-sim-fc165ad5a039`.
 
 ## Limits
 

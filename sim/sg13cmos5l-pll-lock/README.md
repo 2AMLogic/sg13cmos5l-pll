@@ -16,5 +16,7 @@ PDK_ROOT=<pinned tree> sim/sg13cmos5l-pll-lock/testbench/run.sh
 # re-grade the committed reports
 python3 sim/sg13cmos5l-pll-lock/testbench/lock.py \
     lock=sim/sg13cmos5l-pll-lock/reports/lock.sim.json.gz \
-    swapped=sim/sg13cmos5l-pll-lock/reports/swapped.sim.json.gz
+    swapped=sim/sg13cmos5l-pll-lock/reports/swapped.sim.json.gz \
+    swapped-local-3us=sim/sg13cmos5l-pll-lock/reports/swapped-local-3us.sim.json.gz \
+    --window swapped-local-3us=3e-6
 ```
