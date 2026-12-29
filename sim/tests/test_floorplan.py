@@ -40,7 +40,8 @@ class CommittedFloorplan(unittest.TestCase):
         instances = dict(re.findall(
             r"^X(\w+) .* (\w+)$",
             (ROOT / "design/netlist/pll_top.spice").read_text(), re.M))
-        self.assertEqual(set(instances.values()), set(FP.GDS))
+        # the six sub-blocks with layouts, and bias_trim, placed from its netlist
+        self.assertEqual(set(instances.values()), set(FP.GDS) | {"bias_trim"})
         self.assertLessEqual(set(FP.GDS) | {"bias_trim", "decap_extra"},
                              set(REPORT["placement_um"]))
 

@@ -32,9 +32,10 @@ Design stage: schematic-sim
      — describing what this repo has produced and recorded evidence for, never
      what it is aiming at. One token; not a range, not a hedge, not prose. -->
 
-**Early design.** The six sub-blocks are joined in `design/pll_top` and the
-schematic locks at one point (`mos_tt`, 27 °C, 3.3 V, 600 MHz;
-[record](sim/sg13cmos5l-pll-lock/records/RECORD-001-first-whole-pll-lock.md)).
+**Early design.** `design/pll_top` joins the six sub-blocks and the charge-pump
+bias trim, and the schematic locks with the trim supplying the bias (`mos_tt`,
+27 °C, 3.3 V, 600 MHz;
+[record](sim/sg13cmos5l-pll-lock/records/RECORD-002-lock-with-bias-trim.md)).
 Nothing has been taped out or measured. The sub-blocks (phase detector, charge
 pump, loop filter, VCO, divider, lock detector) come from
 [sg13g2-pll](https://github.com/2AMLogic/sg13g2-pll/tree/main/design/sg13cmos5l)
@@ -48,14 +49,15 @@ after a design change
   top-level layout. A [floorplan](layout/floorplan/) places the sub-block
   layouts and `bias_trim` and sizes what is not drawn; it is not routed or
   checked as a whole.
-- **A verified bias in the loop.** The bias source and trim are drawn
+- **A verified bias beyond nominal.** The bias trim
   ([DR-001](spec/decision-records/DR-001-charge-pump-bias-source.md), proposed:
-  external 10 µA reference, on-chip mirrors and 3-bit trim) and simulated
-  against the charge pump at schematic level. They are not joined into
-  `pll_top`, which still takes the pump's currents from pins, and have not been
-  run in a closed loop. The bias cell has a
+  external 10 µA reference, on-chip mirrors and 3-bit trim) is in `pll_top` and
+  has run in the closed loop at the nominal corner only, schematic level, with
+  an ideal reference current and supplies present from time zero. The closed
+  loop has not been powered up from zero. The bias cell has a
   [layout](layout/bias_trim/) (DRC clean on a partial deck, LVS match, extracted
-  currents checked at one nominal point only). The
+  currents checked at one nominal point only) that is not routed into a top
+  level. The
   [trim rule](spec/trim-rule.md) covers only points the sibling simulated.
 - **A frequency range that survives layout.** The extracted VCO is much slower
   than its schematic (issue #4), so no output range is offered yet.
