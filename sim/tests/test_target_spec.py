@@ -1,5 +1,6 @@
 """Keep the published PLL targets and their decision record consistent."""
 
+import re
 import unittest
 from pathlib import Path
 
@@ -8,20 +9,58 @@ ROOT = Path(__file__).resolve().parents[2]
 SPEC = (ROOT / "spec/target-spec.md").read_text(encoding="utf-8")
 README = (ROOT / "README.md").read_text(encoding="utf-8")
 DR = (ROOT / "spec/decision-records/DR-001-initial-target-spec.md").read_text(encoding="utf-8")
+VCO_DR = (ROOT / "spec/decision-records/DR-002-vco-output-range.md").read_text(encoding="utf-8")
+
+
+def table_rows(document, first_heading):
+    """Read the table with the given first column heading."""
+    table = document.split(f"| {first_heading} |", 1)[1].split("\n\n", 1)[0]
+    return [
+        [cell.strip() for cell in line.strip("|").split("|")]
+        for line in table.splitlines()[2:]
+    ]
 
 
 def parameter_rows(document):
-    """Read the shared four columns of the parameter table, in order."""
-    table = document.split("| Parameter |", 1)[1].split("\n\n", 1)[0]
-    return [
-        [cell.strip() for cell in line.strip("|").split("|")][:4]
-        for line in table.splitlines()[2:]
-    ]
+    return [row[:4] for row in table_rows(document, "Parameter")]
 
 
 class TargetSpecTests(unittest.TestCase):
     def test_readme_mirrors_parameter_table(self):
         self.assertEqual(parameter_rows(README), parameter_rows(SPEC))
+
+    def test_candidate_frequencies_match_vco_window_and_multiplier(self):
+        window = re.search(r"\*\*(\d+\.\d+) to (\d+\.\d+) MHz\*\*", VCO_DR)
+        self.assertIsNotNone(window)
+        low, high = window.groups()
+        rows = {row[0]: row[1] for row in parameter_rows(SPEC)}
+        self.assertIn(f"{low} to {high} MHz", rows["Output frequency range"])
+
+        candidates = table_rows(SPEC, "REF (MHz)")
+        self.assertTrue(candidates)
+        for reference, code, output in candidates:
+            with self.subTest(reference=reference, code=code, output=output):
+                self.assertLessEqual(64, int(code))
+                self.assertLessEqual(int(code), 127)
+                self.assertAlmostEqual(float(output), float(reference) * int(code))
+                self.assertLessEqual(float(low), float(output))
+                self.assertLessEqual(float(output), float(high))
+        self.assertIn(["5", "64", "320"], candidates)
+        self.assertIn("320 MHz output (`REF` = 5 MHz, N = 64)", rows["Power"])
+
+    def test_candidate_frequencies_and_proposed_budgets_keep_their_status(self):
+        status = {row[0]: row[3] for row in parameter_rows(SPEC)}
+        self.assertEqual(
+            {"Temperature", "Process corners"},
+            {name for name, value in status.items() if value == "RATIFIED"},
+        )
+        self.assertEqual(
+            {"Output frequency range", "Reference frequency"},
+            {name for name, value in status.items() if value == "OPEN"},
+        )
+        for row in ("Lock time", "Period jitter", "Reference spur", "Supply sensitivity", "Power", "Area"):
+            with self.subTest(row=row):
+                self.assertEqual(status[row], "PROPOSED")
 
     def test_boundary_cites_its_basis(self):
         boundary = SPEC.split("## Boundary with `sg13g2-pll`", 1)[1].split("\n## ", 1)[0]
