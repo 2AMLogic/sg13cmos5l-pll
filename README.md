@@ -13,7 +13,7 @@ chosen whole-number multiple of it.
 
 ```
 Area (measured, post-layout): not yet measured
-Design stage: spec
+Design stage: schematic-sim
 ```
 
 <!-- The two fields above are correct as they stand for a repo where nothing is
@@ -32,19 +32,20 @@ Design stage: spec
      — describing what this repo has produced and recorded evidence for, never
      what it is aiming at. One token; not a range, not a hedge, not prose. -->
 
-**Just opened, specification phase.** Nothing is designed yet, nothing has been
-taped out, and nothing has been measured.
+**Early design.** The six sub-blocks are joined in `design/pll_top` and the
+schematic locks at one point (`mos_tt`, 27 °C, 3.3 V, 600 MHz;
+[record](sim/sg13cmos5l-pll-lock/records/RECORD-001-first-whole-pll-lock.md)).
+Nothing has been taped out or measured. The sub-blocks (phase detector, charge
+pump, loop filter, VCO, divider, lock detector) come from
+[sg13g2-pll](https://github.com/2AMLogic/sg13g2-pll/tree/main/design/sg13cmos5l)
+by pinned reference. They have layouts there; the divider's is being redrawn
+after a design change
+([sg13g2-pll#735](https://github.com/2AMLogic/sg13g2-pll/issues/735)).
 
 **Not here yet:**
 
-- **Any design file.** The six sub-blocks (phase detector, charge pump, loop
-  filter, VCO, divider, lock detector) already exist for SG13CMOS5L in
-  [sg13g2-pll](https://github.com/2AMLogic/sg13g2-pll/tree/main/design/sg13cmos5l). They have layouts there; the
-  divider's is being redrawn after a design change
-  ([sg13g2-pll#735](https://github.com/2AMLogic/sg13g2-pll/issues/735)). This repo will use them by pinned reference and
-  does not plan a second design.
-- **A whole PLL.** No top-level cell joins the six blocks, on any PDK flavor in
-  that repo. That assembly, and proving it as one circuit, is this repo's work.
+- **Whole-PLL results beyond one point.** No PVT grid, no extracted netlist, no
+  top-level layout.
 - **A bias source.** The charge pump takes its reference currents from pins, and
   the trim that sets them is not drawn.
 - **A frequency range that survives layout.** The extracted VCO is much slower
