@@ -10,6 +10,11 @@
 | `testbench/mc.request.json` | one bias instance swept through all codes under device mismatch (bias only: the locked `cp` netlist leaves its own mismatch off) | 3 temperatures x 100 |
 | `testbench/startup.request.json` | transient from 0 V (pump output included), two `IREF` turn-on orders, codes 0 and 7 | 135 PVT points |
 
+The table describes the current benches. The startup and Monte Carlo data in
+`records/` predate two of these changes (pump output included, one instance for
+all codes); see
+[record `20261229-034000-96a61c2`](records/20261229-034000-96a61c2.md).
+
 This bench runs through `klt sim` on the batch fleet, not `sim/harness/` (the
 harness runs a grid as local ngspice processes).
 

@@ -88,7 +88,8 @@ Record `20261228-231800-ce4b8a0` does not establish two things this record
 states. Its startup runs held the `cp` output at 1.5 V throughout the supply
 ramp, so the startup limit is **not yet shown**. Its Monte Carlo runs put each
 code on a different bias instance, so ordering under mismatch is **untested**.
-The benches are corrected; neither grid has been rerun. See
+The benches are corrected; neither grid has been rerun. Issue #5 stays open to
+track the rerun. See
 [the superseding record](../../sim/sg13cmos5l-bias-trim/records/20261229-034000-96a61c2.md).
 
 ## Sizing history
