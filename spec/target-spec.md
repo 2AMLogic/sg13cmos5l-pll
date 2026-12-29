@@ -65,10 +65,10 @@ Status is one of:
 | Loop bandwidth | below one tenth of the reference frequency, at every supported setting | — | PROPOSED | all 135 points with the #6 capacitor spread; extracted loop filter; charge-pump output connected | DR-001 B6; extracted-loop sweep: #6 |
 | Phase margin | ≥ 45° at every supported setting | — | PROPOSED | all 135 points with the #6 capacitor spread; extracted loop filter; charge-pump output connected | DR-001 B6; extracted-loop sweep: #6 |
 | Lock time | < 100 µs from cold start. Lock requires both `abs(Δf / f_ref) < 0.01` and `abs(Δt_phase) < 0.05 × T_ref` on each of at least 20 consecutive reference cycles through the end of the run | — | PROPOSED | all 135 points; extracted; ≤ 50 fF external load | DR-001 B10; #7 |
-| Period jitter | ≤ 1.0 % RMS of the mean output period with an ideal reference and the supply ripple below | — | PROPOSED | all 135 points; extracted; locked; ≤ 50 fF external load | DR-003; #8 |
+| Period jitter | ≤ 1.0 % RMS of the mean output period with an ideal reference and the supply ripple below | — | PROPOSED | all 135 points; extracted; locked; ≤ 50 fF external load | DR-003; extracted-PLL grading #7 |
 | Integrated jitter and phase noise | not specified | — | PROPOSED | none | DR-001 B9 |
-| Reference spur | ≤ −55 dBc for the larger first reference sideband at `f_out ± f_ref` | — | PROPOSED | all 135 points; extracted; locked; ideal reference and quiet rails; ≤ 50 fF external load | DR-001 B15; #7 |
-| Supply sensitivity | ≤ 50 mV peak-to-peak supply ripple from 100 kHz to 100 MHz. Stay locked from 2.97 to 3.63 V with ≤ 0.50 V of `VCTRL` travel inside its usable window | — | PROPOSED | all temperatures and corners; extracted; fixed band and trim; ≤ 50 fF external load | DR-003; #8; supply envelope #14 |
+| Reference spur | ≤ −55 dBc for the larger first reference sideband at `f_out ± f_ref` | — | PROPOSED | all 135 points; extracted; locked; ideal reference and quiet rails; ≤ 50 fF external load; statistical: charge-pump device mismatch at \|mean\| + 3σ, ≥ 200 draws per point | DR-001 B15; #7 |
+| Supply sensitivity | ≤ 50 mV peak-to-peak supply ripple from 100 kHz to 100 MHz. Stay locked from 2.97 to 3.63 V with ≤ 0.50 V of `VCTRL` travel inside its usable window | — | PROPOSED | all temperatures and corners; extracted; fixed band and trim; ≤ 50 fF external load | DR-003; extracted-PLL grading #7; supply envelope #14 |
 | Output duty cycle | 45 % to 55 % | — | PROPOSED | all 135 points; extracted; whole output range; ≤ 50 fF external load | DR-001 B7; measured by #7 |
 | Output levels | high ≥ 0.9 × `VDD`, low ≤ 0.1 × `VDD` into ≤ 50 fF | — | PROPOSED | all 135 points; extracted; whole output range; ≤ 50 fF external load plus the on-die divider input; `CLK` is driven from `VDD_VCO` / `GND_VCO` | DR-001 B8; loaded-level measurement: #7 |
 | Lock flag | Active-low `LOCK` with valid clocks. Assert at 11 % to 25 % and release at 18 % to 37 % of `T_ref`, for either phase-error sign | — | PROPOSED | all 135 points; extracted; both sweep directions; detector driven through the PFD | DR-001 B16; source block [sg13g2-pll#296](https://github.com/2AMLogic/sg13g2-pll/issues/296); paired mismatch #12 |
@@ -116,12 +116,12 @@ Each of R-0 to R-13 in the sibling draft, as it applies here.
 | R-4 Kvco bound and band rule | answered | No Kvco ceiling row: it is a design quantity, covered by the loop rows. Band rule is its own row (#5) |
 | R-5 reference input levels | adopted | Proposed levels in the reference-input row. #7 verifies the electrical interface |
 | R-6 loop coverage and trim table | answered | Partial corner coverage does not count. This repo owns the trim rule (#5) and the stability proof (#6) |
-| R-7 jitter and supply-sensitivity method | adopted | DR-003 covers the method and proposed budgets (#8) |
+| R-7 jitter and supply-sensitivity method | adopted | DR-003 covers the method and proposed budgets (#8, closed). #7 owns grading them on the extracted PLL |
 | R-8 duty cycle fails at −40 °C | answered | 45 % to 55 % is kept, not relaxed. A fault in the VCO is fixed in `sg13g2-pll` |
 | R-9 incomplete operating box | answered | "Test conditions" above; the proposed supply endpoints are 2.97 and 3.63 V (#14) |
 | R-10 rows with no measurement | answered | Levels and area have proposed targets (#7, #9). Phase noise and standby remain unspecified |
 | R-11 two lock-detector sizings | not applicable | This repo uses only the SG13CMOS5L cells |
-| R-12 no charge-pump mismatch limit | not applicable | A block-internal quantity. Its effects are bounded by the lock-criterion and spur rows |
+| R-12 no charge-pump mismatch limit | answered | No separate mismatch limit row: it is a block-internal quantity. The spur row includes charge-pump mismatch (DR-001 B15, #7). The lock-time row is graded without mismatch and does not bound it; #12 measures static phase offset against the lock detector on paired draws |
 | R-13 union or intersection window | adopted | Intersection, on the extracted circuit |
 
 ## Boundary with `sg13g2-pll`

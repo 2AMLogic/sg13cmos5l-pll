@@ -52,7 +52,12 @@ The pinned HV model specifies NMOS L = 0.45–10 µm, PMOS L = 0.40–10 µm,
 and W = 0.30–10 µm for both. The 0.28 and 0.3 µm gates fall below the length
 minima. The lock detector's `XMPD` falls outside two bounds at once (W = 0.25 µm,
 L = 16 µm). The charge pump's single-finger `XMN3` and `XMN4` in `cp_dumpbuf`
-each exceed the width maximum at 96 µm. [Model header](https://github.com/IHP-GmbH/IHP-Open-PDK/blob/f7bca32694fe3d58be0cc7d9df4b9f5db7161a14/ihp-sg13g2/libs.tech/ngspice/models/cornerMOShv.lib#L63-L69) · [Lock detector](https://github.com/2AMLogic/sg13g2-pll/blob/ed38c2847a5e5288d55516b733421a5e5ed4a6c4/design/sg13cmos5l/netlist/lock_detector.spice#L13-L17) · [Charge pump](https://github.com/2AMLogic/sg13g2-pll/blob/ed38c2847a5e5288d55516b733421a5e5ed4a6c4/design/sg13cmos5l/netlist/cp.spice#L86-L95)
+each exceed the width maximum at 96 µm. Eight more single-finger charge-pump
+devices also exceed it: `XMBP`, `XMBPC`, `XM1` and `XM2` at 24 µm, `XMTN` at
+12 µm, `XMTP` at 36 µm, and `XMP3` and `XMP4` at 64 µm. In all, 19 device
+instance lines in the pinned netlists (counted once per subcircuit definition)
+fall outside the range, so #14's extrapolation evidence has to cover each of
+them that a graded netlist retains. [Model header](https://github.com/IHP-GmbH/IHP-Open-PDK/blob/f7bca32694fe3d58be0cc7d9df4b9f5db7161a14/ihp-sg13g2/libs.tech/ngspice/models/cornerMOShv.lib#L63-L69) · [Lock detector](https://github.com/2AMLogic/sg13g2-pll/blob/ed38c2847a5e5288d55516b733421a5e5ed4a6c4/design/sg13cmos5l/netlist/lock_detector.spice#L13-L17) · [Charge pump](https://github.com/2AMLogic/sg13g2-pll/blob/ed38c2847a5e5288d55516b733421a5e5ed4a6c4/design/sg13cmos5l/netlist/cp.spice#L86-L95)
 
 A whole-PLL or stand-alone block bench checks the dimensions in the netlist it
 grades. For example, if the extracted detector retains those `XMPD` dimensions,
@@ -73,6 +78,9 @@ report.
 [AEC-Q100](http://www.aecouncil.com/AECDocuments.html) Grade 1. Here it is the
 simulated device temperature, so it does not include self-heating: it is not an
 AEC-Q100 qualification claim.
+The range is sampled at three points. No monotonicity in temperature is
+established: a resistor-degenerated ring bias could put a frequency extremum,
+or another worst case, between them, and these three points would miss it.
 
 **B3, corners.** The MOS and resistor section names are those of
 `ihp-sg13cmos5l/libs.tech/ngspice/models/cornerMOShv.lib` and `cornerRES.lib`. At the pinned commit
@@ -83,6 +91,11 @@ both are symbolic links to the SG13G2 files
 unlike the sibling's three coupled bundles.
 [`cornerCAP.lib`](https://github.com/IHP-GmbH/IHP-Open-PDK/blob/f7bca32694fe3d58be0cc7d9df4b9f5db7161a14/ihp-sg13cmos5l/libs.tech/ngspice/models/cornerCAP.lib)
 is SG13CMOS5L's own file and gives no spread (#6).
+The linked MOS file has a consequence like the capacitor caveat: its HV header
+reads "Device: SG13G2" (10.03.2020), so the ratified MOS spread is the SG13G2
+model's. This record has not checked it against the HV limits in the SG13CMOS5L
+process specification. A pass over these corners is a pass over those model
+sections, not proof that they bracket SG13CMOS5L silicon.
 
 **B4, reference input.** The waveform contract is `gf180-pll`'s
 [reference input](https://github.com/2AMLogic/gf180-pll/blob/a6bd6856353cab0d61e55ab2cd14808ca9846d32/spec/pll.md#reference-input).
@@ -238,7 +251,8 @@ budget and AC/DC supply-sensitivity targets in
 [DR-003](DR-003-period-jitter-supply-sensitivity-method.md). At 320 MHz,
 1.0 % corresponds to 31.25 ps RMS of single-period error. The known-case
 checks validate parts of the method. The extracted PLL budget still needs
-the noise, ripple and fixed-code control-window checks in DR-003. For the
+the noise, ripple and fixed-code control-window checks in DR-003, which #7
+owns (#8 closed with the method only). For the
 ripple check, sweep a 50 mV peak-to-peak sine on the common supply from
 100 kHz to 100 MHz and report the worst jitter. For the DC check, hold the
 band and trim while recording lock and the required `VCTRL` travel.
@@ -248,7 +262,17 @@ Use ≤ −55 dBc as the reference spur target from
 #7 records both first sidebands of the loaded `CLK`, referred to its carrier
 in a settled interval spanning a whole number of reference periods. The
 larger sideband decides the verdict with an ideal reference and quiet supply.
-Report the mismatch coverage with the result.
+
+The spur row is statistical in charge-pump mismatch, which the 135 corner
+points leave out. At each point, sample the charge-pump devices with the
+matching `_mismatch` MOS section for at least 200 draws with a recorded seed,
+and grade |mean| + 3σ of the sideband amplitude against the −55 dBc line. The
+sideband may be measured closed-loop, or derived from the pump's residual
+charge per reference cycle if that conversion is checked against closed-loop
+runs. Failed or missing draws are not passes. The statistic follows
+[`gf180-pll`'s reference-spur row](https://github.com/2AMLogic/gf180-pll/blob/a6bd6856353cab0d61e55ab2cd14808ca9846d32/spec/pll.md#reference-spur),
+which prices pump mismatch at 3σ; the draw count is a choice made here. #7 owns
+the draw and the deterministic sweep.
 
 **B16, lock flag (PROPOSED).** Adopt the active-low polarity and provisional
 trip windows from
