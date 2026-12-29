@@ -11,7 +11,7 @@ preload, a dropped-model check and hash-locked sibling netlists.
 |---|---|
 | `toolchain.json` | IHP-Open-PDK commit `f7bca32694fe3d58be0cc7d9df4b9f5db7161a14`, ngspice >= 46, Python >= 3.10 |
 | `pdk.json` | the corner libraries and OSDI objects the decks load |
-| `../reuse.lock.json` | the six sub-block netlists, plus the VCO layout inputs of `sg13cmos5l-vco-range` (SHA-256), at one `sg13g2-pll` commit |
+| `../reuse.lock.json` | the six sub-block netlists, their schematics and symbols, plus the VCO layout inputs of `sg13cmos5l-vco-range` (SHA-256), at one `sg13g2-pll` commit |
 
 The PDK commit is the one the siblings use, so numbers are comparable with
 `sg13g2-pll` records. The newer `v.0.4.0` release also ships CMOS5L and was not
