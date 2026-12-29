@@ -184,8 +184,9 @@ def analyze_mc(report, out, problems, lines):
     write_csv(out / "mc_pins.csv", ["temp_c", "sample", "code", "pin", "current_a"], rows)
     lines += ["## Monte Carlo (device mismatch)", "",
               f"`mos_tt_mismatch` / `res_typ_mismatch`, 3.3 V, {len(good)} of "
-              f"{len(report['corners'])} units (100 samples at each of −40, 27, 125 C). Resistor",
-              "mismatch is off in the model for these instances (`mm_ok=0`); it does not set current.", "",
+              f"{len(report['corners'])} units (100 samples at each of −40, 27, 125 C).",
+              "Both cascode-bias resistors (`XRN` and `XRP`) use `rppd` with `mm_ok=1`,",
+              "which enables local resistor mismatch in `res_typ_mismatch`.", "",
               "| code | pin error %: mean / sigma / worst (all pins and temperatures) | up-down "
               "mismatch at mid: sigma % / worst % |", "|---|---|---|"]
     for i in range(8):

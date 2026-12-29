@@ -1,6 +1,8 @@
 """Static checks on the charge-pump bias source (DR-001). No simulator needed."""
 import importlib.util
+import json
 import re
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -76,6 +78,26 @@ class BiasTrimTest(unittest.TestCase):
         # the PDK mismatch subckts default to mm_ok=0, which is no mismatch at all
         for line in re.findall(r"^X.*sg13_hv_[np]mos.*$", NETLIST, re.M):
             self.assertIn("mm_ok=1", line)
+
+    def test_mc_summary_matches_resistor_mismatch_setup(self):
+        tb = Path(BENCH.__file__).parent
+        request = json.loads((tb / "mc.request.json").read_text())
+        process, = request["corners"]["process"]
+        self.assertIn({"lib": f"{BENCH.NG}/models/cornerRES.lib", "section": "res_typ_mismatch"},
+                      process["sections"])
+        resistors = [w for w in _instances()["bias_trim"] if "rppd" in w]
+        self.assertCountEqual([w[0] for w in resistors], ["XRN", "XRP"])
+        for words in resistors:
+            self.assertIn("mm_ok=1", words, words[0])
+
+        analyzer = _load(tb / "analyze.py", "bias_trim_analysis")
+        report = tb.parent / "corners" / "20261228-231800-ce4b8a0" / "mc.report.json.gz"
+        lines = []
+        with tempfile.TemporaryDirectory() as out:
+            analyzer.analyze_mc(analyzer.load(report), Path(out), [], lines)
+        summary = "\n".join(lines)
+        self.assertIn("`res_typ_mismatch`", summary)
+        self.assertEqual(set(re.findall(r"mm_ok=\d+", summary)), {"mm_ok=1"})
 
     def test_committed_decks_match_generator(self):
         tb = ROOT / "sim" / "sg13cmos5l-bias-trim" / "testbench"

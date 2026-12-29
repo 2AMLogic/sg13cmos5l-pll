@@ -46,8 +46,9 @@ nominal. Mismatch is (up − down) / mean; the value with the largest magnitude.
 
 ## Monte Carlo (device mismatch)
 
-`mos_tt_mismatch` / `res_typ_mismatch`, 3.3 V, 300 of 300 units (100 samples at each of −40, 27, 125 C). Resistor
-mismatch is off in the model for these instances (`mm_ok=0`); it does not set current.
+`mos_tt_mismatch` / `res_typ_mismatch`, 3.3 V, 300 of 300 units (100 samples at each of −40, 27, 125 C).
+Both cascode-bias resistors (`XRN` and `XRP`) use `rppd` with `mm_ok=1`,
+which enables local resistor mismatch in `res_typ_mismatch`.
 
 | code | pin error %: mean / sigma / worst (all pins and temperatures) | up-down mismatch at mid: sigma % / worst % |
 |---|---|---|
