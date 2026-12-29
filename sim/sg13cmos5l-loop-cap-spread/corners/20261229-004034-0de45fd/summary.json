@@ -1,6 +1,9 @@
 {
  "spread": 0.20588235294117646,
- "mos_spread": 0.07352941176470584,
+ "mos_factors": [
+  0.9358974358974359,
+  1.0735294117647058
+ ],
  "composition_error": 0.0004275381071543985,
  "best": [
   {
@@ -29,16 +32,16 @@
    "pm_sampled_min_deg": 43.15,
    "mos": {
     "hvnmos": {
-     "pm_min_deg": 44.99,
-     "fc_max_khz": 373.7,
+     "pm_min_deg": 46.225,
+     "fc_max_khz": 371.0,
      "c_min_pf": 1.299,
      "c_max_pf": 1.299,
      "leak_max_a": 0.0,
      "passes": false
     },
     "hvpmos": {
-     "pm_min_deg": 45.388,
-     "fc_max_khz": 372.8,
+     "pm_min_deg": 46.627,
+     "fc_max_khz": 370.2,
      "c_min_pf": 1.331,
      "c_max_pf": 1.331,
      "leak_max_a": 4.045111985646004e-18,
@@ -72,16 +75,16 @@
    "pm_sampled_min_deg": 35.96,
    "mos": {
     "hvnmos": {
-     "pm_min_deg": 26.27,
-     "fc_max_khz": 519.4,
+     "pm_min_deg": 27.113,
+     "fc_max_khz": 518.2,
      "c_min_pf": 0.697,
      "c_max_pf": 1.464,
      "leak_max_a": 0.0,
      "passes": false
     },
     "hvpmos": {
-     "pm_min_deg": 24.525,
-     "fc_max_khz": 520.1,
+     "pm_min_deg": 25.281,
+     "fc_max_khz": 518.9,
      "c_min_pf": 0.589,
      "c_max_pf": 1.397,
      "leak_max_a": 1.5003701468950257e-17,
@@ -115,16 +118,16 @@
    "pm_sampled_min_deg": 34.78,
    "mos": {
     "hvnmos": {
-     "pm_min_deg": 25.135,
-     "fc_max_khz": 664.9,
+     "pm_min_deg": 25.949,
+     "fc_max_khz": 664.5,
      "c_min_pf": 0.697,
      "c_max_pf": 1.464,
      "leak_max_a": 0.0,
      "passes": false
     },
     "hvpmos": {
-     "pm_min_deg": 23.453,
-     "fc_max_khz": 664.7,
+     "pm_min_deg": 24.182,
+     "fc_max_khz": 664.3,
      "c_min_pf": 0.589,
      "c_max_pf": 1.397,
      "leak_max_a": 1.5003701468950257e-17,
@@ -158,16 +161,16 @@
    "pm_sampled_min_deg": 37.27,
    "mos": {
     "hvnmos": {
-     "pm_min_deg": 27.027,
-     "fc_max_khz": 765.0,
+     "pm_min_deg": 27.891,
+     "fc_max_khz": 764.0,
      "c_min_pf": 0.697,
      "c_max_pf": 1.464,
      "leak_max_a": 0.0,
      "passes": false
     },
     "hvpmos": {
-     "pm_min_deg": 25.24,
-     "fc_max_khz": 764.4,
+     "pm_min_deg": 26.015,
+     "fc_max_khz": 763.4,
      "c_min_pf": 0.589,
      "c_max_pf": 1.397,
      "leak_max_a": 1.5003701468950257e-17,
@@ -201,16 +204,16 @@
    "pm_sampled_min_deg": 39.37,
    "mos": {
     "hvnmos": {
-     "pm_min_deg": 28.682,
-     "fc_max_khz": 798.8,
+     "pm_min_deg": 29.585,
+     "fc_max_khz": 797.7,
      "c_min_pf": 0.697,
      "c_max_pf": 1.464,
      "leak_max_a": 0.0,
      "passes": false
     },
     "hvpmos": {
-     "pm_min_deg": 26.81,
-     "fc_max_khz": 796.3,
+     "pm_min_deg": 27.622,
+     "fc_max_khz": 795.4,
      "c_min_pf": 0.589,
      "c_max_pf": 1.397,
      "leak_max_a": 1.5003701468950257e-17,
@@ -244,16 +247,16 @@
    "pm_sampled_min_deg": 41.99,
    "mos": {
     "hvnmos": {
-     "pm_min_deg": 30.829,
-     "fc_max_khz": 740.7,
+     "pm_min_deg": 31.778,
+     "fc_max_khz": 739.6,
      "c_min_pf": 0.697,
      "c_max_pf": 1.464,
      "leak_max_a": 0.0,
      "passes": false
     },
     "hvpmos": {
-     "pm_min_deg": 28.855,
-     "fc_max_khz": 741.5,
+     "pm_min_deg": 29.713,
+     "fc_max_khz": 740.2,
      "c_min_pf": 0.589,
      "c_max_pf": 1.397,
      "leak_max_a": 1.5003701468950257e-17,
@@ -287,16 +290,16 @@
    "pm_sampled_min_deg": 44.77,
    "mos": {
     "hvnmos": {
-     "pm_min_deg": 48.087,
-     "fc_max_khz": 387.6,
+     "pm_min_deg": 49.345,
+     "fc_max_khz": 385.5,
      "c_min_pf": 1.575,
      "c_max_pf": 1.748,
      "leak_max_a": 0.0,
      "passes": true
     },
     "hvpmos": {
-     "pm_min_deg": 48.132,
-     "fc_max_khz": 387.6,
+     "pm_min_deg": 49.39,
+     "fc_max_khz": 385.6,
      "c_min_pf": 1.579,
      "c_max_pf": 1.743,
      "leak_max_a": 4.524648005574395e-17,
@@ -330,16 +333,16 @@
    "pm_sampled_min_deg": 42.65,
    "mos": {
     "hvnmos": {
-     "pm_min_deg": 45.715,
-     "fc_max_khz": 580.1,
+     "pm_min_deg": 47.025,
+     "fc_max_khz": 579.7,
      "c_min_pf": 1.575,
      "c_max_pf": 1.748,
      "leak_max_a": 0.0,
      "passes": false
     },
     "hvpmos": {
-     "pm_min_deg": 45.761,
-     "fc_max_khz": 580.1,
+     "pm_min_deg": 47.072,
+     "fc_max_khz": 579.7,
      "c_min_pf": 1.579,
      "c_max_pf": 1.743,
      "leak_max_a": 4.524648005574395e-17,
@@ -373,20 +376,20 @@
    "pm_sampled_min_deg": 41.93,
    "mos": {
     "hvnmos": {
-     "pm_min_deg": 44.132,
-     "fc_max_khz": 526.2,
+     "pm_min_deg": 45.454,
+     "fc_max_khz": 525.4,
      "c_min_pf": 1.575,
      "c_max_pf": 1.748,
      "leak_max_a": 0.0,
-     "passes": false
+     "passes": true
     },
     "hvpmos": {
-     "pm_min_deg": 44.178,
-     "fc_max_khz": 526.2,
+     "pm_min_deg": 45.501,
+     "fc_max_khz": 525.4,
      "c_min_pf": 1.579,
      "c_max_pf": 1.743,
      "leak_max_a": 4.524648005574395e-17,
-     "passes": false
+     "passes": true
     }
    }
   },
@@ -416,16 +419,16 @@
    "pm_sampled_min_deg": 43.96,
    "mos": {
     "hvnmos": {
-     "pm_min_deg": 45.971,
-     "fc_max_khz": 591.9,
+     "pm_min_deg": 47.277,
+     "fc_max_khz": 591.6,
      "c_min_pf": 1.575,
      "c_max_pf": 1.748,
      "leak_max_a": 0.0,
      "passes": true
     },
     "hvpmos": {
-     "pm_min_deg": 46.017,
-     "fc_max_khz": 591.9,
+     "pm_min_deg": 47.324,
+     "fc_max_khz": 591.6,
      "c_min_pf": 1.579,
      "c_max_pf": 1.743,
      "leak_max_a": 4.524648005574395e-17,
@@ -459,16 +462,16 @@
    "pm_sampled_min_deg": 46.31,
    "mos": {
     "hvnmos": {
-     "pm_min_deg": 48.061,
-     "fc_max_khz": 685.2,
+     "pm_min_deg": 49.321,
+     "fc_max_khz": 684.6,
      "c_min_pf": 1.575,
      "c_max_pf": 1.748,
      "leak_max_a": 0.0,
      "passes": true
     },
     "hvpmos": {
-     "pm_min_deg": 48.105,
-     "fc_max_khz": 684.8,
+     "pm_min_deg": 49.365,
+     "fc_max_khz": 684.3,
      "c_min_pf": 1.579,
      "c_max_pf": 1.743,
      "leak_max_a": 4.524648005574395e-17,
@@ -502,16 +505,16 @@
    "pm_sampled_min_deg": 49.6,
    "mos": {
     "hvnmos": {
-     "pm_min_deg": 51.779,
-     "fc_max_khz": 791.3,
+     "pm_min_deg": 52.608,
+     "fc_max_khz": 790.9,
      "c_min_pf": 1.612,
      "c_max_pf": 1.712,
      "leak_max_a": 0.0,
      "passes": true
     },
     "hvpmos": {
-     "pm_min_deg": 51.725,
-     "fc_max_khz": 791.7,
+     "pm_min_deg": 52.555,
+     "fc_max_khz": 791.1,
      "c_min_pf": 1.604,
      "c_max_pf": 1.672,
      "leak_max_a": 2.332931207003812e-17,
@@ -545,16 +548,16 @@
    "pm_sampled_min_deg": 45.48,
    "mos": {
     "hvnmos": {
-     "pm_min_deg": 49.212,
-     "fc_max_khz": 539.9,
+     "pm_min_deg": 50.451,
+     "fc_max_khz": 539.2,
      "c_min_pf": 1.631,
      "c_max_pf": 1.79,
      "leak_max_a": 0.0,
      "passes": true
     },
     "hvpmos": {
-     "pm_min_deg": 49.227,
-     "fc_max_khz": 539.9,
+     "pm_min_deg": 50.466,
+     "fc_max_khz": 539.2,
      "c_min_pf": 1.632,
      "c_max_pf": 1.784,
      "leak_max_a": 5.64401926271798e-17,
@@ -588,16 +591,16 @@
    "pm_sampled_min_deg": 43.88,
    "mos": {
     "hvnmos": {
-     "pm_min_deg": 46.942,
-     "fc_max_khz": 622.8,
+     "pm_min_deg": 48.247,
+     "fc_max_khz": 622.5,
      "c_min_pf": 1.631,
      "c_max_pf": 1.79,
      "leak_max_a": 0.0,
      "passes": true
     },
     "hvpmos": {
-     "pm_min_deg": 46.958,
-     "fc_max_khz": 622.8,
+     "pm_min_deg": 48.262,
+     "fc_max_khz": 622.5,
      "c_min_pf": 1.632,
      "c_max_pf": 1.784,
      "leak_max_a": 5.64401926271798e-17,
@@ -631,16 +634,16 @@
    "pm_sampled_min_deg": 45.42,
    "mos": {
     "hvnmos": {
-     "pm_min_deg": 48.5,
-     "fc_max_khz": 705.8,
+     "pm_min_deg": 49.774,
+     "fc_max_khz": 705.0,
      "c_min_pf": 1.631,
      "c_max_pf": 1.79,
      "leak_max_a": 0.0,
      "passes": true
     },
     "hvpmos": {
-     "pm_min_deg": 48.49,
-     "fc_max_khz": 705.7,
+     "pm_min_deg": 49.764,
+     "fc_max_khz": 705.0,
      "c_min_pf": 1.632,
      "c_max_pf": 1.784,
      "leak_max_a": 5.64401926271798e-17,
@@ -674,16 +677,16 @@
    "pm_sampled_min_deg": 47.51,
    "mos": {
     "hvnmos": {
-     "pm_min_deg": 50.337,
-     "fc_max_khz": 824.6,
+     "pm_min_deg": 51.039,
+     "fc_max_khz": 823.3,
      "c_min_pf": 1.631,
      "c_max_pf": 1.79,
      "leak_max_a": 0.0,
      "passes": true
     },
     "hvpmos": {
-     "pm_min_deg": 50.327,
-     "fc_max_khz": 824.5,
+     "pm_min_deg": 51.267,
+     "fc_max_khz": 823.2,
      "c_min_pf": 1.632,
      "c_max_pf": 1.784,
      "leak_max_a": 5.64401926271798e-17,
@@ -717,16 +720,16 @@
    "pm_sampled_min_deg": 46.72,
    "mos": {
     "hvnmos": {
-     "pm_min_deg": 49.381,
-     "fc_max_khz": 948.3,
+     "pm_min_deg": 49.787,
+     "fc_max_khz": 946.6,
      "c_min_pf": 1.631,
      "c_max_pf": 1.79,
      "leak_max_a": 0.0,
      "passes": true
     },
     "hvpmos": {
-     "pm_min_deg": 49.162,
-     "fc_max_khz": 947.3,
+     "pm_min_deg": 49.575,
+     "fc_max_khz": 945.6,
      "c_min_pf": 1.632,
      "c_max_pf": 1.784,
      "leak_max_a": 5.64401926271798e-17,
@@ -760,16 +763,16 @@
    "pm_sampled_min_deg": 49.84,
    "mos": {
     "hvnmos": {
-     "pm_min_deg": 52.128,
-     "fc_max_khz": 871.1,
+     "pm_min_deg": 52.926,
+     "fc_max_khz": 870.4,
      "c_min_pf": 1.657,
      "c_max_pf": 1.79,
      "leak_max_a": 0.0,
      "passes": true
     },
     "hvpmos": {
-     "pm_min_deg": 52.122,
-     "fc_max_khz": 871.0,
+     "pm_min_deg": 52.92,
+     "fc_max_khz": 870.4,
      "c_min_pf": 1.656,
      "c_max_pf": 1.784,
      "leak_max_a": 5.64401926271798e-17,
@@ -803,16 +806,16 @@
    "pm_sampled_min_deg": 45.26,
    "mos": {
     "hvnmos": {
-     "pm_min_deg": 48.108,
-     "fc_max_khz": 534.2,
+     "pm_min_deg": 49.392,
+     "fc_max_khz": 533.5,
      "c_min_pf": 1.655,
      "c_max_pf": 1.808,
      "leak_max_a": 0.0,
      "passes": true
     },
     "hvpmos": {
-     "pm_min_deg": 48.049,
-     "fc_max_khz": 534.3,
+     "pm_min_deg": 49.333,
+     "fc_max_khz": 533.6,
      "c_min_pf": 1.649,
      "c_max_pf": 1.793,
      "leak_max_a": 9.049306992051468e-17,
@@ -846,20 +849,20 @@
    "pm_sampled_min_deg": 42.09,
    "mos": {
     "hvnmos": {
-     "pm_min_deg": 45.077,
-     "fc_max_khz": 600.5,
+     "pm_min_deg": 46.41,
+     "fc_max_khz": 600.3,
      "c_min_pf": 1.655,
      "c_max_pf": 1.808,
      "leak_max_a": 0.0,
      "passes": true
     },
     "hvpmos": {
-     "pm_min_deg": 44.615,
-     "fc_max_khz": 600.5,
+     "pm_min_deg": 45.955,
+     "fc_max_khz": 600.3,
      "c_min_pf": 1.649,
      "c_max_pf": 1.793,
      "leak_max_a": 9.049306992051468e-17,
-     "passes": false
+     "passes": true
     }
    }
   },
@@ -889,16 +892,16 @@
    "pm_sampled_min_deg": 44.59,
    "mos": {
     "hvnmos": {
-     "pm_min_deg": 47.388,
-     "fc_max_khz": 710.1,
+     "pm_min_deg": 48.691,
+     "fc_max_khz": 709.3,
      "c_min_pf": 1.655,
      "c_max_pf": 1.808,
      "leak_max_a": 0.0,
      "passes": true
     },
     "hvpmos": {
-     "pm_min_deg": 46.995,
-     "fc_max_khz": 710.0,
+     "pm_min_deg": 48.311,
+     "fc_max_khz": 709.2,
      "c_min_pf": 1.649,
      "c_max_pf": 1.793,
      "leak_max_a": 9.049306992051468e-17,
@@ -932,16 +935,16 @@
    "pm_sampled_min_deg": 47.02,
    "mos": {
     "hvnmos": {
-     "pm_min_deg": 49.54,
-     "fc_max_khz": 840.7,
+     "pm_min_deg": 50.775,
+     "fc_max_khz": 839.4,
      "c_min_pf": 1.655,
      "c_max_pf": 1.808,
      "leak_max_a": 0.0,
      "passes": true
     },
     "hvpmos": {
-     "pm_min_deg": 49.259,
-     "fc_max_khz": 840.6,
+     "pm_min_deg": 50.514,
+     "fc_max_khz": 839.2,
      "c_min_pf": 1.649,
      "c_max_pf": 1.793,
      "leak_max_a": 9.049306992051468e-17,
@@ -975,16 +978,16 @@
    "pm_sampled_min_deg": 47.81,
    "mos": {
     "hvnmos": {
-     "pm_min_deg": 49.798,
-     "fc_max_khz": 910.4,
+     "pm_min_deg": 50.232,
+     "fc_max_khz": 908.8,
      "c_min_pf": 1.655,
      "c_max_pf": 1.808,
      "leak_max_a": 0.0,
      "passes": true
     },
     "hvpmos": {
-     "pm_min_deg": 49.764,
-     "fc_max_khz": 910.2,
+     "pm_min_deg": 50.199,
+     "fc_max_khz": 908.6,
      "c_min_pf": 1.649,
      "c_max_pf": 1.793,
      "leak_max_a": 9.049306992051468e-17,
@@ -1018,16 +1021,16 @@
    "pm_sampled_min_deg": 36.47,
    "mos": {
     "hvnmos": {
-     "pm_min_deg": 28.9,
-     "fc_max_khz": 480.5,
+     "pm_min_deg": 29.807,
+     "fc_max_khz": 479.1,
      "c_min_pf": 0.697,
      "c_max_pf": 1.464,
      "leak_max_a": 0.0,
      "passes": false
     },
     "hvpmos": {
-     "pm_min_deg": 25.864,
-     "fc_max_khz": 481.5,
+     "pm_min_deg": 26.676,
+     "fc_max_khz": 479.9,
      "c_min_pf": 0.589,
      "c_max_pf": 1.397,
      "leak_max_a": 1.5003701468950257e-17,
@@ -1061,16 +1064,16 @@
    "pm_sampled_min_deg": 31.15,
    "mos": {
     "hvnmos": {
-     "pm_min_deg": 22.141,
-     "fc_max_khz": 566.1,
+     "pm_min_deg": 22.872,
+     "fc_max_khz": 565.3,
      "c_min_pf": 0.697,
      "c_max_pf": 1.464,
      "leak_max_a": 0.0,
      "passes": false
     },
     "hvpmos": {
-     "pm_min_deg": 20.635,
-     "fc_max_khz": 566.6,
+     "pm_min_deg": 21.287,
+     "fc_max_khz": 565.8,
      "c_min_pf": 0.589,
      "c_max_pf": 1.397,
      "leak_max_a": 1.5003701468950257e-17,
@@ -1104,16 +1107,16 @@
    "pm_sampled_min_deg": 33.51,
    "mos": {
     "hvnmos": {
-     "pm_min_deg": 23.867,
-     "fc_max_khz": 651.5,
+     "pm_min_deg": 24.646,
+     "fc_max_khz": 651.2,
      "c_min_pf": 0.697,
      "c_max_pf": 1.464,
      "leak_max_a": 0.0,
      "passes": false
     },
     "hvpmos": {
-     "pm_min_deg": 22.258,
-     "fc_max_khz": 651.3,
+     "pm_min_deg": 22.955,
+     "fc_max_khz": 651.0,
      "c_min_pf": 0.589,
      "c_max_pf": 1.397,
      "leak_max_a": 1.5003701468950257e-17,
@@ -1147,16 +1150,16 @@
    "pm_sampled_min_deg": 35.54,
    "mos": {
     "hvnmos": {
-     "pm_min_deg": 25.394,
-     "fc_max_khz": 743.5,
+     "pm_min_deg": 26.215,
+     "fc_max_khz": 742.7,
      "c_min_pf": 0.697,
      "c_max_pf": 1.464,
      "leak_max_a": 0.0,
      "passes": false
     },
     "hvpmos": {
-     "pm_min_deg": 23.696,
-     "fc_max_khz": 742.9,
+     "pm_min_deg": 24.432,
+     "fc_max_khz": 742.1,
      "c_min_pf": 0.589,
      "c_max_pf": 1.397,
      "leak_max_a": 1.5003701468950257e-17,
@@ -1190,16 +1193,16 @@
    "pm_sampled_min_deg": 38.15,
    "mos": {
     "hvnmos": {
-     "pm_min_deg": 27.401,
-     "fc_max_khz": 606.0,
+     "pm_min_deg": 28.274,
+     "fc_max_khz": 603.7,
      "c_min_pf": 0.697,
      "c_max_pf": 1.464,
      "leak_max_a": 0.0,
      "passes": false
     },
     "hvpmos": {
-     "pm_min_deg": 25.594,
-     "fc_max_khz": 607.5,
+     "pm_min_deg": 26.377,
+     "fc_max_khz": 605.1,
      "c_min_pf": 0.589,
      "c_max_pf": 1.397,
      "leak_max_a": 1.5003701468950257e-17,
@@ -1233,16 +1236,16 @@
    "pm_sampled_min_deg": 45.78,
    "mos": {
     "hvnmos": {
-     "pm_min_deg": 49.173,
-     "fc_max_khz": 629.1,
+     "pm_min_deg": 50.391,
+     "fc_max_khz": 628.8,
      "c_min_pf": 1.575,
      "c_max_pf": 1.748,
      "leak_max_a": 0.0,
      "passes": false
     },
     "hvpmos": {
-     "pm_min_deg": 49.217,
-     "fc_max_khz": 629.1,
+     "pm_min_deg": 50.434,
+     "fc_max_khz": 628.8,
      "c_min_pf": 1.579,
      "c_max_pf": 1.743,
      "leak_max_a": 4.524648005574395e-17,
@@ -1276,16 +1279,16 @@
    "pm_sampled_min_deg": 44.34,
    "mos": {
     "hvnmos": {
-     "pm_min_deg": 46.826,
-     "fc_max_khz": 730.4,
+     "pm_min_deg": 48.119,
+     "fc_max_khz": 729.5,
      "c_min_pf": 1.575,
      "c_max_pf": 1.748,
      "leak_max_a": 0.0,
      "passes": false
     },
     "hvpmos": {
-     "pm_min_deg": 46.872,
-     "fc_max_khz": 730.3,
+     "pm_min_deg": 48.164,
+     "fc_max_khz": 729.5,
      "c_min_pf": 1.579,
      "c_max_pf": 1.743,
      "leak_max_a": 4.524648005574395e-17,
@@ -1319,16 +1322,16 @@
    "pm_sampled_min_deg": 46.12,
    "mos": {
     "hvnmos": {
-     "pm_min_deg": 48.431,
-     "fc_max_khz": 824.1,
+     "pm_min_deg": 49.678,
+     "fc_max_khz": 822.9,
      "c_min_pf": 1.575,
      "c_max_pf": 1.748,
      "leak_max_a": 0.0,
      "passes": false
     },
     "hvpmos": {
-     "pm_min_deg": 48.475,
-     "fc_max_khz": 824.1,
+     "pm_min_deg": 49.723,
+     "fc_max_khz": 822.8,
      "c_min_pf": 1.579,
      "c_max_pf": 1.743,
      "leak_max_a": 4.524648005574395e-17,
@@ -1362,16 +1365,16 @@
    "pm_sampled_min_deg": 45.56,
    "mos": {
     "hvnmos": {
-     "pm_min_deg": 49.24,
-     "fc_max_khz": 956.1,
+     "pm_min_deg": 49.642,
+     "fc_max_khz": 954.4,
      "c_min_pf": 1.575,
      "c_max_pf": 1.748,
      "leak_max_a": 0.0,
      "passes": false
     },
     "hvpmos": {
-     "pm_min_deg": 49.224,
-     "fc_max_khz": 956.1,
+     "pm_min_deg": 49.626,
+     "fc_max_khz": 954.3,
      "c_min_pf": 1.579,
      "c_max_pf": 1.743,
      "leak_max_a": 4.524648005574395e-17,
@@ -1405,16 +1408,16 @@
    "pm_sampled_min_deg": 44.51,
    "mos": {
     "hvnmos": {
-     "pm_min_deg": 47.263,
-     "fc_max_khz": 1092.4,
+     "pm_min_deg": 47.594,
+     "fc_max_khz": 1090.3,
      "c_min_pf": 1.575,
      "c_max_pf": 1.748,
      "leak_max_a": 0.0,
      "passes": true
     },
     "hvpmos": {
-     "pm_min_deg": 47.12,
-     "fc_max_khz": 1091.0,
+     "pm_min_deg": 47.453,
+     "fc_max_khz": 1088.9,
      "c_min_pf": 1.579,
      "c_max_pf": 1.743,
      "leak_max_a": 4.524648005574395e-17,
@@ -1448,16 +1451,16 @@
    "pm_sampled_min_deg": 49.04,
    "mos": {
     "hvnmos": {
-     "pm_min_deg": 51.768,
-     "fc_max_khz": 989.6,
+     "pm_min_deg": 52.35,
+     "fc_max_khz": 988.4,
      "c_min_pf": 1.677,
      "c_max_pf": 1.748,
      "leak_max_a": 0.0,
      "passes": true
     },
     "hvpmos": {
-     "pm_min_deg": 51.58,
-     "fc_max_khz": 989.5,
+     "pm_min_deg": 52.224,
+     "fc_max_khz": 988.3,
      "c_min_pf": 1.624,
      "c_max_pf": 1.743,
      "leak_max_a": 4.524648005574395e-17,
@@ -1491,16 +1494,16 @@
    "pm_sampled_min_deg": 47.25,
    "mos": {
     "hvnmos": {
-     "pm_min_deg": 49.757,
-     "fc_max_khz": 600.9,
+     "pm_min_deg": 50.971,
+     "fc_max_khz": 600.6,
      "c_min_pf": 1.631,
      "c_max_pf": 1.762,
      "leak_max_a": 0.0,
      "passes": true
     },
     "hvpmos": {
-     "pm_min_deg": 49.771,
-     "fc_max_khz": 600.7,
+     "pm_min_deg": 50.986,
+     "fc_max_khz": 600.5,
      "c_min_pf": 1.632,
      "c_max_pf": 1.759,
      "leak_max_a": 4.12013900319033e-17,
@@ -1534,16 +1537,16 @@
    "pm_sampled_min_deg": 45.14,
    "mos": {
     "hvnmos": {
-     "pm_min_deg": 47.609,
-     "fc_max_khz": 718.7,
+     "pm_min_deg": 48.9,
+     "fc_max_khz": 717.9,
      "c_min_pf": 1.631,
      "c_max_pf": 1.79,
      "leak_max_a": 0.0,
      "passes": true
     },
     "hvpmos": {
-     "pm_min_deg": 47.438,
-     "fc_max_khz": 718.7,
+     "pm_min_deg": 48.741,
+     "fc_max_khz": 717.8,
      "c_min_pf": 1.632,
      "c_max_pf": 1.784,
      "leak_max_a": 5.64401926271798e-17,
@@ -1577,16 +1580,16 @@
    "pm_sampled_min_deg": 47.53,
    "mos": {
     "hvnmos": {
-     "pm_min_deg": 49.69,
-     "fc_max_khz": 854.9,
+     "pm_min_deg": 50.82,
+     "fc_max_khz": 853.5,
      "c_min_pf": 1.631,
      "c_max_pf": 1.79,
      "leak_max_a": 0.0,
      "passes": true
     },
     "hvpmos": {
-     "pm_min_deg": 49.66,
-     "fc_max_khz": 854.9,
+     "pm_min_deg": 50.892,
+     "fc_max_khz": 853.5,
      "c_min_pf": 1.632,
      "c_max_pf": 1.784,
      "leak_max_a": 5.64401926271798e-17,
@@ -1620,16 +1623,16 @@
    "pm_sampled_min_deg": 46.76,
    "mos": {
     "hvnmos": {
-     "pm_min_deg": 48.792,
-     "fc_max_khz": 989.5,
+     "pm_min_deg": 49.19,
+     "fc_max_khz": 987.6,
      "c_min_pf": 1.631,
      "c_max_pf": 1.79,
      "leak_max_a": 0.0,
      "passes": true
     },
     "hvpmos": {
-     "pm_min_deg": 48.937,
-     "fc_max_khz": 989.4,
+     "pm_min_deg": 49.314,
+     "fc_max_khz": 987.5,
      "c_min_pf": 1.632,
      "c_max_pf": 1.784,
      "leak_max_a": 5.64401926271798e-17,
@@ -1663,16 +1666,16 @@
    "pm_sampled_min_deg": 44.9,
    "mos": {
     "hvnmos": {
-     "pm_min_deg": 46.617,
-     "fc_max_khz": 1159.6,
+     "pm_min_deg": 46.904,
+     "fc_max_khz": 1157.4,
      "c_min_pf": 1.646,
      "c_max_pf": 1.79,
      "leak_max_a": 0.0,
      "passes": true
     },
     "hvpmos": {
-     "pm_min_deg": 46.604,
-     "fc_max_khz": 1159.5,
+     "pm_min_deg": 46.892,
+     "fc_max_khz": 1157.3,
      "c_min_pf": 1.646,
      "c_max_pf": 1.784,
      "leak_max_a": 5.64401926271798e-17,
@@ -1706,16 +1709,16 @@
    "pm_sampled_min_deg": 45.27,
    "mos": {
     "hvnmos": {
-     "pm_min_deg": 47.516,
-     "fc_max_khz": 721.0,
+     "pm_min_deg": 48.816,
+     "fc_max_khz": 720.2,
      "c_min_pf": 1.655,
      "c_max_pf": 1.752,
      "leak_max_a": 0.0,
      "passes": true
     },
     "hvpmos": {
-     "pm_min_deg": 47.457,
-     "fc_max_khz": 721.4,
+     "pm_min_deg": 48.756,
+     "fc_max_khz": 720.5,
      "c_min_pf": 1.649,
      "c_max_pf": 1.741,
      "leak_max_a": 4.477578366247099e-17,
@@ -1749,16 +1752,16 @@
    "pm_sampled_min_deg": 46.71,
    "mos": {
     "hvnmos": {
-     "pm_min_deg": 49.154,
-     "fc_max_khz": 947.9,
+     "pm_min_deg": 49.565,
+     "fc_max_khz": 946.2,
      "c_min_pf": 1.655,
      "c_max_pf": 1.808,
      "leak_max_a": 0.0,
      "passes": true
     },
     "hvpmos": {
-     "pm_min_deg": 49.232,
-     "fc_max_khz": 947.7,
+     "pm_min_deg": 49.731,
+     "fc_max_khz": 946.0,
      "c_min_pf": 1.649,
      "c_max_pf": 1.793,
      "leak_max_a": 9.049306992051468e-17,
@@ -1792,16 +1795,16 @@
    "pm_sampled_min_deg": 45.26,
    "mos": {
     "hvnmos": {
-     "pm_min_deg": 47.285,
-     "fc_max_khz": 1091.1,
+     "pm_min_deg": 47.613,
+     "fc_max_khz": 1089.0,
      "c_min_pf": 1.655,
      "c_max_pf": 1.808,
      "leak_max_a": 0.0,
      "passes": true
     },
     "hvpmos": {
-     "pm_min_deg": 47.423,
-     "fc_max_khz": 1090.8,
+     "pm_min_deg": 47.745,
+     "fc_max_khz": 1088.7,
      "c_min_pf": 1.649,
      "c_max_pf": 1.793,
      "leak_max_a": 9.049306992051468e-17,
@@ -1835,16 +1838,16 @@
    "pm_sampled_min_deg": 46.82,
    "mos": {
     "hvnmos": {
-     "pm_min_deg": 48.237,
-     "fc_max_khz": 1021.4,
+     "pm_min_deg": 48.603,
+     "fc_max_khz": 1019.5,
      "c_min_pf": 1.655,
      "c_max_pf": 1.808,
      "leak_max_a": 0.0,
      "passes": true
     },
     "hvpmos": {
-     "pm_min_deg": 48.391,
-     "fc_max_khz": 1021.2,
+     "pm_min_deg": 48.751,
+     "fc_max_khz": 1019.3,
      "c_min_pf": 1.649,
      "c_max_pf": 1.793,
      "leak_max_a": 9.049306992051468e-17,
@@ -1878,16 +1881,16 @@
    "pm_sampled_min_deg": 45.9,
    "mos": {
     "hvnmos": {
-     "pm_min_deg": 48.249,
-     "fc_max_khz": 839.3,
+     "pm_min_deg": 49.557,
+     "fc_max_khz": 838.0,
      "c_min_pf": 1.667,
      "c_max_pf": 1.808,
      "leak_max_a": 0.0,
      "passes": true
     },
     "hvpmos": {
-     "pm_min_deg": 47.516,
-     "fc_max_khz": 839.2,
+     "pm_min_deg": 48.821,
+     "fc_max_khz": 837.8,
      "c_min_pf": 1.66,
      "c_max_pf": 1.793,
      "leak_max_a": 9.049306992051468e-17,
@@ -1921,16 +1924,16 @@
    "pm_sampled_min_deg": 48.88,
    "mos": {
     "hvnmos": {
-     "pm_min_deg": 51.3,
-     "fc_max_khz": 800.8,
+     "pm_min_deg": 52.494,
+     "fc_max_khz": 800.0,
      "c_min_pf": 1.739,
      "c_max_pf": 1.808,
      "leak_max_a": 0.0,
      "passes": true
     },
     "hvpmos": {
-     "pm_min_deg": 50.615,
-     "fc_max_khz": 800.7,
+     "pm_min_deg": 51.815,
+     "fc_max_khz": 799.9,
      "c_min_pf": 1.698,
      "c_max_pf": 1.793,
      "leak_max_a": 9.049306992051468e-17,
@@ -1966,16 +1969,16 @@
    "pm_sampled_min_deg": 37.13,
    "mos": {
     "hvnmos": {
-     "pm_min_deg": 27.357,
-     "fc_max_khz": 562.0,
+     "pm_min_deg": 28.228,
+     "fc_max_khz": 561.2,
      "c_min_pf": 0.697,
      "c_max_pf": 1.464,
      "leak_max_a": 0.0,
      "passes": false
     },
     "hvpmos": {
-     "pm_min_deg": 25.555,
-     "fc_max_khz": 562.5,
+     "pm_min_deg": 26.336,
+     "fc_max_khz": 561.7,
      "c_min_pf": 0.589,
      "c_max_pf": 1.397,
      "leak_max_a": 1.5003701468950257e-17,
@@ -2009,16 +2012,16 @@
    "pm_sampled_min_deg": 44.77,
    "mos": {
     "hvnmos": {
-     "pm_min_deg": 48.087,
-     "fc_max_khz": 387.6,
+     "pm_min_deg": 49.345,
+     "fc_max_khz": 385.5,
      "c_min_pf": 1.575,
      "c_max_pf": 1.748,
      "leak_max_a": 0.0,
      "passes": true
     },
     "hvpmos": {
-     "pm_min_deg": 48.132,
-     "fc_max_khz": 387.6,
+     "pm_min_deg": 49.39,
+     "fc_max_khz": 385.6,
      "c_min_pf": 1.579,
      "c_max_pf": 1.743,
      "leak_max_a": 4.524648005574395e-17,

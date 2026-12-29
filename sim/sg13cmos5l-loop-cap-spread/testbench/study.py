@@ -24,7 +24,8 @@ from loop import Data, Loop
 # capacitance min/target/max 54/68/82 aF/um^2.
 SPREAD = (82 - 54) / 2 / 68
 # Same document, section 3.6: HV gate oxide 6.8/7.3/7.8 nm (C goes as 1/t).
-MOS_SPREAD = 7.3 / 6.8 - 1
+# C is proportional to 1/t, so the factors are not symmetric about 1.
+MOS_FACTORS = (7.3 / 7.8, 7.3 / 6.8)
 PM_MIN = 45.0
 MOS_CANDIDATES = ("hvnmos", "hvpmos")
 # Codes a sibling decision record assigns to one operating point.
@@ -70,6 +71,12 @@ def evaluate(loops, ks, c1=None):
                 pm_lo, k_lo = pm, k
             fc_hi = max(fc_hi, fc)
     return pm_lo, fc_hi, k_lo
+
+
+def mos_c1(c):
+    """c1 argument for evaluate() with a MOS capacitor of value c as the large
+    capacitor. filter_z scales it by k1 itself, so do not apply k here."""
+    return lambda k: c
 
 
 def tolerated(all_loops, ok, ranked):
@@ -165,14 +172,14 @@ def detail(best):
     for name in MOS_CANDIDATES:
         scale = ref_c1 / DATA.mc["CAP", "tt", 27, name, 1.5]
         ks = [(1.0, 1.0, 1.0)] + list(itertools.product(
-            (1 / (1 + MOS_SPREAD), 1 + MOS_SPREAD), (1 - SPREAD, 1 + SPREAD),
+            MOS_FACTORS, (1 - SPREAD, 1 + SPREAD),
             (1 - SPREAD, 1 + SPREAD)))
         pm_lo, fc_hi, cs, leak = 999.0, 0.0, [], []
         for p, lp in loops:
             c = DATA.mc["CAP", p[0], p[2], name, v] * scale
             cs.append(c)
             leak.append(abs(DATA.mc["LEAK", p[0], p[2], name, v]) * scale)
-            pm, fc, _ = evaluate([lp], ks, lambda k, c=c: c * k[0])
+            pm, fc, _ = evaluate([lp], ks, mos_c1(c))
             pm_lo, fc_hi = min(pm_lo, pm), max(fc_hi, fc)
         out["mos"][name] = dict(pm_min_deg=round(pm_lo, 3), fc_max_khz=round(fc_hi / 1e3, 1),
                                 c_min_pf=round(min(cs) * 1e12, 3),
@@ -258,7 +265,7 @@ def main(out, dest):
     write_csv(dest / "mos_cv.csv", mos_table())
     never = [f"{b}/{i}/{f}" for b in g.BANDS for i in g.INTERVALS for f in g.FREFS_MHZ
              if not points(b, i, f)[0]]
-    summary = dict(spread=SPREAD, mos_spread=MOS_SPREAD, composition_error=err,
+    summary = dict(spread=SPREAD, mos_factors=MOS_FACTORS, composition_error=err,
                    best=best, decided=decided, unreachable_everywhere=never,
                    unreachable_points=missed,
                    c1_pf=DATA.lf["typ", 27][1].at(1e6)[0].imag / 6.283185307e6 * 1e12,

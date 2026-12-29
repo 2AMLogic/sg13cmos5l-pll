@@ -155,6 +155,8 @@ class Loop:
     def margins(self, k=(1.0, 1.0, 1.0), c1=None):
         """(unity-gain frequency Hz, phase margin deg), continuous time."""
         lo, hi = math.log(2e3), math.log(8e7)
+        if not (abs(self.t(2e3, k, c1)) > 1.0 > abs(self.t(8e7, k, c1))):
+            raise ValueError("no unity-gain crossing between 2 kHz and 80 MHz")
         for _ in range(22):
             mid = 0.5 * (lo + hi)
             if abs(self.t(math.exp(mid), k, c1)) > 1.0:
