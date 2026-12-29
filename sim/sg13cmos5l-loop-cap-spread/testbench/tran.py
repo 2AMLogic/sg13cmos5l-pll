@@ -4,6 +4,7 @@
     tran.py predict    model prediction (no simulator) -> tran/prediction.json
     tran.py decks      transistor-level decks and `klt sim` request -> _build/tran
     tran.py compare <outdir>   measured response against the committed prediction
+    tran.py package <outdir> <dest>   reduce a run to what is committed
 
 Circuit: pinned schematic PFD, charge pump and VCO, the extracted loop filter,
 and an XSPICE divide-by-64 (the pinned divider is NOT in this loop). The
@@ -12,10 +13,12 @@ uses an ideal three-state PFD, ideal pump pulses, a linear VCO and a lumped
 filter, with inputs measured before the transient was run.
 """
 
+import hashlib
 import json
 import math
 import re
 import sys
+from pathlib import Path
 
 import grid as g
 from gen_decks import MODELS, extracted_netlist
@@ -205,11 +208,33 @@ def measured(path):
     return ts, vs
 
 
+def package(out, dest):
+    """Keep each run's per-reference-period averages and the raw file's hash."""
+    for name in CASES:
+        raw = f"{out}/{name}/vctrl.dat"
+        with open(raw, "rb") as fh:
+            digest = hashlib.sha256(fh.read()).hexdigest()
+        ts, vs = measured(raw)
+        d = Path(dest) / name
+        d.mkdir(parents=True, exist_ok=True)
+        (d / "vctrl_avg.csv").write_text(
+            f"# raw vctrl.dat sha256 {digest}; t_from_step_s,vctrl_v\n"
+            + "".join(f"{t:.10e},{v:.10e}\n" for t, v in zip(ts, vs)))
+
+
+def averages(out, name):
+    stored = Path(out) / name / "vctrl_avg.csv"
+    if not stored.exists():
+        return measured(f"{out}/{name}/vctrl.dat")
+    rows = [line.split(",") for line in stored.read_text().splitlines()[1:]]
+    return [float(r[0]) for r in rows], [float(r[1]) for r in rows]
+
+
 def compare(out):
     pred = json.loads(PRED.read_text())
     result = {}
     for name in CASES:
-        meas = metrics(*measured(f"{out}/{name}/vctrl.dat"))
+        meas = metrics(*averages(out, name))
         result[name] = {"measured": meas, "judgement": judge(pred["cases"][name], meas)}
     print(json.dumps(result, indent=1))
     return result
@@ -220,5 +245,7 @@ if __name__ == "__main__":
         predict()
     elif sys.argv[1] == "decks":
         decks()
+    elif sys.argv[1] == "package":
+        package(sys.argv[2], sys.argv[3])
     else:
         compare(sys.argv[2])
