@@ -86,7 +86,9 @@ def extracted_netlist():
     """The PEX netlist made ngspice-readable: `$` names and the `r=` hint go."""
     out = []
     for line in g.EXTRACTED.read_text().splitlines():
-        if line.startswith("*"):
+        # `.GLOBAL vsubs` would make the vsubs port a no-op and leave the
+        # substrate floating; dropping it ties the substrate where the port is.
+        if line.startswith("*") or line.upper().startswith(".GLOBAL VSUBS"):
             continue
         line = re.sub(r"^X\$", "X", line)
         line = re.sub(r" r=[0-9.]+(?= )", "", line)
@@ -147,7 +149,7 @@ def mc_deck(temp, mos="tt"):
 
 def main():
     decks = g.BUILD / "decks"
-    shutil.rmtree(g.BUILD, ignore_errors=True)
+    shutil.rmtree(decks, ignore_errors=True)
     decks.mkdir(parents=True)
     locked = [f"design/sg13cmos5l/netlist/{n}.spice" for n in ("vco", "cp")]
     for item in reuse.load_inputs(locked):  # hash-verified against reuse.lock.json

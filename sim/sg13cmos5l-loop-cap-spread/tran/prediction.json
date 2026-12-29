@@ -13,16 +13,16 @@
  "cases": {
   "nominal": {
    "v_before": 1.2000000000000237,
-   "final_step_v": 0.02910932843283387,
-   "overshoot_pct": 19.82469004333621,
+   "final_step_v": 0.029160248237231734,
+   "overshoot_pct": 19.61545143434347,
    "t_peak_s": 6.062659222851083e-07,
    "t_first_cross_s": 3.9486592228509246e-07,
    "ripple_before_v": 0.0
   },
   "caps_low": {
    "v_before": 1.2000000000000237,
-   "final_step_v": 0.028966661830825302,
-   "overshoot_pct": 23.782357635734222,
+   "final_step_v": 0.028911162033161908,
+   "overshoot_pct": 24.019978517081057,
    "t_peak_s": 6.062659222851083e-07,
    "t_first_cross_s": 3.9486592228509246e-07,
    "ripple_before_v": 0.0
