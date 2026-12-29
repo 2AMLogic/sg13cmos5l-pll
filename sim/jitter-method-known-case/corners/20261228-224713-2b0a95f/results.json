@@ -1,0 +1,134 @@
+{
+ "measured": {
+  "k0_noise_vrms": 6.4373e-05,
+  "k0_tran_vrms": 6.500540784312547e-05,
+  "k1-white": {
+   "mean_period_s": 9.794526916277256e-09,
+   "sigma_s": 4.843565001105803e-11
+  },
+  "k2-cyclo": {
+   "mean_period_s": 9.795404227998326e-09,
+   "sigma_s": 3.726925973024133e-11
+  },
+  "k3-ripple": {
+   "mean_period_s": 9.794931085835178e-09,
+   "sigma_s": 6.820560395845532e-11
+  },
+  "k4-off": {
+   "mean_period_s": 9.794812145686495e-09,
+   "sigma_s": 2.9584015818188837e-13
+  },
+  "k6-both": {
+   "mean_period_s": 9.795575584585407e-09,
+   "sigma_s": 8.443352823235619e-11
+  },
+  "k5-free": {
+   "mean_period_s": 1.0000548862052643e-08,
+   "sigma_s": 5.0336869825919116e-11
+  },
+  "k5-locked": {
+   "mean_period_s": 9.999998613871345e-09,
+   "sigma_s": 4.054994988371435e-11
+  }
+ },
+ "checks": [
+  {
+   "check": "K0 .noise integral vs kT/C [V]",
+   "measured": 6.4373e-05,
+   "expected": 6.437404735994157e-05,
+   "rel_limit": 0.01,
+   "pass": true
+  },
+  {
+   "check": "K0 injected transient vs kT/C [V]",
+   "measured": 6.500540784312547e-05,
+   "expected": 6.437404735994157e-05,
+   "rel_limit": 0.06,
+   "pass": true
+  },
+  {
+   "check": "noise-off period vs nominal [s]",
+   "measured": 9.794812145686495e-09,
+   "expected": 1e-08,
+   "rel_limit": 0.03,
+   "pass": true
+  },
+  {
+   "check": "K1 white sigma_T [s]",
+   "measured": 4.843565001105803e-11,
+   "expected": 4.9484371638140707e-11,
+   "rel_limit": 0.06,
+   "pass": true
+  },
+  {
+   "check": "K2 cyclostationary sigma_T [s]",
+   "measured": 3.726925973024133e-11,
+   "expected": 3.912083073969053e-11,
+   "rel_limit": 0.06,
+   "pass": true
+  },
+  {
+   "check": "K2 stationary-at-max (K1) bounds cyclostationary (K2) [s]",
+   "measured": 4.843565001105803e-11,
+   "expected": 3.726925973024133e-11,
+   "rel_limit": null,
+   "pass": true
+  },
+  {
+   "check": "K3 ripple sigma_T [s]",
+   "measured": 6.820560395845532e-11,
+   "expected": 6.883361502038993e-11,
+   "rel_limit": 0.01,
+   "pass": true
+  },
+  {
+   "check": "K4 noise-off sigma_T below 5 % of K1 [s]",
+   "measured": 2.9584015818188837e-13,
+   "expected": 2.4217825005529016e-12,
+   "rel_limit": null,
+   "pass": true
+  },
+  {
+   "check": "K5 locked/free sigma_T ratio",
+   "measured": 0.8055715427667425,
+   "expected": 0.7950600976206501,
+   "rel_limit": 0.06,
+   "pass": true
+  },
+  {
+   "check": "K5 free sigma_T [s]",
+   "measured": 5.0336869825919116e-11,
+   "expected": 5e-11,
+   "rel_limit": 0.06,
+   "pass": true
+  },
+  {
+   "check": "K6 white+ripple sigma_T [s]",
+   "measured": 8.443352823235619e-11,
+   "expected": 8.477481697530745e-11,
+   "rel_limit": 0.05,
+   "pass": true
+  },
+  {
+   "check": "k1-white: noise was injected (> 10x noise-off) [s]",
+   "measured": 4.843565001105803e-11,
+   "expected": 2.9584015818188837e-12,
+   "rel_limit": null,
+   "pass": true
+  },
+  {
+   "check": "k2-cyclo: noise was injected (> 10x noise-off) [s]",
+   "measured": 3.726925973024133e-11,
+   "expected": 2.9584015818188837e-12,
+   "rel_limit": null,
+   "pass": true
+  },
+  {
+   "check": "k6-both: noise was injected (> 10x noise-off) [s]",
+   "measured": 8.443352823235619e-11,
+   "expected": 2.9584015818188837e-12,
+   "rel_limit": null,
+   "pass": true
+  }
+ ]
+}
