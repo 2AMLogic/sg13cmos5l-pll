@@ -11,7 +11,8 @@ The committed netlist holds only the `pll_top` subcircuit; the six blocks are
 simulated from the netlists pinned in reuse.lock.json and the bias from
 design/netlist/bias_trim.spice. Both modes also netlist the whole hierarchy from
 the schematics and require every definition to equal the netlist it is simulated
-from, so those netlists cannot stand for other schematics. The one tolerated difference is the `mm_ok=1` token, which the
+from, so those netlists cannot stand for other schematics. The local include
+may hold nothing but those definitions. The one tolerated difference is the `mm_ok=1` token, which the
 installed PDK symbols emit and the pinned netlists do not carry.
 """
 import argparse
@@ -40,12 +41,31 @@ class NetlistError(RuntimeError):
     pass
 
 
+SUBCKT = r"(?ms)^\.subckt (\S+).*?^\.ends[^\n]*"
+
+
+def logical_lines(text):
+    """Comment lines dropped, then continuations joined to their card."""
+    return re.sub(r"\n\+", " ", re.sub(r"(?m)^[ \t]*\*.*(?:\n|$)", "", text))
+
+
 def definitions(text):
     """{name: [cards]} of every .subckt, comments and spacing removed."""
-    text = re.sub(r"\n\+", " ", text)
     return {m[1]: [" ".join(t for t in line.split() if t != "mm_ok=1")
-                   for line in m[0].split("\n") if line.strip() and not line.startswith("*")]
-            for m in re.finditer(r"(?ms)^\.subckt (\S+).*?^\.ends", text)}
+                   for line in m[0].split("\n") if line.strip()]
+            for m in re.finditer(SUBCKT, logical_lines(text))}
+
+
+def check_include(text):
+    """The local include is simulated verbatim: only definitions, each once."""
+    cards = logical_lines(text)
+    stray = [line.strip() for line in re.sub(SUBCKT, "", cards).split("\n") if line.strip()]
+    if stray:
+        raise NetlistError(f"{LOCAL.name}: cards outside any subcircuit: {stray}")
+    names = [m[1].lower() for m in re.finditer(SUBCKT, cards)]
+    repeated = sorted({n for n in names if names.count(n) > 1})
+    if repeated:
+        raise NetlistError(f"{LOCAL.name}: subcircuits defined twice: {repeated}")
 
 
 def klt(args):
@@ -84,7 +104,9 @@ def export():
         raise NetlistError("no pll_top subcircuit in the export")
     pinned = {}
     texts = [i.data.decode() for i in inputs if i.path.endswith(".spice")]
-    for source in [*texts, LOCAL.read_text()]:
+    local = LOCAL.read_text()
+    check_include(local)
+    for source in [*texts, local]:
         for name, cards in definitions(source).items():
             if pinned.setdefault(name, cards) != cards:
                 raise NetlistError(f"sub-block netlists disagree about {name}")

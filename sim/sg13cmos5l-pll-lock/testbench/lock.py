@@ -4,8 +4,9 @@
     python3 lock.py NAME=REPORT.json [NAME=REPORT.json ...] [-o verdicts.json]
                     [--window NAME=SECONDS]
 
-`--fref` states the reference frequency of a request that did not use
-9.375 MHz; the limits are fractions of it.
+The reference frequency, of which the limits are fractions, is measured from
+the run's own reference edges. `--fref` overrides it. A report file that does
+not exist is listed as `no_verdict` and the exit status is 1.
 
 `--window` states the simulated length of a request that did not run the
 bench's 10 us; the criterion itself does not change.
@@ -25,14 +26,18 @@ import json
 import sys
 from pathlib import Path
 
-FREF = 9.375e6
 TSTOP = 10e-6
 HOLD_N = 20
 DF_LIMIT = 0.01
 PH_LIMIT = 0.05
 
 
-def trace(ref, fb, fref=FREF):
+def reference_frequency(ref):
+    """Mean frequency of the ideal source, rounded to drop interpolation noise."""
+    return float(f"{(len(ref) - 1) / (ref[-1] - ref[0]):.6g}")
+
+
+def trace(ref, fb, fref):
     """[(t_ref, delta_f / f_ref, phase error / T_ref)], one per reference cycle."""
     out = []
     if len(ref) < 2 or not fb:
@@ -51,11 +56,13 @@ def inside(row):
     return abs(row[1]) < DF_LIMIT and abs(row[2]) < PH_LIMIT
 
 
-def grade(ref, fb, tstop=TSTOP, fref=FREF):
+def grade(ref, fb, tstop=TSTOP, fref=None):
     """Verdict and statistics for one pair of rising-edge time series."""
     def none(reason):
         return {"verdict": "no_verdict", "reason": reason}
 
+    if len(ref) >= 2:
+        fref = fref or reference_frequency(ref)
     if len(ref) < 2 or ref[-1] < tstop - 1.5 / fref:
         return none("reference edges do not reach the end of the window")
     if len(fb) < 2:
@@ -98,7 +105,7 @@ def frequency(edges, since):
     return (len(window) - 1) / (window[-1] - window[0]) if len(window) > 1 else None
 
 
-def grade_corner(corner, tstop=TSTOP, fref=FREF):
+def grade_corner(corner, tstop=TSTOP, fref=None):
     """Grade one `klt sim` report row."""
     meas = {m["name"]: m for m in corner.get("measurements", [])}
     values = {n: m.get("value") for n, m in meas.items() if not m.get("crossings")}
@@ -115,6 +122,8 @@ def grade_corner(corner, tstop=TSTOP, fref=FREF):
     if any(e.get("truncated") for e in edges.values()):
         return {**out, "verdict": "no_verdict", "reason": "truncated edge series"}
     times = {n: e.get("times") or [] for n, e in edges.items()}
+    if len(times["t_ref"]) >= 2:
+        fref = fref or reference_frequency(times["t_ref"])
     out.update(grade(times["t_ref"], times["t_fb"], tstop, fref))
     out["fref_hz"] = fref
     since = tstop - min(2e-6, tstop / 3)  # 8 us of the 10 us window
@@ -135,8 +144,14 @@ def main():
     frefs = {n: float(f) for n, f in (s.split("=", 1) for s in args.fref)}
     results = []
     windows = {n: float(s) for n, s in (w.split("=", 1) for w in args.window)}
+    missing = 0
     for item in args.reports:
         name, path = item.split("=", 1)
+        if not Path(path).is_file():
+            missing += 1
+            results.append({"request": name, "verdict": "no_verdict",
+                            "reason": f"no report file {path}"})
+            continue
         data = Path(path).read_bytes()
         if path.endswith(".gz"):
             import gzip
@@ -145,13 +160,14 @@ def main():
         if not corners:
             results.append({"request": name, "verdict": "no_verdict",
                             "reason": "report has no corner rows"})
-        results += [{"request": name, **grade_corner(c, windows.get(name, TSTOP), frefs.get(name, FREF))}
+        results += [{"request": name, **grade_corner(c, windows.get(name, TSTOP), frefs.get(name))}
                     for c in corners]
     text = json.dumps(results, indent=1) + "\n"
     if args.output:
         args.output.write_text(text)
     sys.stdout.write(text)
+    return 1 if missing else 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

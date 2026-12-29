@@ -23,6 +23,10 @@ python3 sim/sg13cmos5l-pll-lock/testbench/lock.py \
     --window swapped-local-3us=3e-6
 ```
 
+Each `run.sh` pass works in a new directory under `sim/build/pll-lock/`, which
+it prints; that is the `<workdir>` to give `collect.py`. A failed batch leaves
+the script with a non-zero status.
+
 Reports of RECORD-002 are named after the runs in `gen.py`; its verdicts are in
 `reports/verdicts-20261229.json`.
 
@@ -30,6 +34,5 @@ Reports of RECORD-002 are named after the runs in `gen.py`; its verdicts are in
 python3 sim/sg13cmos5l-pll-lock/testbench/lock.py \
     $(for r in trim-code3 trim-code7-wrong rule-code2 rule-code7-wrong rule-code2-local-3us; do
         echo "$r=sim/sg13cmos5l-pll-lock/reports/$r.sim.json.gz"; done) \
-    --fref rule-code2=9e6 --fref rule-code7-wrong=9e6 --fref rule-code2-local-3us=9e6 \
     --window rule-code2-local-3us=3e-6
 ```
