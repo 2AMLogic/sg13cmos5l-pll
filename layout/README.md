@@ -21,3 +21,11 @@ Result: exit 0, `status: clean`, 0 violations, klt 0.10.14, klayout
 This checks that the tool runs, not that the cell is signed off. The curated
 deck evaluated 21 rules, skipped 24 and leaves foundry rules unmodeled (see
 `coverage` in the report).
+
+## VCO extraction and LVS (issue #4)
+
+`klt extract --parasitics` and `klt lvs` are run at the same pin by
+`sim/sg13cmos5l-vco-range/testbench/extract.sh`. The LVS report for the pinned
+`pll_vco` layout is
+[`../sim/sg13cmos5l-vco-range/reports/lvs.vco.json`](../sim/sg13cmos5l-vco-range/reports/lvs.vco.json):
+`match`, 45/45 devices, 33/33 nets, body verification `verified`.
