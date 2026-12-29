@@ -1,0 +1,52 @@
+* sg13cmos5l-loop-cap-spread closed loop, capacitor factor 1.0
+.lib "$PDK_ROOT/ihp-sg13cmos5l/libs.tech/ngspice/models/cornerMOShv.lib" mos_tt
+.lib "$PDK_ROOT/ihp-sg13cmos5l/libs.tech/ngspice/models/cornerRES.lib" res_typ
+.lib "$PDK_ROOT/ihp-sg13cmos5l/libs.tech/ngspice/models/cornerCAP.lib" cap_typ
+.option scale=1 temp=27
+.global sub!
+Vsub sub! 0 dc 0
+.include blocks.spice
+.include lf.spice
+Vdd vdd 0 dc 3.3
+Bref ref 0 v = 1.65*(1+tanh(40*sin(2*pi*9463589.062*(time+0.01*max(0,time-3e-06)))))
+Xpfd ref fb up dn vdd 0 pfd
+Xcp up dn ibp icp ibn icn vctrl vdd 0 cp
+Irefbp ibp 0 dc 5e-06
+Irefcp icp 0 dc 5e-06
+Irefbn 0 ibn dc 5e-06
+Irefcn 0 icn dc 5e-06
+Xlf nz vctrl 0 0 pll_loop_filter
+Vb0 b0 0 dc 0
+Vb1 b1 0 dc 0
+Xvco vctrl b0 b1 clk vdd 0 vco
+* divide by 64: six XSPICE toggle stages
+abr [clk] [d0] adc1
+.model adc1 adc_bridge(in_low=1.4 in_high=1.9 rise_delay=10p fall_delay=10p)
+Vlo lo 0 dc 0
+abl [lo] [dlo] adc1
+aff1 nq1 d0 dlo dlo q1 nq1 tff
+aff2 nq2 nq1 dlo dlo q2 nq2 tff
+aff3 nq3 nq2 dlo dlo q3 nq3 tff
+aff4 nq4 nq3 dlo dlo q4 nq4 tff
+aff5 nq5 nq4 dlo dlo q5 nq5 tff
+aff6 nq6 nq5 dlo dlo q6 nq6 tff
+.model tff d_dff(clk_delay=50p set_delay=50p reset_delay=50p ic=0 rise_delay=50p fall_delay=50p)
+abo [q6] [fb] dac1
+.model dac1 dac_bridge(out_low=0 out_high=3.3 t_rise=200p t_fall=200p)
+.ic v(vctrl)=1.2 v(nz)=1.2 v(xvco.ring1)=0.5
+.save v(vctrl) v(ref) v(fb)
+.control
+set num_threads=1
+pre_osdi $PDK_ROOT/ihp-sg13cmos5l/libs.tech/ngspice/osdi/psp103.osdi
+pre_osdi $PDK_ROOT/ihp-sg13cmos5l/libs.tech/ngspice/osdi/psp103_nqs.osdi
+pre_osdi $PDK_ROOT/ihp-sg13cmos5l/libs.tech/ngspice/osdi/r3_cmc.osdi
+pre_osdi $PDK_ROOT/ihp-sg13cmos5l/libs.tech/ngspice/osdi/mosvar.osdi
+pre_osdi $PDK_ROOT/ihp-sg13cmos5l/libs.tech/ngspice/osdi/cap_cmomi.osdi
+pre_osdi $PDK_ROOT/ihp-sg13cmos5l/libs.tech/ngspice/osdi/cap_cmomf.osdi
+tran 20p 6.5e-06 0 20p
+linearize v(vctrl)
+set wr_singlescale
+set wr_vecnames=0
+wrdata vctrl.dat v(vctrl)
+.endc
+.end

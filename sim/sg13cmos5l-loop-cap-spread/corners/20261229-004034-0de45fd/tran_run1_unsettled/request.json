@@ -1,0 +1,30 @@
+{
+ "engine": "ngspice",
+ "models": {
+  "pdk": "ihp-sg13cmos5l"
+ },
+ "decks": [
+  {
+   "id": "nominal",
+   "deck": "nominal/nominal.spice",
+   "outputs": [
+    "vctrl.dat"
+   ],
+   "timeout_s": 1730
+  },
+  {
+   "id": "caps_low",
+   "deck": "caps_low/caps_low.spice",
+   "outputs": [
+    "vctrl.dat"
+   ],
+   "timeout_s": 1730
+  }
+ ],
+ "options": {
+  "max_workers": 2
+ },
+ "batch": {
+  "capacity_wait_s": 600
+ }
+}

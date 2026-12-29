@@ -1,0 +1,31 @@
+{
+ "limits": {
+  "final_step_pct": 15.0,
+  "overshoot_points": 10.0,
+  "t_peak_pct": 25.0,
+  "t_first_cross_pct": 25.0
+ },
+ "fref_hz": 9463589.0625,
+ "icp_a": 5e-06,
+ "kvco_hz_per_v": 209070000.0,
+ "n": 64,
+ "step_fraction": 0.01,
+ "cases": {
+  "nominal": {
+   "v_before": 1.2000000000000237,
+   "final_step_v": 0.029160248237231734,
+   "overshoot_pct": 19.61545143434347,
+   "t_peak_s": 6.062659222851083e-07,
+   "t_first_cross_s": 3.9486592228509246e-07,
+   "ripple_before_v": 0.0
+  },
+  "caps_low": {
+   "v_before": 1.2000000000000237,
+   "final_step_v": 0.028911162033161908,
+   "overshoot_pct": 24.019978517081057,
+   "t_peak_s": 6.062659222851083e-07,
+   "t_first_cross_s": 3.9486592228509246e-07,
+   "ripple_before_v": 0.0
+  }
+ }
+}
