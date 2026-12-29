@@ -32,7 +32,7 @@ N, VLOCK, ICP = 64, 1.2, 5.0e-6
 FREF = F0 / N
 STEP = 0.01
 R1, C1, C2, CR_END, CCP = 347641.4, 1.69120e-12, 0.100153e-12, 42.18e-15, 13e-15
-T_STEP, T_END = 3e-6, 6.5e-6
+T_STEP, T_END = 6e-6, 9.5e-6
 CASES = {"nominal": 1.0, "caps_low": 0.794}
 
 # Agreement limits, fixed before the transient was run.
