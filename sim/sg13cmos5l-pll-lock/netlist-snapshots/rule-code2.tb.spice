@@ -1,0 +1,51 @@
+* pll_top closed loop, mos_tt 27 C 3.3 V, f_ref 9e+06 Hz, N 66, band 00, trim code 2
+.param vc0=1.23
+.include pfd.spice
+.include cp.spice
+.include loop_filter.spice
+.include vco.spice
+.include divider_chain.spice
+.include lock_detector.spice
+.include bias_trim.spice
+.include pll_top.spice
+.global sub!
+Vsub sub! 0 dc 0
+Vdd_pfd vdd_pfd 0 dc 3.3
+Vdd_cp vdd_cp 0 dc 3.3
+Vdd_bias vdd_bias 0 dc 3.3
+Vdd_vco vdd_vco 0 dc 3.3
+Vdd_div vdd_div 0 dc 3.3
+Vdd_ld vdd_ld 0 dc 3.3
+Vref ref 0 pulse(0 3.3 0 100p 100p 5.545556e-08 1.111111e-07)
+Vb0 b0 0 dc 0
+Vb1 b1 0 dc 0
+Vp0 p0 0 dc 0
+Vp1 p1 0 dc 3.3
+Vp2 p2 0 dc 0
+Vp3 p3 0 dc 0
+Vp4 p4 0 dc 0
+Vp5 p5 0 dc 0
+Vt0 t0 0 dc 0
+Vt1 t1 0 dc 3.3
+Vt2 t2 0 dc 0
+* external reference current, into IREF (DR-001)
+Iref vdd_bias iref dc 10u
+Xpll ref p0 p1 p2 p3 p4 p5 b0 b1 t2 t1 t0 iref clk lock
++ vdd_pfd vdd_cp vdd_bias vdd_vco vdd_div vdd_ld 0 0 pll_top
+* initial conditions: control voltage and the filter's internal node
+.ic v(xpll.vctrl)={vc0} v(xpll.xlf.nz)={vc0}
+* symmetry breaking: VCO ring node and the divider flops (no reset)
+.ic v(xpll.xvco.ring1)=0.5
+.ic v(xpll.xdiv.xd0.xdffq.m)=0 v(xpll.xdiv.xd0.xdffq.s)=0
+.ic v(xpll.xdiv.xd0.xdffm.m)=0 v(xpll.xdiv.xd0.xdffm.s)=0
+.ic v(xpll.xdiv.xd1.xdffq.m)=0 v(xpll.xdiv.xd1.xdffq.s)=0
+.ic v(xpll.xdiv.xd1.xdffm.m)=0 v(xpll.xdiv.xd1.xdffm.s)=0
+.ic v(xpll.xdiv.xd2.xdffq.m)=0 v(xpll.xdiv.xd2.xdffq.s)=0
+.ic v(xpll.xdiv.xd2.xdffm.m)=0 v(xpll.xdiv.xd2.xdffm.s)=0
+.ic v(xpll.xdiv.xd3.xdffq.m)=0 v(xpll.xdiv.xd3.xdffq.s)=0
+.ic v(xpll.xdiv.xd3.xdffm.m)=0 v(xpll.xdiv.xd3.xdffm.s)=0
+.ic v(xpll.xdiv.xd4.xdffq.m)=0 v(xpll.xdiv.xd4.xdffq.s)=0
+.ic v(xpll.xdiv.xd4.xdffm.m)=0 v(xpll.xdiv.xd4.xdffm.s)=0
+.ic v(xpll.xdiv.xd5.xdffq.m)=0 v(xpll.xdiv.xd5.xdffq.s)=0
+.ic v(xpll.xdiv.xd5.xdffm.m)=0 v(xpll.xdiv.xd5.xdffm.s)=0
+.ic v(xpll.xdiv.xfrt.m)=0 v(xpll.xdiv.xfrt.s)=0

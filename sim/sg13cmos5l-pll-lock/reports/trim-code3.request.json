@@ -1,0 +1,165 @@
+{
+ "engine": "ngspice",
+ "netlist": "tb.sp",
+ "models": {
+  "pdk": "ihp-sg13cmos5l",
+  "lib": "libs.tech/ngspice/models/cornerMOShv.lib"
+ },
+ "corners": {
+  "process": [
+   {
+    "name": "tt",
+    "sections": [
+     "mos_tt",
+     {
+      "lib": "libs.tech/ngspice/models/cornerRES.lib",
+      "section": "res_typ"
+     },
+     {
+      "lib": "libs.tech/ngspice/models/cornerCAP.lib",
+      "section": "cap_typ"
+     }
+    ]
+   }
+  ],
+  "temperature_c": [
+   27
+  ],
+  "params": {
+   "vc0": [
+    1.23,
+    0.0,
+    3.3
+   ]
+  }
+ },
+ "analysis": {
+  "kind": "tran",
+  "args": "100p 10000n 0 100p"
+ },
+ "measurements": [
+  {
+   "name": "vc_start",
+   "spice": ".meas tran vc_start find v(xpll.vctrl) at=100p"
+  },
+  {
+   "name": "vc_avg",
+   "spice": ".meas tran vc_avg avg v(xpll.vctrl) from=8000n to=10000n"
+  },
+  {
+   "name": "vc_max",
+   "spice": ".meas tran vc_max max v(xpll.vctrl) from=8000n to=10000n"
+  },
+  {
+   "name": "vc_min",
+   "spice": ".meas tran vc_min min v(xpll.vctrl) from=8000n to=10000n"
+  },
+  {
+   "name": "lock_avg",
+   "spice": ".meas tran lock_avg avg v(lock) from=8000n to=10000n"
+  },
+  {
+   "name": "lock_max",
+   "spice": ".meas tran lock_max max v(lock) from=8000n to=10000n"
+  },
+  {
+   "name": "lock_min",
+   "spice": ".meas tran lock_min min v(lock) from=8000n to=10000n"
+  },
+  {
+   "name": "t_ref",
+   "unit": null,
+   "crossings": {
+    "signal": "v(ref)",
+    "level": 1.65,
+    "edge": "rise",
+    "max": 500
+   }
+  },
+  {
+   "name": "t_fb",
+   "unit": null,
+   "crossings": {
+    "signal": "v(xpll.fb)",
+    "level": 1.65,
+    "edge": "rise",
+    "max": 2000
+   }
+  },
+  {
+   "name": "t_clk",
+   "unit": null,
+   "crossings": {
+    "signal": "v(clk)",
+    "level": 1.65,
+    "edge": "rise",
+    "max": 5000,
+    "from": "7800n"
+   }
+  },
+  {
+   "name": "t_lock",
+   "unit": null,
+   "crossings": {
+    "signal": "v(lock)",
+    "level": 1.65,
+    "edge": "rise",
+    "max": 1000
+   }
+  },
+  {
+   "name": "ibp_avg",
+   "spice": ".meas tran ibp_avg avg v(xpll.ibp) from=8000n to=10000n"
+  },
+  {
+   "name": "icp_avg",
+   "spice": ".meas tran icp_avg avg v(xpll.icp) from=8000n to=10000n"
+  },
+  {
+   "name": "ibn_avg",
+   "spice": ".meas tran ibn_avg avg v(xpll.ibn) from=8000n to=10000n"
+  },
+  {
+   "name": "icn_avg",
+   "spice": ".meas tran icn_avg avg v(xpll.icn) from=8000n to=10000n"
+  },
+  {
+   "name": "iref_avg",
+   "spice": ".meas tran iref_avg avg v(iref) from=8000n to=10000n"
+  }
+ ],
+ "options": {
+  "stage_model_inputs": true,
+  "osdi_preload": [
+   "/home/ubuntu/share/pdk/ihp-sg13cmos5l/libs.tech/ngspice/osdi/psp103.osdi",
+   "/home/ubuntu/share/pdk/ihp-sg13cmos5l/libs.tech/ngspice/osdi/psp103_nqs.osdi",
+   "/home/ubuntu/share/pdk/ihp-sg13cmos5l/libs.tech/ngspice/osdi/mosvar.osdi",
+   "/home/ubuntu/share/pdk/ihp-sg13cmos5l/libs.tech/ngspice/osdi/r3_cmc.osdi",
+   "/home/ubuntu/share/pdk/ihp-sg13cmos5l/libs.tech/ngspice/osdi/cap_cmomi.osdi"
+  ],
+  "ngspice_init": [
+   "set numdgt=12",
+   "set num_threads=4"
+  ],
+  "save_vectors": [
+   "v(ref)",
+   "v(xpll.fb)",
+   "v(xpll.vctrl)",
+   "v(clk)",
+   "v(lock)",
+   "v(iref)",
+   "v(xpll.ibp)",
+   "v(xpll.icp)",
+   "v(xpll.ibn)",
+   "v(xpll.icn)"
+  ],
+  "timeout_s": 7000
+ },
+ "backend": "batch",
+ "batch": {
+  "capacity_wait_s": 600,
+  "image_profile": "simlong",
+  "job_timeout_s": 7200,
+  "max_units_per_job": 4
+ }
+}
