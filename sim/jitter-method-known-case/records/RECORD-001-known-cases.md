@@ -1,6 +1,6 @@
 # RECORD-001: known cases for the period-jitter method
 
-- **Issue**: #8, DR-002. **Netlist level**: behavioural, no PDK, no design
+- **Issue**: #8, DR-003. **Netlist level**: behavioural, no PDK, no design
   circuit. Nothing here is a PLL figure.
 - **Commit of the decks**: `2b0a95f` (branch `feature/issue-8`).
 - **Run**: 2026-12-28, `klt sim` deck list, batch job `klt-sim-ff7a489e3a9d`,

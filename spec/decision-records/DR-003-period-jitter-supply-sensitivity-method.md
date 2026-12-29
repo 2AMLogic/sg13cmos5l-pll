@@ -1,4 +1,4 @@
-# DR-002: method for period jitter and supply sensitivity, and proposed targets
+# DR-003: method for period jitter and supply sensitivity, and proposed targets
 
 - **Status**: proposed
 - **Date**: 2026-12-28

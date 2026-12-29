@@ -1,7 +1,7 @@
 # jitter-method-known-case
 
 The period-jitter method of
-[DR-002](../../spec/decision-records/DR-002-period-jitter-supply-sensitivity-method.md)
+[DR-003](../../spec/decision-records/DR-003-period-jitter-supply-sensitivity-method.md)
 on behavioural circuits with closed-form answers. No PDK is needed.
 
     python3 sim/jitter-method-known-case/testbench/run.py OUTDIR

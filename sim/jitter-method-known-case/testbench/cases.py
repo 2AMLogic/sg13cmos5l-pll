@@ -1,4 +1,4 @@
-"""Known cases for the period-jitter method (issue #8, DR-002). No PDK.
+"""Known cases for the period-jitter method (issue #8, DR-003). No PDK.
 
 Every expected value and agreement limit is defined here, from closed forms,
 and was committed before the first recorded run.
@@ -65,7 +65,7 @@ def relaxation(title, noise=0.0, noise_low=1.0, ripple=0.0):
     """Hysteretic triangle oscillator. noise: A^2/Hz while charging.
 
     The state st is a continuous regenerative latch, not an SW element: the
-    event switch left a 4 ps noise-off floor, above the K4 limit (DR-002)."""
+    event switch left a 4 ps noise-off floor, above the K4 limit (DR-003)."""
     gain = f"(v(st) > 0.5 ? 1 : {noise_low:g})"
     return f"""* {title}
 Cs st 0 1p ic=1

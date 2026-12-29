@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Arithmetic behind the proposed supply targets (issue #8, DR-002). No simulation.
+"""Arithmetic behind the proposed supply targets (issue #8, DR-003). No simulation.
 
     python3 arithmetic.py VCO_CSV
 
