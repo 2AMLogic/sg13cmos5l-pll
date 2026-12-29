@@ -1,0 +1,184 @@
+** klt-netlist-inputs: {"pdk_variant": "ihp-sg13cmos5l", "rcfile": "xschemrc", "xschem_version": "3.4.7"}
+** sch_path: design/bias_trim.sch
+.subckt bias_trim IREF B2 B1 B0 IBP ICP IBN ICN VDD VSS
+*.ipin IREF
+*.ipin B2
+*.ipin B1
+*.ipin B0
+*.iopin IBP
+*.iopin ICP
+*.iopin IBN
+*.iopin ICN
+*.iopin VDD
+*.iopin VSS
+XRN IREF vg VSS rppd w=1u l=96u m=1 b=0 mm_ok=1
+XMNRC vg IREF nrx VSS sg13_hv_nmos w=2u l=1u ng=1 m=40 mm_ok=1
+XMNRS nrx vg VSS VSS sg13_hv_nmos w=1u l=8u ng=1 m=40 mm_ok=1
+XMPBC vcp IREF pbx VSS sg13_hv_nmos w=2u l=1u ng=1 m=40 mm_ok=1
+XMPBS pbx vg VSS VSS sg13_hv_nmos w=1u l=8u ng=1 m=40 mm_ok=1
+XRP vbp vcp VSS rppd w=1u l=96u m=1 b=0 mm_ok=1
+XMPRS prx vbp VDD VDD sg13_hv_pmos w=4u l=8u ng=1 m=40 mm_ok=1
+XMPRC vbp vcp prx VDD sg13_hv_pmos w=8u l=1u ng=1 m=40 mm_ok=1
+xIB0 B0 b0b VDD VSS bt_inv
+xIB1 B1 b1b VDD VSS bt_inv
+xIB2 B2 b2b VDD VSS bt_inv
+xO21 B2 B1 n21 VDD VSS bt_nor2
+xT2 n21 t2 VDD VSS bt_inv
+xT1N n1 t1 VDD VSS bt_inv
+xO1 t2 B0 n1 VDD VSS bt_nor2
+xA10 B1 B0 n10 VDD VSS bt_nand2
+xT3 b2b n10 t3 VDD VSS bt_nand2
+xT4 b2b t4 VDD VSS bt_inv
+xO10 B1 B0 m10 VDD VSS bt_nor2
+xO10I m10 o10 VDD VSS bt_inv
+xT5N B2 o10 n5 VDD VSS bt_nand2
+xT5 n5 t5 VDD VSS bt_inv
+xT6N B2 B1 n6 VDD VSS bt_nand2
+xT6 n6 t6 VDD VSS bt_inv
+xT7N t6 B0 n7 VDD VSS bt_nand2
+xT7 n7 t7 VDD VSS bt_inv
+xI1 t1 t1b VDD VSS bt_inv
+XMSN1 IREF t1 gn1 VSS sg13_hv_nmos w=2u l=0.5u ng=1 m=1 mm_ok=1
+XMDN1 gn1 t1b VSS VSS sg13_hv_nmos w=2u l=0.5u ng=1 m=1 mm_ok=1
+XMSP1 vcp t1b gp1 VDD sg13_hv_pmos w=4u l=0.5u ng=1 m=1 mm_ok=1
+XMDP1 gp1 t1 VDD VDD sg13_hv_pmos w=4u l=0.5u ng=1 m=1 mm_ok=1
+xI2 t2 t2b VDD VSS bt_inv
+XMSN2 IREF t2 gn2 VSS sg13_hv_nmos w=2u l=0.5u ng=1 m=1 mm_ok=1
+XMDN2 gn2 t2b VSS VSS sg13_hv_nmos w=2u l=0.5u ng=1 m=1 mm_ok=1
+XMSP2 vcp t2b gp2 VDD sg13_hv_pmos w=4u l=0.5u ng=1 m=1 mm_ok=1
+XMDP2 gp2 t2 VDD VDD sg13_hv_pmos w=4u l=0.5u ng=1 m=1 mm_ok=1
+xI3 t3 t3b VDD VSS bt_inv
+XMSN3 IREF t3 gn3 VSS sg13_hv_nmos w=2u l=0.5u ng=1 m=1 mm_ok=1
+XMDN3 gn3 t3b VSS VSS sg13_hv_nmos w=2u l=0.5u ng=1 m=1 mm_ok=1
+XMSP3 vcp t3b gp3 VDD sg13_hv_pmos w=4u l=0.5u ng=1 m=1 mm_ok=1
+XMDP3 gp3 t3 VDD VDD sg13_hv_pmos w=4u l=0.5u ng=1 m=1 mm_ok=1
+xI4 t4 t4b VDD VSS bt_inv
+XMSN4 IREF t4 gn4 VSS sg13_hv_nmos w=2u l=0.5u ng=1 m=1 mm_ok=1
+XMDN4 gn4 t4b VSS VSS sg13_hv_nmos w=2u l=0.5u ng=1 m=1 mm_ok=1
+XMSP4 vcp t4b gp4 VDD sg13_hv_pmos w=4u l=0.5u ng=1 m=1 mm_ok=1
+XMDP4 gp4 t4 VDD VDD sg13_hv_pmos w=4u l=0.5u ng=1 m=1 mm_ok=1
+xI5 t5 t5b VDD VSS bt_inv
+XMSN5 IREF t5 gn5 VSS sg13_hv_nmos w=2u l=0.5u ng=1 m=1 mm_ok=1
+XMDN5 gn5 t5b VSS VSS sg13_hv_nmos w=2u l=0.5u ng=1 m=1 mm_ok=1
+XMSP5 vcp t5b gp5 VDD sg13_hv_pmos w=4u l=0.5u ng=1 m=1 mm_ok=1
+XMDP5 gp5 t5 VDD VDD sg13_hv_pmos w=4u l=0.5u ng=1 m=1 mm_ok=1
+xI6 t6 t6b VDD VSS bt_inv
+XMSN6 IREF t6 gn6 VSS sg13_hv_nmos w=2u l=0.5u ng=1 m=1 mm_ok=1
+XMDN6 gn6 t6b VSS VSS sg13_hv_nmos w=2u l=0.5u ng=1 m=1 mm_ok=1
+XMSP6 vcp t6b gp6 VDD sg13_hv_pmos w=4u l=0.5u ng=1 m=1 mm_ok=1
+XMDP6 gp6 t6 VDD VDD sg13_hv_pmos w=4u l=0.5u ng=1 m=1 mm_ok=1
+xI7 t7 t7b VDD VSS bt_inv
+XMSN7 IREF t7 gn7 VSS sg13_hv_nmos w=2u l=0.5u ng=1 m=1 mm_ok=1
+XMDN7 gn7 t7b VSS VSS sg13_hv_nmos w=2u l=0.5u ng=1 m=1 mm_ok=1
+XMSP7 vcp t7b gp7 VDD sg13_hv_pmos w=4u l=0.5u ng=1 m=1 mm_ok=1
+XMDP7 gp7 t7 VDD VDD sg13_hv_pmos w=4u l=0.5u ng=1 m=1 mm_ok=1
+XMIBPC0 IBP IREF ibpx0 VSS sg13_hv_nmos w=2u l=1u ng=1 m=10 mm_ok=1
+XMIBPS0 ibpx0 vg VSS VSS sg13_hv_nmos w=1u l=8u ng=1 m=10 mm_ok=1
+XMICPC0 ICP IREF icpx0 VSS sg13_hv_nmos w=2u l=1u ng=1 m=10 mm_ok=1
+XMICPS0 icpx0 vg VSS VSS sg13_hv_nmos w=1u l=8u ng=1 m=10 mm_ok=1
+XMIBNS0 ibnx0 vbp VDD VDD sg13_hv_pmos w=4u l=8u ng=1 m=10 mm_ok=1
+XMIBNC0 IBN vcp ibnx0 VDD sg13_hv_pmos w=8u l=1u ng=1 m=10 mm_ok=1
+XMICNS0 icnx0 vbp VDD VDD sg13_hv_pmos w=4u l=8u ng=1 m=10 mm_ok=1
+XMICNC0 ICN vcp icnx0 VDD sg13_hv_pmos w=8u l=1u ng=1 m=10 mm_ok=1
+XMIBPC1 IBP gn1 ibpx1 VSS sg13_hv_nmos w=2u l=1u ng=1 m=5 mm_ok=1
+XMIBPS1 ibpx1 vg VSS VSS sg13_hv_nmos w=1u l=8u ng=1 m=5 mm_ok=1
+XMICPC1 ICP gn1 icpx1 VSS sg13_hv_nmos w=2u l=1u ng=1 m=5 mm_ok=1
+XMICPS1 icpx1 vg VSS VSS sg13_hv_nmos w=1u l=8u ng=1 m=5 mm_ok=1
+XMIBNS1 ibnx1 vbp VDD VDD sg13_hv_pmos w=4u l=8u ng=1 m=5 mm_ok=1
+XMIBNC1 IBN gp1 ibnx1 VDD sg13_hv_pmos w=8u l=1u ng=1 m=5 mm_ok=1
+XMICNS1 icnx1 vbp VDD VDD sg13_hv_pmos w=4u l=8u ng=1 m=5 mm_ok=1
+XMICNC1 ICN gp1 icnx1 VDD sg13_hv_pmos w=8u l=1u ng=1 m=5 mm_ok=1
+XMIBPC2 IBP gn2 ibpx2 VSS sg13_hv_nmos w=2u l=1u ng=1 m=5 mm_ok=1
+XMIBPS2 ibpx2 vg VSS VSS sg13_hv_nmos w=1u l=8u ng=1 m=5 mm_ok=1
+XMICPC2 ICP gn2 icpx2 VSS sg13_hv_nmos w=2u l=1u ng=1 m=5 mm_ok=1
+XMICPS2 icpx2 vg VSS VSS sg13_hv_nmos w=1u l=8u ng=1 m=5 mm_ok=1
+XMIBNS2 ibnx2 vbp VDD VDD sg13_hv_pmos w=4u l=8u ng=1 m=5 mm_ok=1
+XMIBNC2 IBN gp2 ibnx2 VDD sg13_hv_pmos w=8u l=1u ng=1 m=5 mm_ok=1
+XMICNS2 icnx2 vbp VDD VDD sg13_hv_pmos w=4u l=8u ng=1 m=5 mm_ok=1
+XMICNC2 ICN gp2 icnx2 VDD sg13_hv_pmos w=8u l=1u ng=1 m=5 mm_ok=1
+XMIBPC3 IBP gn3 ibpx3 VSS sg13_hv_nmos w=2u l=1u ng=1 m=20 mm_ok=1
+XMIBPS3 ibpx3 vg VSS VSS sg13_hv_nmos w=1u l=8u ng=1 m=20 mm_ok=1
+XMICPC3 ICP gn3 icpx3 VSS sg13_hv_nmos w=2u l=1u ng=1 m=20 mm_ok=1
+XMICPS3 icpx3 vg VSS VSS sg13_hv_nmos w=1u l=8u ng=1 m=20 mm_ok=1
+XMIBNS3 ibnx3 vbp VDD VDD sg13_hv_pmos w=4u l=8u ng=1 m=20 mm_ok=1
+XMIBNC3 IBN gp3 ibnx3 VDD sg13_hv_pmos w=8u l=1u ng=1 m=20 mm_ok=1
+XMICNS3 icnx3 vbp VDD VDD sg13_hv_pmos w=4u l=8u ng=1 m=20 mm_ok=1
+XMICNC3 ICN gp3 icnx3 VDD sg13_hv_pmos w=8u l=1u ng=1 m=20 mm_ok=1
+XMIBPC4 IBP gn4 ibpx4 VSS sg13_hv_nmos w=2u l=1u ng=1 m=4 mm_ok=1
+XMIBPS4 ibpx4 vg VSS VSS sg13_hv_nmos w=1u l=8u ng=1 m=4 mm_ok=1
+XMICPC4 ICP gn4 icpx4 VSS sg13_hv_nmos w=2u l=1u ng=1 m=4 mm_ok=1
+XMICPS4 icpx4 vg VSS VSS sg13_hv_nmos w=1u l=8u ng=1 m=4 mm_ok=1
+XMIBNS4 ibnx4 vbp VDD VDD sg13_hv_pmos w=4u l=8u ng=1 m=4 mm_ok=1
+XMIBNC4 IBN gp4 ibnx4 VDD sg13_hv_pmos w=8u l=1u ng=1 m=4 mm_ok=1
+XMICNS4 icnx4 vbp VDD VDD sg13_hv_pmos w=4u l=8u ng=1 m=4 mm_ok=1
+XMICNC4 ICN gp4 icnx4 VDD sg13_hv_pmos w=8u l=1u ng=1 m=4 mm_ok=1
+XMIBPC5 IBP gn5 ibpx5 VSS sg13_hv_nmos w=2u l=1u ng=1 m=36 mm_ok=1
+XMIBPS5 ibpx5 vg VSS VSS sg13_hv_nmos w=1u l=8u ng=1 m=36 mm_ok=1
+XMICPC5 ICP gn5 icpx5 VSS sg13_hv_nmos w=2u l=1u ng=1 m=36 mm_ok=1
+XMICPS5 icpx5 vg VSS VSS sg13_hv_nmos w=1u l=8u ng=1 m=36 mm_ok=1
+XMIBNS5 ibnx5 vbp VDD VDD sg13_hv_pmos w=4u l=8u ng=1 m=36 mm_ok=1
+XMIBNC5 IBN gp5 ibnx5 VDD sg13_hv_pmos w=8u l=1u ng=1 m=36 mm_ok=1
+XMICNS5 icnx5 vbp VDD VDD sg13_hv_pmos w=4u l=8u ng=1 m=36 mm_ok=1
+XMICNC5 ICN gp5 icnx5 VDD sg13_hv_pmos w=8u l=1u ng=1 m=36 mm_ok=1
+XMIBPC6 IBP gn6 ibpx6 VSS sg13_hv_nmos w=2u l=1u ng=1 m=80 mm_ok=1
+XMIBPS6 ibpx6 vg VSS VSS sg13_hv_nmos w=1u l=8u ng=1 m=80 mm_ok=1
+XMICPC6 ICP gn6 icpx6 VSS sg13_hv_nmos w=2u l=1u ng=1 m=80 mm_ok=1
+XMICPS6 icpx6 vg VSS VSS sg13_hv_nmos w=1u l=8u ng=1 m=80 mm_ok=1
+XMIBNS6 ibnx6 vbp VDD VDD sg13_hv_pmos w=4u l=8u ng=1 m=80 mm_ok=1
+XMIBNC6 IBN gp6 ibnx6 VDD sg13_hv_pmos w=8u l=1u ng=1 m=80 mm_ok=1
+XMICNS6 icnx6 vbp VDD VDD sg13_hv_pmos w=4u l=8u ng=1 m=80 mm_ok=1
+XMICNC6 ICN gp6 icnx6 VDD sg13_hv_pmos w=8u l=1u ng=1 m=80 mm_ok=1
+XMIBPC7 IBP gn7 ibpx7 VSS sg13_hv_nmos w=2u l=1u ng=1 m=160 mm_ok=1
+XMIBPS7 ibpx7 vg VSS VSS sg13_hv_nmos w=1u l=8u ng=1 m=160 mm_ok=1
+XMICPC7 ICP gn7 icpx7 VSS sg13_hv_nmos w=2u l=1u ng=1 m=160 mm_ok=1
+XMICPS7 icpx7 vg VSS VSS sg13_hv_nmos w=1u l=8u ng=1 m=160 mm_ok=1
+XMIBNS7 ibnx7 vbp VDD VDD sg13_hv_pmos w=4u l=8u ng=1 m=160 mm_ok=1
+XMIBNC7 IBN gp7 ibnx7 VDD sg13_hv_pmos w=8u l=1u ng=1 m=160 mm_ok=1
+XMICNS7 icnx7 vbp VDD VDD sg13_hv_pmos w=4u l=8u ng=1 m=160 mm_ok=1
+XMICNC7 ICN gp7 icnx7 VDD sg13_hv_pmos w=8u l=1u ng=1 m=160 mm_ok=1
+.ends
+
+* expanding   symbol:  bt_inv.sym # of pins=4
+** sym_path: design/bt_inv.sym
+** sch_path: design/bt_inv.sch
+.subckt bt_inv A Y VDD VSS
+*.ipin A
+*.opin Y
+*.iopin VDD
+*.iopin VSS
+XMP Y A VDD VDD sg13_hv_pmos w=5u l=0.5u ng=1 m=1 mm_ok=1
+XMN Y A VSS VSS sg13_hv_nmos w=2u l=0.5u ng=1 m=1 mm_ok=1
+.ends
+
+
+* expanding   symbol:  bt_nor2.sym # of pins=5
+** sym_path: design/bt_nor2.sym
+** sch_path: design/bt_nor2.sch
+.subckt bt_nor2 A B Y VDD VSS
+*.ipin A
+*.ipin B
+*.opin Y
+*.iopin VDD
+*.iopin VSS
+XMPA mid A VDD VDD sg13_hv_pmos w=10u l=0.5u ng=1 m=1 mm_ok=1
+XMPB Y B mid VDD sg13_hv_pmos w=10u l=0.5u ng=1 m=1 mm_ok=1
+XMNA Y A VSS VSS sg13_hv_nmos w=2u l=0.5u ng=1 m=1 mm_ok=1
+XMNB Y B VSS VSS sg13_hv_nmos w=2u l=0.5u ng=1 m=1 mm_ok=1
+.ends
+
+
+* expanding   symbol:  bt_nand2.sym # of pins=5
+** sym_path: design/bt_nand2.sym
+** sch_path: design/bt_nand2.sch
+.subckt bt_nand2 A B Y VDD VSS
+*.ipin A
+*.ipin B
+*.opin Y
+*.iopin VDD
+*.iopin VSS
+XMPA Y A VDD VDD sg13_hv_pmos w=5u l=0.5u ng=1 m=1 mm_ok=1
+XMPB Y B VDD VDD sg13_hv_pmos w=5u l=0.5u ng=1 m=1 mm_ok=1
+XMNA Y A mid VSS sg13_hv_nmos w=4u l=0.5u ng=1 m=1 mm_ok=1
+XMNB mid B VSS VSS sg13_hv_nmos w=4u l=0.5u ng=1 m=1 mm_ok=1
+.ends
+

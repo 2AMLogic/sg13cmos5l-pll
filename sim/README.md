@@ -41,11 +41,22 @@ with OSDI; the distro's ngspice 42 cannot load these objects.
    cd $PDK_ROOT/ihp-sg13cmos5l/libs.tech/verilog-a && bash openvaf-compile-va.sh
    ```
 
-   Verified on Linux x86_64 with OpenVAF-Reloaded `v24.0.1mob`
+   The harness bootstrap was verified on Linux x86_64 with OpenVAF-Reloaded `v24.0.1mob`
    (`openvaf-r-v24.0.1mob-linux-x86_64.tar.gz`, SHA-256
    `3297e32f68becf5e0d4709d7f731d7d26f87f88dc136041334677d3ab36279e3`). That
    build also needs `libLLVM.so.21.1` on `LD_LIBRARY_PATH`; the checksum-pinned
    `.deb` is listed in `sg13g2-bandgap` `sim/tools/build-osdi.sh`.
+
+   For the bias-trim runs, use OpenVAF-Reloaded `v24.0.2mob`. The Linux archive
+   `openvaf-r-v24.0.2mob-linux-x86_64.tar.gz` has SHA-256
+   `b12b7b1726d103e18c2588c3a1f91f8475cf03df8a3bde14d919797d221e3110`.
+   Its binary requires `libLLVM.so.18.1` and targets the build host's CPU by
+   default. [Compiler release](https://github.com/OpenVAF/OpenVAF-Reloaded/releases/tag/v24.0.2mob).
+
+   Both bias-trim records used the same four OSDI objects. Each report lists
+   their SHA-256 hashes in `environment.osdi_preload`.
+   [First-sizing DC run](sg13cmos5l-bias-trim/records/20261228-224900-5679548.md) ·
+   [Final DC, Monte Carlo and startup runs](sg13cmos5l-bias-trim/records/20261228-231800-ce4b8a0.md).
 
 3. Sub-block netlists and VCO layout inputs (into the git-ignored `sim/build/reuse/`; `--from-clone
    <dir>` reads a local `sg13g2-pll` clone instead of GitHub):

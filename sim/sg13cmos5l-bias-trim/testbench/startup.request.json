@@ -1,0 +1,347 @@
+{
+ "engine": "ngspice",
+ "netlist": "tb_startup.sp",
+ "netlist_source": "schematic",
+ "models": {
+  "lib": "../../build/pdk/ihp-sg13cmos5l/libs.tech/ngspice/models/cornerMOShv.lib"
+ },
+ "analysis": {
+  "kind": "tran",
+  "args": "20n 100u uic"
+ },
+ "measurements": [
+  {
+   "name": "a0_vout_t0_v",
+   "spice": ".meas tran a0_vout_t0_v find v(voa0) at=20n"
+  },
+  {
+   "name": "a0_ibp_t60_a",
+   "spice": ".meas tran a0_ibp_t60_a find i(vibpa0) at=60u"
+  },
+  {
+   "name": "a0_ibp_t100_a",
+   "spice": ".meas tran a0_ibp_t100_a find i(vibpa0) at=100u"
+  },
+  {
+   "name": "a0_icp_t60_a",
+   "spice": ".meas tran a0_icp_t60_a find i(vicpa0) at=60u"
+  },
+  {
+   "name": "a0_icp_t100_a",
+   "spice": ".meas tran a0_icp_t100_a find i(vicpa0) at=100u"
+  },
+  {
+   "name": "a0_ibn_t60_a",
+   "spice": ".meas tran a0_ibn_t60_a find i(vibna0) at=60u"
+  },
+  {
+   "name": "a0_ibn_t100_a",
+   "spice": ".meas tran a0_ibn_t100_a find i(vibna0) at=100u"
+  },
+  {
+   "name": "a0_icn_t60_a",
+   "spice": ".meas tran a0_icn_t60_a find i(vicna0) at=60u"
+  },
+  {
+   "name": "a0_icn_t100_a",
+   "spice": ".meas tran a0_icn_t100_a find i(vicna0) at=100u"
+  },
+  {
+   "name": "a7_vout_t0_v",
+   "spice": ".meas tran a7_vout_t0_v find v(voa7) at=20n"
+  },
+  {
+   "name": "a7_ibp_t60_a",
+   "spice": ".meas tran a7_ibp_t60_a find i(vibpa7) at=60u"
+  },
+  {
+   "name": "a7_ibp_t100_a",
+   "spice": ".meas tran a7_ibp_t100_a find i(vibpa7) at=100u"
+  },
+  {
+   "name": "a7_icp_t60_a",
+   "spice": ".meas tran a7_icp_t60_a find i(vicpa7) at=60u"
+  },
+  {
+   "name": "a7_icp_t100_a",
+   "spice": ".meas tran a7_icp_t100_a find i(vicpa7) at=100u"
+  },
+  {
+   "name": "a7_ibn_t60_a",
+   "spice": ".meas tran a7_ibn_t60_a find i(vibna7) at=60u"
+  },
+  {
+   "name": "a7_ibn_t100_a",
+   "spice": ".meas tran a7_ibn_t100_a find i(vibna7) at=100u"
+  },
+  {
+   "name": "a7_icn_t60_a",
+   "spice": ".meas tran a7_icn_t60_a find i(vicna7) at=60u"
+  },
+  {
+   "name": "a7_icn_t100_a",
+   "spice": ".meas tran a7_icn_t100_a find i(vicna7) at=100u"
+  },
+  {
+   "name": "b0_vout_t0_v",
+   "spice": ".meas tran b0_vout_t0_v find v(vob0) at=20n"
+  },
+  {
+   "name": "b0_ibp_t60_a",
+   "spice": ".meas tran b0_ibp_t60_a find i(vibpb0) at=60u"
+  },
+  {
+   "name": "b0_ibp_t100_a",
+   "spice": ".meas tran b0_ibp_t100_a find i(vibpb0) at=100u"
+  },
+  {
+   "name": "b0_icp_t60_a",
+   "spice": ".meas tran b0_icp_t60_a find i(vicpb0) at=60u"
+  },
+  {
+   "name": "b0_icp_t100_a",
+   "spice": ".meas tran b0_icp_t100_a find i(vicpb0) at=100u"
+  },
+  {
+   "name": "b0_ibn_t60_a",
+   "spice": ".meas tran b0_ibn_t60_a find i(vibnb0) at=60u"
+  },
+  {
+   "name": "b0_ibn_t100_a",
+   "spice": ".meas tran b0_ibn_t100_a find i(vibnb0) at=100u"
+  },
+  {
+   "name": "b0_icn_t60_a",
+   "spice": ".meas tran b0_icn_t60_a find i(vicnb0) at=60u"
+  },
+  {
+   "name": "b0_icn_t100_a",
+   "spice": ".meas tran b0_icn_t100_a find i(vicnb0) at=100u"
+  },
+  {
+   "name": "b7_vout_t0_v",
+   "spice": ".meas tran b7_vout_t0_v find v(vob7) at=20n"
+  },
+  {
+   "name": "b7_ibp_t60_a",
+   "spice": ".meas tran b7_ibp_t60_a find i(vibpb7) at=60u"
+  },
+  {
+   "name": "b7_ibp_t100_a",
+   "spice": ".meas tran b7_ibp_t100_a find i(vibpb7) at=100u"
+  },
+  {
+   "name": "b7_icp_t60_a",
+   "spice": ".meas tran b7_icp_t60_a find i(vicpb7) at=60u"
+  },
+  {
+   "name": "b7_icp_t100_a",
+   "spice": ".meas tran b7_icp_t100_a find i(vicpb7) at=100u"
+  },
+  {
+   "name": "b7_ibn_t60_a",
+   "spice": ".meas tran b7_ibn_t60_a find i(vibnb7) at=60u"
+  },
+  {
+   "name": "b7_ibn_t100_a",
+   "spice": ".meas tran b7_ibn_t100_a find i(vibnb7) at=100u"
+  },
+  {
+   "name": "b7_icn_t60_a",
+   "spice": ".meas tran b7_icn_t60_a find i(vicnb7) at=60u"
+  },
+  {
+   "name": "b7_icn_t100_a",
+   "spice": ".meas tran b7_icn_t100_a find i(vicnb7) at=100u"
+  }
+ ],
+ "corners": {
+  "process": [
+   {
+    "name": "tt_rtyp",
+    "sections": [
+     "mos_tt",
+     {
+      "lib": "../../build/pdk/ihp-sg13cmos5l/libs.tech/ngspice/models/cornerRES.lib",
+      "section": "res_typ"
+     }
+    ]
+   },
+   {
+    "name": "tt_rbcs",
+    "sections": [
+     "mos_tt",
+     {
+      "lib": "../../build/pdk/ihp-sg13cmos5l/libs.tech/ngspice/models/cornerRES.lib",
+      "section": "res_bcs"
+     }
+    ]
+   },
+   {
+    "name": "tt_rwcs",
+    "sections": [
+     "mos_tt",
+     {
+      "lib": "../../build/pdk/ihp-sg13cmos5l/libs.tech/ngspice/models/cornerRES.lib",
+      "section": "res_wcs"
+     }
+    ]
+   },
+   {
+    "name": "ff_rtyp",
+    "sections": [
+     "mos_ff",
+     {
+      "lib": "../../build/pdk/ihp-sg13cmos5l/libs.tech/ngspice/models/cornerRES.lib",
+      "section": "res_typ"
+     }
+    ]
+   },
+   {
+    "name": "ff_rbcs",
+    "sections": [
+     "mos_ff",
+     {
+      "lib": "../../build/pdk/ihp-sg13cmos5l/libs.tech/ngspice/models/cornerRES.lib",
+      "section": "res_bcs"
+     }
+    ]
+   },
+   {
+    "name": "ff_rwcs",
+    "sections": [
+     "mos_ff",
+     {
+      "lib": "../../build/pdk/ihp-sg13cmos5l/libs.tech/ngspice/models/cornerRES.lib",
+      "section": "res_wcs"
+     }
+    ]
+   },
+   {
+    "name": "ss_rtyp",
+    "sections": [
+     "mos_ss",
+     {
+      "lib": "../../build/pdk/ihp-sg13cmos5l/libs.tech/ngspice/models/cornerRES.lib",
+      "section": "res_typ"
+     }
+    ]
+   },
+   {
+    "name": "ss_rbcs",
+    "sections": [
+     "mos_ss",
+     {
+      "lib": "../../build/pdk/ihp-sg13cmos5l/libs.tech/ngspice/models/cornerRES.lib",
+      "section": "res_bcs"
+     }
+    ]
+   },
+   {
+    "name": "ss_rwcs",
+    "sections": [
+     "mos_ss",
+     {
+      "lib": "../../build/pdk/ihp-sg13cmos5l/libs.tech/ngspice/models/cornerRES.lib",
+      "section": "res_wcs"
+     }
+    ]
+   },
+   {
+    "name": "sf_rtyp",
+    "sections": [
+     "mos_sf",
+     {
+      "lib": "../../build/pdk/ihp-sg13cmos5l/libs.tech/ngspice/models/cornerRES.lib",
+      "section": "res_typ"
+     }
+    ]
+   },
+   {
+    "name": "sf_rbcs",
+    "sections": [
+     "mos_sf",
+     {
+      "lib": "../../build/pdk/ihp-sg13cmos5l/libs.tech/ngspice/models/cornerRES.lib",
+      "section": "res_bcs"
+     }
+    ]
+   },
+   {
+    "name": "sf_rwcs",
+    "sections": [
+     "mos_sf",
+     {
+      "lib": "../../build/pdk/ihp-sg13cmos5l/libs.tech/ngspice/models/cornerRES.lib",
+      "section": "res_wcs"
+     }
+    ]
+   },
+   {
+    "name": "fs_rtyp",
+    "sections": [
+     "mos_fs",
+     {
+      "lib": "../../build/pdk/ihp-sg13cmos5l/libs.tech/ngspice/models/cornerRES.lib",
+      "section": "res_typ"
+     }
+    ]
+   },
+   {
+    "name": "fs_rbcs",
+    "sections": [
+     "mos_fs",
+     {
+      "lib": "../../build/pdk/ihp-sg13cmos5l/libs.tech/ngspice/models/cornerRES.lib",
+      "section": "res_bcs"
+     }
+    ]
+   },
+   {
+    "name": "fs_rwcs",
+    "sections": [
+     "mos_fs",
+     {
+      "lib": "../../build/pdk/ihp-sg13cmos5l/libs.tech/ngspice/models/cornerRES.lib",
+      "section": "res_wcs"
+     }
+    ]
+   }
+  ],
+  "temperature_c": [
+   -40,
+   27,
+   125
+  ],
+  "supply_v": {
+   "vdd": [
+    3.0,
+    3.3,
+    3.6
+   ]
+  },
+  "supply_waveforms": [
+   "vdd"
+  ]
+ },
+ "options": {
+  "osdi_preload": [
+   "../../build/pdk/ihp-sg13cmos5l/libs.tech/ngspice/osdi/psp103.osdi",
+   "../../build/pdk/ihp-sg13cmos5l/libs.tech/ngspice/osdi/psp103_nqs.osdi",
+   "../../build/pdk/ihp-sg13cmos5l/libs.tech/ngspice/osdi/r3_cmc.osdi",
+   "../../build/pdk/ihp-sg13cmos5l/libs.tech/ngspice/osdi/mosvar.osdi"
+  ],
+  "stage_model_inputs": true,
+  "ngspice_init": [
+   "set numdgt=10",
+   "set num_threads=1"
+  ],
+  "timeout_s": 900,
+  "keep_artifacts": true
+ },
+ "backend": "batch",
+ "batch": {
+  "capacity_wait_s": 600,
+  "job_timeout_s": 3400
+ }
+}
