@@ -1,0 +1,99 @@
+{
+ "note": "redacted summary of the klt sim deck report",
+ "mode": "decks",
+ "backend": "batch",
+ "status": "pass",
+ "job_id": "klt-sim-ff7a489e3a9d",
+ "instance_type": "c7i.4xlarge",
+ "engine_version": "47",
+ "runner_klt_version": "0.10.0",
+ "client_klt_version": "0.10.15.dev615+ga14b44f11295",
+ "ngspice_binary_sha256": "b53a1e335ff21d2f323fcc433dc74e6d3f28f8e1004ed3525c8511c3cf784c9e",
+ "capacity_wait": {
+  "requested_s": 5400.0,
+  "source": "flag",
+  "waited_s": 2366.377,
+  "attempts": 13
+ },
+ "units": [
+  {
+   "id": "k0-noise",
+   "status": "pass",
+   "exit_code": 0,
+   "deck_sha256": "d1e025bbfeb224134a03ad7e2f8f02c86735ccd5dcefbebc403a76734e3ca7b7",
+   "output_sha256": {}
+  },
+  {
+   "id": "k0-tran",
+   "status": "pass",
+   "exit_code": 0,
+   "deck_sha256": "f2c8c1a73bf3d220230ca56030fba37011b5671736bb0d04c4ba123a76844757",
+   "output_sha256": {
+    "out.raw": null
+   }
+  },
+  {
+   "id": "k1-white",
+   "status": "pass",
+   "exit_code": 0,
+   "deck_sha256": "d25383fbe1b7cd95d5286f178becd2329260be822112405eb85d75d23ac42445",
+   "output_sha256": {
+    "out.raw": null
+   }
+  },
+  {
+   "id": "k2-cyclo",
+   "status": "pass",
+   "exit_code": 0,
+   "deck_sha256": "7bc2706f70aff9825877041cf45524735d3c85ddc66324c89cb06a4849bcbcbc",
+   "output_sha256": {
+    "out.raw": null
+   }
+  },
+  {
+   "id": "k3-ripple",
+   "status": "pass",
+   "exit_code": 0,
+   "deck_sha256": "f8b9d54c42193650d48736b3aabb7f67a7c06eb4789d079dcc06618ad3642c83",
+   "output_sha256": {
+    "out.raw": null
+   }
+  },
+  {
+   "id": "k4-off",
+   "status": "pass",
+   "exit_code": 0,
+   "deck_sha256": "72a94a6000f8f2b2b71a70120dfef8d899ab84377d7f863b3680c54d159a1257",
+   "output_sha256": {
+    "out.raw": null
+   }
+  },
+  {
+   "id": "k5-free",
+   "status": "pass",
+   "exit_code": 0,
+   "deck_sha256": "405b7bda9914c930c7ce6b1bf3747de603a8e4802ea15edb9ec1ab0b7ffa37a5",
+   "output_sha256": {
+    "out.raw": null
+   }
+  },
+  {
+   "id": "k5-locked",
+   "status": "pass",
+   "exit_code": 0,
+   "deck_sha256": "1426cbb652c2490c6985feead2b8777f8560a4ead2c04154776f011d9841dee2",
+   "output_sha256": {
+    "out.raw": null
+   }
+  },
+  {
+   "id": "k6-both",
+   "status": "pass",
+   "exit_code": 0,
+   "deck_sha256": "35f1a83daae07d90692dbffd90df885597ee6f7e03ac9d40dde22f769c0ae4f5",
+   "output_sha256": {
+    "out.raw": null
+   }
+  }
+ ]
+}

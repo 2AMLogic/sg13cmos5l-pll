@@ -1,5 +1,5 @@
 {
-  "_comment": "Sub-block netlists reused from 2AMLogic/sg13g2-pll (schematic, not extracted). Read at the pinned commit, never edited here. sim/tools/fetch-reuse.py materializes and verifies them. Move the pin only with a decision record naming the old and new commit.",
+  "_comment": "Sub-block netlists (schematic) and VCO layout inputs (issue #4: current and RECORD-002 GDS, LVS reference, compose reports, the older schematic snapshot) reused from 2AMLogic/sg13g2-pll. Read at the pinned commit, never edited here. sim/tools/fetch-reuse.py materializes and verifies them. Move the pin only with a decision record naming the old and new commit.",
   "schema_version": 1,
   "sources": [
     {
@@ -30,6 +30,34 @@
         {
           "path": "design/sg13cmos5l/netlist/lock_detector.spice",
           "sha256": "0730a067c2a37041a1814be8d31177986da1d0b0c5583f8ca0b04986e27cc1a9"
+        },
+        {
+          "path": "layout/sg13cmos5l-pll/reports/objects/72577aed7432919c03b374bedae6c1b6e1a1a5ca90ced00cbec7244d2395dd30",
+          "sha256": "72577aed7432919c03b374bedae6c1b6e1a1a5ca90ced00cbec7244d2395dd30"
+        },
+        {
+          "path": "layout/sg13cmos5l-pll/reports/20261225-163316-cc8284e2/vco.reference.spice",
+          "sha256": "00df095377cee352f88f85cb6b066e2e99f9a97eb2e13aa91582f88655065733"
+        },
+        {
+          "path": "layout/sg13cmos5l-pll/reports/20261225-163316-cc8284e2/lvs.vco.request.json",
+          "sha256": "bde53ff015a3e3839c3386f03859752201a669d1c273bd3f00b85d2bb0e3ec7e"
+        },
+        {
+          "path": "layout/sg13cmos5l-pll/reports/20261225-163316-cc8284e2/compose.vco.json",
+          "sha256": "a5b26dce5f52416d81ac3ebb9d1dcb6100811d740b401ec071f7ded9d1941a5f"
+        },
+        {
+          "path": "layout/sg13cmos5l-pll/reports/20260921-155747-c44fa68/pll_vco.gds",
+          "sha256": "f7a7ded5752ea89872fdba0625fce986f01430b08844a9fa04075bd4ad371e0f"
+        },
+        {
+          "path": "layout/sg13cmos5l-pll/reports/20260921-155747-c44fa68/compose.vco.json",
+          "sha256": "a985b46a6acd14c4d50170665a1166c3edbbadfe7e639a1bbab9b6de6d39dc55"
+        },
+        {
+          "path": "sim/sg13cmos5l-vco-kvco-table/netlist-snapshots/vco.spice",
+          "sha256": "2d4433cedb12fd3888a0ba8825651de07097d301c410307c9db1173e2704b68b"
         }
       ]
     }
