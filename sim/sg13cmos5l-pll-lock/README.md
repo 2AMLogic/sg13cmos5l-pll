@@ -39,7 +39,10 @@ python3 sim/sg13cmos5l-pll-lock/testbench/collect.py "$workdir" \
 ```
 
 The collector checks each report against the deck, the two local netlists and
-the six sibling netlists pinned in `reuse.lock.json`. The published directory
+the six sibling netlists pinned in `reuse.lock.json`. It also requires one
+report row for each requested process label, temperature and parameter value
+(including each start voltage), counting repeats. Reports do not name the model
+sections behind a process label, so those are not compared. The published directory
 contains `reports/` (including `verdicts.json`) and `netlist-snapshots/`. A
 failed collection can be retried with the same work directory. Each work
 directory name identifies one complete record and can be published once.

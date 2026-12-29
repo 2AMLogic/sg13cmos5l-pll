@@ -9,10 +9,12 @@ inputs. Grade the staged copies with lock.py before publishing the whole record.
 import argparse
 import gzip
 import hashlib
+import itertools
 import json
 import subprocess
 import sys
 import tempfile
+from collections import Counter
 from pathlib import Path
 
 from gen import LOCAL_NETLISTS, PINNED_NETLISTS
@@ -38,12 +40,42 @@ def request_identity(request):
     return "sha256:" + hashlib.sha256(data).hexdigest()
 
 
+def corner_key(process, temperature, supply, params):
+    return (process, temperature, tuple(sorted(supply.items())), tuple(sorted(params.items())))
+
+
+def check_corners(name, request, rows):
+    """One report row per requested operating condition, counting repeats.
+
+    Neither the deck hash nor `request_identity` covers these.
+    """
+    corners = request["corners"]
+    unsupported = sorted(set(corners) - {"process", "temperature_c", "params"})
+    if unsupported:
+        raise ValueError(f"{name}: cannot check request corner keys {unsupported}")
+    params = corners.get("params", {})
+    wanted = Counter(
+        corner_key(process["name"], temperature, {}, dict(zip(params, values)))
+        for process, temperature, *values in itertools.product(
+            corners["process"], corners["temperature_c"], *params.values()))
+    got = Counter(corner_key(row["process"], row["temperature_c"], row["supply_v"],
+                             row["params"]) for row in rows)
+    if wanted != got:
+        def describe(keys):
+            return [f"{process} {temperature}C {dict(supply) or ''} {dict(values)}"
+                    for process, temperature, supply, values in keys.elements()]
+        raise ValueError(f"{name}: report corner rows differ from the request: "
+                         f"missing {describe(wanted - got)}, "
+                         f"not requested {describe(got - wanted)}")
+
+
 def stage_run(stage, source, report_path, pins):
     name = source.name
     report = report_path.read_bytes()
     if report_path.suffix == ".gz":
         report = gzip.decompress(report)
-    environment = json.loads(report)["environment"]
+    parsed = json.loads(report)
+    environment = parsed["environment"]
     request_bytes = (source / f"{name}.request.json").read_bytes()
     request = json.loads(request_bytes)
     if request.get("netlist") != "tb.sp":
@@ -51,6 +83,7 @@ def stage_run(stage, source, report_path, pins):
     if ("request_identity" in environment
             and environment["request_identity"] != request_identity(request)):
         raise ValueError(f"{name}: report request_identity differs from the request")
+    check_corners(name, request, parsed.get("corners") or [])
 
     deck = (source / "tb.sp").read_bytes()
     deck_hash = hashlib.sha256(deck).hexdigest()

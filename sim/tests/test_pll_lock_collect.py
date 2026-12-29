@@ -97,6 +97,29 @@ class Collection(unittest.TestCase):
             path.write_text(json.dumps(report))
             self.assert_rejected(self.collect(self.args(RULE)), "netlist_closure")
 
+    def test_requested_starts_must_match_the_reported_rows(self):
+        path = self.work / RULE / f"{RULE}.request.json"
+        original = path.read_bytes()
+        # The deck is shared, so only the corner rows can tell these apart.
+        for starts in ([0.0], [1.23, 0.0, 3.3], [1.23, 1.23], []):
+            with self.subTest(starts=starts):
+                request = json.loads(original)
+                request["corners"]["params"]["vc0"] = starts
+                path.write_text(json.dumps(request))
+                self.assert_rejected(self.collect(self.args(RULE)), "corner rows differ")
+        request = json.loads(original)
+        request["corners"]["temperature_c"] = [125]
+        path.write_text(json.dumps(request))
+        self.assert_rejected(self.collect(self.args(RULE)), "corner rows differ")
+        path.write_bytes(original)
+        report_path = self.work / RULE / "report.json"
+        report = json.loads(report_path.read_bytes())
+        report_path.write_text(json.dumps({**report, "corners": report["corners"] * 2}))
+        self.assert_rejected(self.collect(self.args(RULE)), "corner rows differ")
+        report_path.write_text(json.dumps(report))
+        result = self.collect(self.args(RULE))
+        self.assertEqual(result.returncode, 0, result.stderr)
+
     def test_failed_collection_and_grading_leave_a_retryable_record(self):
         self.assert_rejected(self.collect(self.args(RULE), self.args(WRONG, "missing")), "missing")
         self.assert_rejected(self.collect(self.args(RULE), "--window", RULE + "=invalid"), "invalid")
