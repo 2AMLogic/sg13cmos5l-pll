@@ -4,11 +4,16 @@ Physical verification (DRC/LVS) and its tooling. Where the artifacts land is dec
 
 ## Floorplan (issue #9)
 
-`floorplan/floorplan.py` places the pinned sub-block layouts and placeholder
-rectangles for what is not drawn, and measures the outline. Nothing is routed,
+`floorplan/floorplan.py` places the pinned sub-block layouts, `bias_trim` and
+placeholder rectangles for what is not drawn, and measures the outline. Nothing is routed,
 and it has had no DRC or LVS. See
 [DR-004](../spec/decision-records/DR-004-area-bound.md) for the numbers, the
 assumptions and the command.
+
+## Bias trim cell (issue #30)
+
+[`bias_trim/`](bias_trim/README.md) is the one cell drawn in this repo: its
+generator, GDS, DRC and LVS reports, negative controls and extracted netlist.
 
 ## DRC smoke (toolchain check, issue #2)
 

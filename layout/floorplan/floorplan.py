@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Assemble the pll_top floorplan and measure its outline (issue #9).
 
-The six sub-blocks are the pinned sibling GDS cells, placed unedited. What has
-no layout (bias_trim, the divider redraw, extra supply decoupling) is a
-placeholder rectangle of estimated size. This is a floorplan: nothing is
-routed, and it is neither DRC- nor LVS-checked.
+The six sub-blocks are the pinned sibling GDS cells and bias_trim is the cell in
+layout/bias_trim/ (issue #30), all placed unedited. What has no layout (the
+divider redraw, extra supply decoupling) is a placeholder rectangle of estimated
+size. This is a floorplan: nothing is routed, and the assembly is neither DRC-
+nor LVS-checked.
 
     python3 sim/tools/fetch-reuse.py            # once
     python3 layout/floorplan/floorplan.py       # writes report.json, abstract.gds
@@ -16,6 +17,7 @@ KLT="/path/to/klt" to use an installed one.
 
 import argparse
 import collections
+import hashlib
 import json
 import math
 import os
@@ -33,6 +35,7 @@ from harness import reuse  # noqa: E402
 BUILD = HERE / "build"
 REPORT = HERE / "report.json"
 ABSTRACT = HERE / "abstract.gds"
+BIAS_GDS = REPO / "layout/bias_trim/bias_trim.gds"
 
 RECORD = "layout/sg13cmos5l-pll/reports/20261225-163316-cc8284e2"
 OBJECTS = "layout/sg13cmos5l-pll/reports/objects"
@@ -54,8 +57,6 @@ SD_PITCH_UM = 0.38      # device footprint: source/drain contact column
 DEVICE_EDGE_UM = 0.60   # device footprint: added across the width / resistor
 DECAP_DOMAINS = 3       # supplies with no decap in any netlist, see record
 DIVIDER_ALLOWANCE = 0.10  # of the stale divider box, for the redraw (#735)
-ARRAY_OVERHEAD = 2.0    # bias_trim: wiring, wells, taps around the device arrays
-ARRAY_OVERHEAD_CASES = (1.5, 3.0)
 SPACING_CASES_UM = (0.0, 10.0, 20.0, 40.0)
 MARKER_LAYER = [189, 4]
 
@@ -113,28 +114,6 @@ def footprint_um2(devices):
         elif model.startswith("r"):
             total += count * (w + DEVICE_EDGE_UM) * (l + 2 * DEVICE_EDGE_UM)
     return total
-
-
-def device_arrays(devices):
-    """Draw each unit-device group with klt's array generators and measure it."""
-    groups = []
-    for (model, w, l, ng), count in sorted(devices.items()):
-        path = BUILD / f"array_{model}_{w:g}_{l:g}_{ng}.gds"
-        if model.endswith("mos"):
-            rows = max(1, int(math.sqrt(count)))
-            generator = "mos_array"
-            params = {"w_um": w / ng, "l_um": l, "fingers": ng, "rows": rows,
-                      "cols": math.ceil(count / rows), "gate_contact": True,
-                      "flavor": "nfet" if model == "nmos" else "pfet"}
-        else:
-            generator = "res_array"
-            params = {"width_um": w, "length_um": l, "num": count, "flavor": model}
-        klt("gen", generator, "--pdk", "ihp-sg13cmos5l", "--params", json.dumps(params),
-            "-o", str(path), "--format", "json")
-        box = klt("stats", str(path), "--format", "json")["bbox_um"]
-        groups.append({"model": model, "w_um": w, "l_um": l, "ng": ng, "units": count,
-                       "box_um2": round(box["width"] * box["height"], 1)})
-    return groups
 
 
 def pack(items):
@@ -247,12 +226,10 @@ def measure():
         entry["footprint_drawn_um2"] = round(footprint_um2(drawn), 1)
 
     bias = flatten((REPO / "design/netlist/bias_trim.spice").read_text(), "bias_trim")
-    arrays = device_arrays(bias)
-    array_area = sum(g["box_um2"] for g in arrays)
-    bias_area = array_area * ARRAY_OVERHEAD
-    # the alternative: bias_trim drawn as sparsely as the sibling draws cp
+    box = klt("stats", str(BIAS_GDS), "--format", "json")["bbox_um"]
+    bias_w, bias_h = round(box["width"], 3), round(box["height"], 3)
+    bias_area = bias_w * bias_h
     cp = blocks["cp"]
-    strip_ratio = cp["width_um"] * cp["height_um"] / cp["footprint_drawn_um2"]
 
     divider = blocks["divider_chain"]
     decap_area = DECAP_DOMAINS * decap["width_um"] * decap["height_um"]
@@ -260,15 +237,15 @@ def measure():
     sizes = {b: [(e["width_um"], e["height_um"])] for b, e in blocks.items()}
     grown = round(divider["width_um"] * (1 + DIVIDER_ALLOWANCE), 3)
     sizes["divider_chain"] = [(grown, divider["height_um"])]
-    sizes["bias_trim"] = soft(bias_area)
+    sizes["bias_trim"] = [(bias_w, bias_h)]
     sizes["decap_extra"] = soft(decap_area)
 
     width, height, placed = floorplan(sizes, SPACING_UM, MARGIN_UM)
 
     # compose the real cells and placeholders, then measure the result
     cells = {b: (files[b], blocks[b]["cell"]) for b in blocks}
-    for name in ("bias_trim", "decap_extra"):
-        cells[name] = (rect(name, placed[name][2], placed[name][3]), name)
+    cells["bias_trim"] = (BIAS_GDS, "bias_trim")
+    cells["decap_extra"] = (rect("decap_extra", *placed["decap_extra"][2:]), "decap_extra")
     extra = round(grown - divider["width_um"], 3)
     cells["divider_redraw"] = (rect("divider_redraw", extra, divider["height_um"]),
                                "divider_redraw")
@@ -306,20 +283,13 @@ def measure():
 
     mm2 = lambda um2: round(um2 / 1e6, 4)
     boxes = sum(e["width_um"] * e["height_um"] for e in blocks.values())
-    estimates = {"bias_trim": mm2(bias_area),
-                 "divider_redraw": mm2((grown - divider["width_um"]) * divider["height_um"]),
+    estimates = {"divider_redraw": mm2((grown - divider["width_um"]) * divider["height_um"]),
                  "decap_extra": mm2(decap_area)}
     outline = width * height
     sensitivity = {}
     for spacing in SPACING_CASES_UM:
         w, h, _ = floorplan(sizes, spacing, spacing)
         sensitivity[f"spacing_and_margin_{spacing:g}um"] = mm2(w * h)
-    cases = {f"bias_overhead_{k:g}": array_area * k for k in ARRAY_OVERHEAD_CASES}
-    cases["bias_as_sibling_strip"] = footprint_um2(bias) * strip_ratio
-    for name, area in cases.items():
-        w, h, _ = floorplan({**sizes, "bias_trim": soft(area)}, SPACING_UM, MARGIN_UM)
-        sensitivity[name] = mm2(w * h)
-
     return {
         "sibling": {"repo": "2AMLogic/sg13g2-pll",
                     "commit": inputs[f"{OBJECTS}/{GDS['cp']}"].commit,
@@ -327,18 +297,22 @@ def measure():
         "assumptions": {"spacing_um": SPACING_UM, "margin_um": MARGIN_UM,
                         "sd_pitch_um": SD_PITCH_UM, "device_edge_um": DEVICE_EDGE_UM,
                         "decap_domains": DECAP_DOMAINS,
-                        "divider_allowance": DIVIDER_ALLOWANCE,
-                        "array_overhead": ARRAY_OVERHEAD},
+                        "divider_allowance": DIVIDER_ALLOWANCE},
         "blocks": blocks,
         "decap_cell": decap,
         "bias_trim": {"devices": sum(bias.values()),
-                      "arrays_um2": round(array_area, 1), "arrays": arrays,
-                      "estimate_um2": round(bias_area, 1),
-                      "sibling_cp_box_over_footprint": round(strip_ratio, 3)},
+                      "gds_sha256": hashlib.sha256(BIAS_GDS.read_bytes()).hexdigest(),
+                      "width_um": bias_w, "height_um": bias_h,
+                      "box_um2": round(bias_area, 1),
+                      "footprint_um2": round(footprint_um2(bias), 1),
+                      "box_over_footprint": round(bias_area / footprint_um2(bias), 3),
+                      "sibling_cp_box_over_footprint": round(
+                          cp["width_um"] * cp["height_um"] / cp["footprint_drawn_um2"], 3)},
         "outline": {"width_um": width, "height_um": height, "area_mm2": mm2(outline)},
-        "split_mm2": {"measured_block_boxes": mm2(boxes), "estimates": estimates,
+        "split_mm2": {"measured_block_boxes": mm2(boxes), "bias_trim_box": mm2(bias_area),
+                      "estimates": estimates,
                       "spacing_margin_and_dead_space":
-                          mm2(outline - boxes - 1e6 * sum(estimates.values()))},
+                          mm2(outline - boxes - bias_area - 1e6 * sum(estimates.values()))},
         "sensitivity_outline_mm2": sensitivity,
         "placement_um": {n: dict(zip(("x", "y", "w", "h"), placed[n])) for n in sorted(placed)},
     }

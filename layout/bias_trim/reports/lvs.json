@@ -1,0 +1,657 @@
+{
+ "schema_version": 3,
+ "engine": "klayout",
+ "layout": {
+  "path": "layout/bias_trim/bias_trim.gds",
+  "scope": "repo"
+ },
+ "reference": {
+  "path": "design/netlist/bias_trim.spice",
+  "scope": "repo"
+ },
+ "top": "bias_trim",
+ "reference_top": "BIAS_TRIM",
+ "reference_conversion": {
+  "form": "subckt-call",
+  "deck": "sg13cmos5l",
+  "device_map": null
+ },
+ "parameter_tolerance": null,
+ "options": {
+  "combine_devices": false,
+  "combine_devices_per_circuit": null,
+  "combine_devices_max_attempts": 25,
+  "flatten_layout": true,
+  "flatten_reference": true,
+  "netgen_setup": null,
+  "parameter_tolerance": null,
+  "compare_parameters": {
+   "rppd": [
+    "R",
+    "L",
+    "W"
+   ]
+  },
+  "power_connectivity": null,
+  "anchor_top_level_pins": null,
+  "strict_top_level_pin_count": false,
+  "compare_mos_flavour": true,
+  "ignore_mos_bulk": false,
+  "supply_nets": [
+   "GND",
+   "VCC",
+   "VDD",
+   "VGND",
+   "VPWR",
+   "VSS"
+  ],
+  "finfet_bulk": null,
+  "normalize_stacks": false
+ },
+ "hints_applied": null,
+ "constant_nets_applied": null,
+ "status": "match",
+ "power_connectivity": {
+  "status": "unchecked",
+  "reason": "reference.form is 'subckt-call', whose reference netlist carries its own power/ground pins and nets -- they take part in the ordinary compare, so this check (which exists to cover the signal-only 'gate-level-verilog' form) does not apply",
+  "power_pins": [],
+  "power_pins_derivation": null,
+  "instance_count": 0,
+  "expected_nets": null,
+  "unchecked_expected_pins": [],
+  "excluded_pins": [],
+  "well_pin_method": null,
+  "substrate_pin_method": null,
+  "findings": [],
+  "finding_count": 0
+ },
+ "body_verification": {
+  "status": "verified",
+  "reason": null,
+  "device_classes": [],
+  "device_count": 0,
+  "inspected_count": 2894,
+  "findings": [],
+  "finding_count": 0
+ },
+ "top_level_pin_anchoring": {
+  "enabled": false,
+  "anchored_pin_count": 0
+ },
+ "device_parameter_coverage": [
+  {
+   "class": "nfet__hv",
+   "device_kind": "mos",
+   "layout_devices": 1487,
+   "reference_devices": 1487,
+   "compared": [
+    "L",
+    "W"
+   ],
+   "not_compared": [
+    {
+     "parameter": "AS",
+     "reason": "secondary"
+    },
+    {
+     "parameter": "AD",
+     "reason": "secondary"
+    },
+    {
+     "parameter": "PS",
+     "reason": "secondary"
+    },
+    {
+     "parameter": "PD",
+     "reason": "secondary"
+    }
+   ],
+   "warning_absent_reason": "The ['AD', 'AS', 'PD', 'PS'] parameter(s) of this mos class are *secondary* -- KLayout declares them non-primary and kdb.NetlistComparer compares primary parameters only -- so none of them took part in this compare and each is NOT verified: they could differ between the two sides by any amount and this run would still report 'match'. No device.geometry_not_compared entry is raised for them. That warning is reserved for resistor and capacitor classes, whose whole geometry sits outside a default compare; a MOS class's L/W are primary and compared by default, so a warning here would land on essentially every klt lvs run. The compared parameter(s) in this run were ['L', 'W']. Only this block names these secondary parameters: mismatches[] and category_counts carry nothing about them, so a gate that must reject an unverified parameter has to read not_compared (see docs/cli/lvs.md, 'device.geometry_not_compared')."
+  },
+  {
+   "class": "pfet__hv",
+   "device_kind": "mos",
+   "layout_devices": 1407,
+   "reference_devices": 1407,
+   "compared": [
+    "L",
+    "W"
+   ],
+   "not_compared": [
+    {
+     "parameter": "AS",
+     "reason": "secondary"
+    },
+    {
+     "parameter": "AD",
+     "reason": "secondary"
+    },
+    {
+     "parameter": "PS",
+     "reason": "secondary"
+    },
+    {
+     "parameter": "PD",
+     "reason": "secondary"
+    }
+   ],
+   "warning_absent_reason": "The ['AD', 'AS', 'PD', 'PS'] parameter(s) of this mos class are *secondary* -- KLayout declares them non-primary and kdb.NetlistComparer compares primary parameters only -- so none of them took part in this compare and each is NOT verified: they could differ between the two sides by any amount and this run would still report 'match'. No device.geometry_not_compared entry is raised for them. That warning is reserved for resistor and capacitor classes, whose whole geometry sits outside a default compare; a MOS class's L/W are primary and compared by default, so a warning here would land on essentially every klt lvs run. The compared parameter(s) in this run were ['L', 'W']. Only this block names these secondary parameters: mismatches[] and category_counts carry nothing about them, so a gate that must reject an unverified parameter has to read not_compared (see docs/cli/lvs.md, 'device.geometry_not_compared')."
+  },
+  {
+   "class": "rppd",
+   "device_kind": "resistor",
+   "layout_devices": 2,
+   "reference_devices": 2,
+   "compared": [
+    "R",
+    "L",
+    "W"
+   ],
+   "not_compared": [
+    {
+     "parameter": "A",
+     "reason": "secondary"
+    },
+    {
+     "parameter": "P",
+     "reason": "secondary"
+    }
+   ]
+  }
+ ],
+ "reference_parameter_coverage": [
+  {
+   "class": "nfet__hv",
+   "device_kind": "mos",
+   "cards": 55,
+   "read": [
+    "l",
+    "m",
+    "ng",
+    "w"
+   ],
+   "ignored": [],
+   "dropped": [
+    "mm_ok"
+   ]
+  },
+  {
+   "class": "pfet__hv",
+   "device_kind": "mos",
+   "cards": 53,
+   "read": [
+    "l",
+    "m",
+    "ng",
+    "w"
+   ],
+   "ignored": [],
+   "dropped": [
+    "mm_ok"
+   ]
+  },
+  {
+   "class": "rppd",
+   "device_kind": "resistor",
+   "cards": 2,
+   "read": [
+    "l",
+    "m",
+    "w"
+   ],
+   "ignored": [],
+   "dropped": [
+    "b",
+    "mm_ok"
+   ]
+  }
+ ],
+ "mismatches_omitted": false,
+ "mismatch_count": 7,
+ "error_count": 0,
+ "category_counts": {
+  "device.geometry_not_compared": 1,
+  "reference.parameter_dropped": 3,
+  "topology": 2,
+  "topology.flattened": 1
+ },
+ "category_error_counts": {},
+ "counts": {
+  "nets": {
+   "layout": 95,
+   "reference": 95,
+   "matched": 95
+  },
+  "devices": {
+   "layout": 2896,
+   "reference": 2896,
+   "matched": 2896
+  },
+  "pins": {
+   "layout": 10,
+   "reference": 10,
+   "matched": 10
+  }
+ },
+ "pin_set_difference": {
+  "deck_synthesized_layout_pins": [],
+  "layout_only_pins": [],
+  "layout_only_pins_count": 0,
+  "layout_only_pins_truncated": false,
+  "reference_only_pins": [],
+  "reference_only_pins_count": 0,
+  "reference_only_pins_truncated": false
+ },
+ "ignored_layers": [],
+ "warnings": [],
+ "device_classes": [
+  "nfet",
+  "pfet",
+  "cap_cmomi",
+  "cap_cmomf",
+  "resistor",
+  "inductor",
+  "inductor3"
+ ],
+ "environment": {
+  "engine": "klayout",
+  "engine_version": "0.30.14",
+  "netgen_binary": null,
+  "layout_sha256": "49ff537bdec98f272c25f4219dd230b86c44a9826ce9dcc468a5e3cc423abd7e",
+  "reference_sha256": "620765c63c8b24f4f69ce2e8f88b886c09dffaa832f3161c64d85bac31423a51",
+  "reference_netlist_closure": [
+   {
+    "path": "design/netlist/bias_trim.spice",
+    "scope": "repo",
+    "sha256": "620765c63c8b24f4f69ce2e8f88b886c09dffaa832f3161c64d85bac31423a51"
+   }
+  ],
+  "extracted_netlist": null
+ },
+ "provenance": {
+  "klt_version": "0.10.14",
+  "klt_git_commit": "06e558f074904665748c3c4c62f544a0a5dba083",
+  "klt_reinstall_spec": "klayout-tools==0.10.14",
+  "klayout_version": "0.30.14",
+  "pdk": null,
+  "deck": {
+   "name": "sg13cmos5l",
+   "content_hash": "sha256:418c3ca27bfa5003ac09f169eeb794e4f6cc6941770d625ed7aa8b6c8a0ef86a",
+   "released": true
+  },
+  "input": {
+   "content_hash": "sha256:49ff537bdec98f272c25f4219dd230b86c44a9826ce9dcc468a5e3cc423abd7e",
+   "role": "layout"
+  },
+  "klayout_version_mismatch": false
+ },
+ "mismatches": [
+  {
+   "category": "device.geometry_not_compared",
+   "severity": "warning",
+   "description": "device class 'rppd' is a resistor class, whose ['A', 'P'] parameter(s) KLayout declares *secondary*: kdb.NetlistComparer compares primary parameters only, so none of them took part in this compare and each is NOT verified -- this resistor's geometry could differ between the two sides by any amount and this run would still report 'match'. The compared parameter(s) were ['R', 'L', 'W']. Name them in options.compare_parameters to compare them (see docs/cli/lvs.md, 'device.geometry_not_compared')",
+   "side": "both",
+   "net": null,
+   "device": {
+    "layout": null,
+    "reference": null,
+    "class": "rppd"
+   },
+   "property": null,
+   "details": {
+    "device_kind": "resistor",
+    "compared_parameters": [
+     "R",
+     "L",
+     "W"
+    ],
+    "not_compared_parameters": [
+     "A",
+     "P"
+    ],
+    "layout_devices": 2,
+    "reference_devices": 2
+   },
+   "circuit": null,
+   "instance": null,
+   "subcircuit": null
+  },
+  {
+   "category": "reference.parameter_dropped",
+   "severity": "warning",
+   "description": "reference device class 'nfet__hv' was converted from 55 subcircuit-call card(s) (request.reference.form: \"subckt-call\") and the conversion did not carry instance parameter(s) 'mm_ok' on XMNRC in 'bias_trim', XMNRS in 'bias_trim', XMPBC in 'bias_trim' and 52 more -- each was dropped before the compare, which ran as if the card did not state it: a 'match' does not confirm the layout agrees with it, and a simulator reading the same card may see a different device. Parameters the conversion read for this class: 'l', 'm', 'ng', 'w'. Take a parameter the card should not state out of the reference, or set options.strict_reference_parameters to fail the run on it (see docs/cli/lvs.md, 'reference.parameter_dropped')",
+   "side": "reference",
+   "net": null,
+   "device": {
+    "layout": null,
+    "reference": null,
+    "class": "nfet__hv"
+   },
+   "property": null,
+   "details": {
+    "device_kind": "mos",
+    "cards": 55,
+    "read_parameters": [
+     "l",
+     "m",
+     "ng",
+     "w"
+    ],
+    "ignored_parameters": [],
+    "dropped_parameters": [
+     {
+      "parameter": "mm_ok",
+      "instance_count": 55,
+      "instances": [
+       {
+        "instance": "XMNRC",
+        "circuit": "bias_trim"
+       },
+       {
+        "instance": "XMNRS",
+        "circuit": "bias_trim"
+       },
+       {
+        "instance": "XMPBC",
+        "circuit": "bias_trim"
+       },
+       {
+        "instance": "XMPBS",
+        "circuit": "bias_trim"
+       },
+       {
+        "instance": "XMSN1",
+        "circuit": "bias_trim"
+       },
+       {
+        "instance": "XMDN1",
+        "circuit": "bias_trim"
+       },
+       {
+        "instance": "XMSN2",
+        "circuit": "bias_trim"
+       },
+       {
+        "instance": "XMDN2",
+        "circuit": "bias_trim"
+       },
+       {
+        "instance": "XMSN3",
+        "circuit": "bias_trim"
+       },
+       {
+        "instance": "XMDN3",
+        "circuit": "bias_trim"
+       },
+       {
+        "instance": "XMSN4",
+        "circuit": "bias_trim"
+       },
+       {
+        "instance": "XMDN4",
+        "circuit": "bias_trim"
+       },
+       {
+        "instance": "XMSN5",
+        "circuit": "bias_trim"
+       },
+       {
+        "instance": "XMDN5",
+        "circuit": "bias_trim"
+       },
+       {
+        "instance": "XMSN6",
+        "circuit": "bias_trim"
+       },
+       {
+        "instance": "XMDN6",
+        "circuit": "bias_trim"
+       },
+       {
+        "instance": "XMSN7",
+        "circuit": "bias_trim"
+       },
+       {
+        "instance": "XMDN7",
+        "circuit": "bias_trim"
+       },
+       {
+        "instance": "XMIBPC0",
+        "circuit": "bias_trim"
+       },
+       {
+        "instance": "XMIBPS0",
+        "circuit": "bias_trim"
+       }
+      ],
+      "instances_truncated": true
+     }
+    ]
+   },
+   "circuit": null,
+   "instance": null,
+   "subcircuit": null
+  },
+  {
+   "category": "reference.parameter_dropped",
+   "severity": "warning",
+   "description": "reference device class 'pfet__hv' was converted from 53 subcircuit-call card(s) (request.reference.form: \"subckt-call\") and the conversion did not carry instance parameter(s) 'mm_ok' on XMPRS in 'bias_trim', XMPRC in 'bias_trim', XMSP1 in 'bias_trim' and 50 more -- each was dropped before the compare, which ran as if the card did not state it: a 'match' does not confirm the layout agrees with it, and a simulator reading the same card may see a different device. Parameters the conversion read for this class: 'l', 'm', 'ng', 'w'. Take a parameter the card should not state out of the reference, or set options.strict_reference_parameters to fail the run on it (see docs/cli/lvs.md, 'reference.parameter_dropped')",
+   "side": "reference",
+   "net": null,
+   "device": {
+    "layout": null,
+    "reference": null,
+    "class": "pfet__hv"
+   },
+   "property": null,
+   "details": {
+    "device_kind": "mos",
+    "cards": 53,
+    "read_parameters": [
+     "l",
+     "m",
+     "ng",
+     "w"
+    ],
+    "ignored_parameters": [],
+    "dropped_parameters": [
+     {
+      "parameter": "mm_ok",
+      "instance_count": 53,
+      "instances": [
+       {
+        "instance": "XMPRS",
+        "circuit": "bias_trim"
+       },
+       {
+        "instance": "XMPRC",
+        "circuit": "bias_trim"
+       },
+       {
+        "instance": "XMSP1",
+        "circuit": "bias_trim"
+       },
+       {
+        "instance": "XMDP1",
+        "circuit": "bias_trim"
+       },
+       {
+        "instance": "XMSP2",
+        "circuit": "bias_trim"
+       },
+       {
+        "instance": "XMDP2",
+        "circuit": "bias_trim"
+       },
+       {
+        "instance": "XMSP3",
+        "circuit": "bias_trim"
+       },
+       {
+        "instance": "XMDP3",
+        "circuit": "bias_trim"
+       },
+       {
+        "instance": "XMSP4",
+        "circuit": "bias_trim"
+       },
+       {
+        "instance": "XMDP4",
+        "circuit": "bias_trim"
+       },
+       {
+        "instance": "XMSP5",
+        "circuit": "bias_trim"
+       },
+       {
+        "instance": "XMDP5",
+        "circuit": "bias_trim"
+       },
+       {
+        "instance": "XMSP6",
+        "circuit": "bias_trim"
+       },
+       {
+        "instance": "XMDP6",
+        "circuit": "bias_trim"
+       },
+       {
+        "instance": "XMSP7",
+        "circuit": "bias_trim"
+       },
+       {
+        "instance": "XMDP7",
+        "circuit": "bias_trim"
+       },
+       {
+        "instance": "XMIBNS0",
+        "circuit": "bias_trim"
+       },
+       {
+        "instance": "XMIBNC0",
+        "circuit": "bias_trim"
+       },
+       {
+        "instance": "XMICNS0",
+        "circuit": "bias_trim"
+       },
+       {
+        "instance": "XMICNC0",
+        "circuit": "bias_trim"
+       }
+      ],
+      "instances_truncated": true
+     }
+    ]
+   },
+   "circuit": null,
+   "instance": null,
+   "subcircuit": null
+  },
+  {
+   "category": "reference.parameter_dropped",
+   "severity": "warning",
+   "description": "reference device class 'rppd' was converted from 2 subcircuit-call card(s) (request.reference.form: \"subckt-call\") and the conversion did not carry instance parameter(s) 'b' on XRN in 'bias_trim', XRP in 'bias_trim'; 'mm_ok' on XRN in 'bias_trim', XRP in 'bias_trim' -- each was dropped before the compare, which ran as if the card did not state it: a 'match' does not confirm the layout agrees with it, and a simulator reading the same card may see a different device. Parameters the conversion read for this class: 'l', 'm', 'w'. Take a parameter the card should not state out of the reference, or set options.strict_reference_parameters to fail the run on it (see docs/cli/lvs.md, 'reference.parameter_dropped')",
+   "side": "reference",
+   "net": null,
+   "device": {
+    "layout": null,
+    "reference": null,
+    "class": "rppd"
+   },
+   "property": null,
+   "details": {
+    "device_kind": "resistor",
+    "cards": 2,
+    "read_parameters": [
+     "l",
+     "m",
+     "w"
+    ],
+    "ignored_parameters": [],
+    "dropped_parameters": [
+     {
+      "parameter": "b",
+      "instance_count": 2,
+      "instances": [
+       {
+        "instance": "XRN",
+        "circuit": "bias_trim"
+       },
+       {
+        "instance": "XRP",
+        "circuit": "bias_trim"
+       }
+      ],
+      "instances_truncated": false
+     },
+     {
+      "parameter": "mm_ok",
+      "instance_count": 2,
+      "instances": [
+       {
+        "instance": "XRN",
+        "circuit": "bias_trim"
+       },
+       {
+        "instance": "XRP",
+        "circuit": "bias_trim"
+       }
+      ],
+      "instances_truncated": false
+     }
+    ]
+   },
+   "circuit": null,
+   "instance": null,
+   "subcircuit": null
+  },
+  {
+   "category": "topology",
+   "severity": "warning",
+   "description": "device class has no counterpart on the other side, but no devices of this class were extracted either -- not a real topology mismatch: 'nfet'",
+   "side": "layout",
+   "net": null,
+   "device": {
+    "layout": null,
+    "reference": null,
+    "class": "nfet"
+   },
+   "property": null,
+   "details": null,
+   "circuit": null,
+   "instance": null,
+   "subcircuit": null
+  },
+  {
+   "category": "topology",
+   "severity": "warning",
+   "description": "device class has no counterpart on the other side, but no devices of this class were extracted either -- not a real topology mismatch: 'pfet'",
+   "side": "layout",
+   "net": null,
+   "device": {
+    "layout": null,
+    "reference": null,
+    "class": "pfet"
+   },
+   "property": null,
+   "details": null,
+   "circuit": null,
+   "instance": null,
+   "subcircuit": null
+  },
+  {
+   "category": "topology.flattened",
+   "severity": "warning",
+   "description": "options.flatten_reference flattened the reference netlist before comparing: 4 circuit(s) were collapsed into 1 top-level circuit(s), substituting every subcircuit-call instance in place -- this compare verified topology only after removing the original hierarchy boundaries on this side (see docs/cli/lvs.md, \"topology.flattened\")",
+   "side": "reference",
+   "net": null,
+   "device": null,
+   "property": null,
+   "details": null,
+   "circuit": null,
+   "instance": null,
+   "subcircuit": null
+  }
+ ]
+}
