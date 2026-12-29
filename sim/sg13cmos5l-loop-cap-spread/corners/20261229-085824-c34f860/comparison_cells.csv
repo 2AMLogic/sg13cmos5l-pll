@@ -1,0 +1,9 @@
+band,interval,baseline_modeled,new_modeled,shared,shared_baseline_pass,shared_new_pass
+00,low,45,45,45,45,1
+00,mid,45,45,45,45,7
+00,upper,45,45,45,45,26
+00,top,45,45,45,45,31
+11,low,45,45,45,45,0
+11,mid,45,45,45,40,34
+11,upper,45,45,45,45,45
+11,top,45,45,45,45,45
