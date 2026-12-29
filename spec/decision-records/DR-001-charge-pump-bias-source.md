@@ -84,13 +84,11 @@ and no stability claim is made here.
 
 ## Evidence still open
 
-Record `20261228-231800-ce4b8a0` does not establish two things this record
-states. Its startup runs held the `cp` output at 1.5 V throughout the supply
-ramp, so the startup limit is **not yet shown**. Its Monte Carlo runs put each
-code on a different bias instance, so ordering under mismatch is **untested**.
-The benches are corrected; neither grid has been rerun. Issue #5 stays open to
-track the rerun. See
-[the superseding record](../../sim/sg13cmos5l-bias-trim/records/20261229-034000-96a61c2.md).
+Nothing for the startup limit or for ordering under mismatch: record
+[`20261229-140923-c2f7f02`](../../sim/sg13cmos5l-bias-trim/records/20261229-140923-c2f7f02.md)
+(schematic) covers both, within the limits it lists. Startup met the limit at all
+135 PVT points. Ordering under mismatch had no non-increasing step at `tt`,
+3.3 V, three temperatures, with mismatch in the bias only.
 
 ## Sizing history
 

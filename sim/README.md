@@ -53,10 +53,11 @@ with OSDI; the distro's ngspice 42 cannot load these objects.
    Its binary requires `libLLVM.so.18.1` and targets the build host's CPU by
    default. [Compiler release](https://github.com/OpenVAF/OpenVAF-Reloaded/releases/tag/v24.0.2mob).
 
-   Both bias-trim records used the same four OSDI objects. Each report lists
+   The bias-trim records used the same four OSDI objects. Each report lists
    their SHA-256 hashes in `environment.osdi_preload`.
    [First-sizing DC run](sg13cmos5l-bias-trim/records/20261228-224900-5679548.md) ·
-   [Final DC, Monte Carlo and startup runs](sg13cmos5l-bias-trim/records/20261228-231800-ce4b8a0.md).
+   [Final DC runs](sg13cmos5l-bias-trim/records/20261228-231800-ce4b8a0.md) ·
+   [Monte Carlo and startup runs](sg13cmos5l-bias-trim/records/20261229-140923-c2f7f02.md).
 
 3. Sub-block netlists and VCO layout inputs (into the git-ignored `sim/build/reuse/`; `--from-clone
    <dir>` reads a local `sg13g2-pll` clone instead of GitHub):
