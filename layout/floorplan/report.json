@@ -1,0 +1,251 @@
+{
+  "sibling": {
+    "repo": "2AMLogic/sg13g2-pll",
+    "commit": "ed38c2847a5e5288d55516b733421a5e5ed4a6c4",
+    "layout_record": "layout/sg13cmos5l-pll/reports/20261225-163316-cc8284e2"
+  },
+  "assumptions": {
+    "spacing_um": 20.0,
+    "margin_um": 20.0,
+    "sd_pitch_um": 0.38,
+    "device_edge_um": 0.6,
+    "decap_domains": 3,
+    "divider_allowance": 0.1,
+    "array_overhead": 2.0
+  },
+  "blocks": {
+    "pfd": {
+      "gds_sha256": "30588e30497221d5211eec168e71a1e326a821c65e4cb43b18aab622729f16a7",
+      "cell": "pll_pfd",
+      "width_um": 387.14,
+      "height_um": 28.13,
+      "gds_matches_pinned_netlist": true,
+      "devices_pinned": 66,
+      "devices_drawn": 66,
+      "footprint_pinned_um2": 349.8,
+      "footprint_drawn_um2": 349.8
+    },
+    "cp": {
+      "gds_sha256": "80a59b149f4342b455ffb4bdd4b72d93732fef4fa52c4b4a6d1626e88dfc577f",
+      "cell": "pll_cp",
+      "width_um": 705.06,
+      "height_um": 21.63,
+      "gds_matches_pinned_netlist": true,
+      "devices_pinned": 28,
+      "devices_drawn": 28,
+      "footprint_pinned_um2": 1326.7,
+      "footprint_drawn_um2": 1326.7
+    },
+    "loop_filter": {
+      "gds_sha256": "8a3c9e3ee57f2b414133b9a4b0ff7a0cf3a8be889940cfaa3780587565debce3",
+      "cell": "pll_loop_filter",
+      "width_um": 873.0,
+      "height_um": 43.55,
+      "gds_matches_pinned_netlist": true,
+      "devices_pinned": 3,
+      "devices_drawn": 3,
+      "footprint_pinned_um2": 973.4,
+      "footprint_drawn_um2": 973.4
+    },
+    "vco": {
+      "gds_sha256": "72577aed7432919c03b374bedae6c1b6e1a1a5ca90ced00cbec7244d2395dd30",
+      "cell": "pll_vco",
+      "width_um": 545.46,
+      "height_um": 91.55,
+      "gds_matches_pinned_netlist": true,
+      "devices_pinned": 45,
+      "devices_drawn": 45,
+      "footprint_pinned_um2": 708.3,
+      "footprint_drawn_um2": 708.3
+    },
+    "divider_chain": {
+      "gds_sha256": "7a6e5b3e85ba11c7324115fcbb60fec17e3c8803742ce12a896374874b0d0d28",
+      "cell": "pll_divider_chain",
+      "width_um": 2563.86,
+      "height_um": 114.53,
+      "gds_matches_pinned_netlist": false,
+      "devices_pinned": 314,
+      "devices_drawn": 394,
+      "footprint_pinned_um2": 1610.8,
+      "footprint_drawn_um2": 2061.9
+    },
+    "lock_detector": {
+      "gds_sha256": "54bea524f81541c7c3be3fdad14423acf47eb7a0972c07932701c3e691ac2afc",
+      "cell": "pll_lock_detector",
+      "width_um": 1070.87,
+      "height_um": 55.55,
+      "gds_matches_pinned_netlist": true,
+      "devices_pinned": 41,
+      "devices_drawn": 41,
+      "footprint_pinned_um2": 1008.4,
+      "footprint_drawn_um2": 1008.4
+    }
+  },
+  "decap_cell": {
+    "gds_sha256": "068778e4cfe3e6932c50ffb64bb7faf80831ea6bd167a74d7da00720e18f4b72",
+    "cell": "vco_XCDECAP",
+    "width_um": 70.0,
+    "height_um": 70.2
+  },
+  "bias_trim": {
+    "devices": 2896,
+    "arrays_um2": 86079.8,
+    "arrays": [
+      {
+        "model": "nmos",
+        "w_um": 2.0,
+        "l_um": 0.5,
+        "ng": 1,
+        "units": 37,
+        "box_um2": 288.7
+      },
+      {
+        "model": "nmos",
+        "w_um": 2.0,
+        "l_um": 8.0,
+        "ng": 1,
+        "units": 720,
+        "box_um2": 23063.0
+      },
+      {
+        "model": "nmos",
+        "w_um": 4.0,
+        "l_um": 0.5,
+        "ng": 1,
+        "units": 10,
+        "box_um2": 153.2
+      },
+      {
+        "model": "nmos",
+        "w_um": 4.0,
+        "l_um": 1.0,
+        "ng": 1,
+        "units": 720,
+        "box_um2": 9039.4
+      },
+      {
+        "model": "pmos",
+        "w_um": 4.0,
+        "l_um": 0.5,
+        "ng": 1,
+        "units": 14,
+        "box_um2": 203.6
+      },
+      {
+        "model": "pmos",
+        "w_um": 4.0,
+        "l_um": 8.0,
+        "ng": 1,
+        "units": 680,
+        "box_um2": 36478.8
+      },
+      {
+        "model": "pmos",
+        "w_um": 5.0,
+        "l_um": 0.5,
+        "ng": 1,
+        "units": 27,
+        "box_um2": 458.4
+      },
+      {
+        "model": "pmos",
+        "w_um": 8.0,
+        "l_um": 1.0,
+        "ng": 1,
+        "units": 680,
+        "box_um2": 15768.8
+      },
+      {
+        "model": "pmos",
+        "w_um": 10.0,
+        "l_um": 0.5,
+        "ng": 1,
+        "units": 6,
+        "box_um2": 213.6
+      },
+      {
+        "model": "rppd",
+        "w_um": 1.0,
+        "l_um": 72.0,
+        "ng": 1,
+        "units": 2,
+        "box_um2": 412.3
+      }
+    ],
+    "estimate_um2": 172159.6,
+    "sibling_cp_box_over_footprint": 11.495
+  },
+  "outline": {
+    "width_um": 2870.33,
+    "height_um": 336.08,
+    "area_mm2": 0.9647
+  },
+  "split_mm2": {
+    "measured_block_boxes": 0.4672,
+    "estimates": {
+      "bias_trim": 0.1722,
+      "divider_redraw": 0.0294,
+      "decap_extra": 0.0147
+    },
+    "spacing_margin_and_dead_space": 0.2811
+  },
+  "sensitivity_outline_mm2": {
+    "spacing_and_margin_0um": 0.7355,
+    "spacing_and_margin_10um": 0.828,
+    "spacing_and_margin_20um": 0.9647,
+    "spacing_and_margin_40um": 1.2997,
+    "bias_overhead_1.5": 0.9461,
+    "bias_overhead_3": 1.0821,
+    "bias_as_sibling_strip": 1.5747
+  },
+  "placement_um": {
+    "bias_trim": {
+      "x": 1676.33,
+      "y": 20.0,
+      "w": 1174.0,
+      "h": 147.0
+    },
+    "cp": {
+      "x": 585.46,
+      "y": 83.55,
+      "w": 705.06,
+      "h": 21.63
+    },
+    "decap_extra": {
+      "x": 1478.46,
+      "y": 20.0,
+      "w": 172.0,
+      "h": 86.0
+    },
+    "divider_chain": {
+      "x": 20.0,
+      "y": 201.55,
+      "w": 2820.246,
+      "h": 114.53
+    },
+    "lock_detector": {
+      "x": 585.46,
+      "y": 126.0,
+      "w": 1070.87,
+      "h": 55.55
+    },
+    "loop_filter": {
+      "x": 585.46,
+      "y": 20.0,
+      "w": 873.0,
+      "h": 43.55
+    },
+    "pfd": {
+      "x": 20.0,
+      "y": 131.55,
+      "w": 387.14,
+      "h": 28.13
+    },
+    "vco": {
+      "x": 20.0,
+      "y": 20.0,
+      "w": 545.46,
+      "h": 91.55
+    }
+  }
+}

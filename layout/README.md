@@ -2,6 +2,14 @@
 
 Physical verification (DRC/LVS) and its tooling. Where the artifacts land is decided by the flow this repo adopts.
 
+## Floorplan (issue #9)
+
+`floorplan/floorplan.py` places the pinned sub-block layouts and placeholder
+rectangles for what is not drawn, and measures the outline. Nothing is routed,
+and it has had no DRC or LVS. See
+[DR-004](../spec/decision-records/DR-004-area-bound.md) for the numbers, the
+assumptions and the command.
+
 ## DRC smoke (toolchain check, issue #2)
 
 `toolchain.json` pins klayout-tools. The pin was verified on 2026-12-28 by one
