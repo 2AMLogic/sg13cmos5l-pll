@@ -22,6 +22,8 @@ sys.path.insert(0, str(ROOT / "sim"))
 from harness import reuse  # noqa: E402
 
 BLOCKS = ("pfd", "cp", "loop_filter", "vco", "divider_chain", "lock_detector")
+PINNED_NETLISTS = tuple(f"design/sg13cmos5l/netlist/{b}.spice" for b in BLOCKS)
+LOCAL_NETLISTS = ("bias_trim.spice", "pll_top.spice")
 VDD = 3.3
 TSTOP = "10000n"
 # sibling operating point (row7/pll_3v3.cir), ground, supply
@@ -40,9 +42,8 @@ def bench(run):
     lines = [f"* pll_top closed loop, mos_tt 27 C 3.3 V, f_ref {fref:g} Hz, N {n}, band 00, "
              f"trim code {code}", ".param vc0=1.23"]
     lines += [f".include {b}.spice" for b in BLOCKS]
-    lines += [".include bias_trim.spice", ".include pll_top.spice",
-              ".global sub!",
-              "Vsub sub! 0 dc 0"]
+    lines += [f".include {name}" for name in LOCAL_NETLISTS]
+    lines += [".global sub!", "Vsub sub! 0 dc 0"]
     lines += [f"Vdd_{d} vdd_{d} 0 dc {VDD}" for d in ("pfd", "cp", "bias", "vco", "div", "ld")]
     half = 0.5 / fref - 100e-12
     lines += [f"Vref ref 0 pulse(0 {VDD} 0 100p 100p {half:.6e} {1 / fref:.6e})",
@@ -119,14 +120,13 @@ def request(netlist, starts):
 
 def main():
     work = Path(sys.argv[1])
-    pinned = reuse.load_inputs(
-        [f"design/sg13cmos5l/netlist/{b}.spice" for b in BLOCKS])
+    pinned = reuse.load_inputs(PINNED_NETLISTS)
     for name, run in RUNS.items():
         out = work / name
         out.mkdir(parents=True, exist_ok=True)
         for item in pinned:
             (out / Path(item.path).name).write_bytes(item.data)
-        for local in ("bias_trim.spice", "pll_top.spice"):
+        for local in LOCAL_NETLISTS:
             (out / local).write_bytes((ROOT / "design/netlist" / local).read_bytes())
         (out / "tb.sp").write_text(bench(run))
         (out / f"{name}.request.json").write_text(

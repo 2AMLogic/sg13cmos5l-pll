@@ -12,8 +12,8 @@ simulated from the netlists pinned in reuse.lock.json and the bias from
 design/netlist/bias_trim.spice. Both modes also netlist the whole hierarchy from
 the schematics and require every definition to equal the netlist it is simulated
 from, so those netlists cannot stand for other schematics. The local include
-may hold nothing but those definitions. The one tolerated difference is the `mm_ok=1` token, which the
-installed PDK symbols emit and the pinned netlists do not carry.
+may hold nothing but those definitions. Some pinned sibling devices omit the
+`mm_ok=1` emitted by the PDK symbols. Local devices must match in full.
 """
 import argparse
 import os
@@ -51,9 +51,21 @@ def logical_lines(text):
 
 def definitions(text):
     """{name: [cards]} of every .subckt, comments and spacing removed."""
-    return {m[1]: [" ".join(t for t in line.split() if t != "mm_ok=1")
+    return {m[1]: [" ".join(line.split())
                    for line in m[0].split("\n") if line.strip()]
             for m in re.finditer(SUBCKT, logical_lines(text))}
+
+
+def pinned_cards_match(exported, pinned):
+    """The PDK appends mm_ok=1 to devices that omit it in the sibling netlist."""
+    if len(exported) != len(pinned):
+        return False
+    for actual, expected in zip(exported, pinned):
+        if actual.lower().startswith("x") and " mm_ok=" not in expected.lower():
+            actual = actual.removesuffix(" mm_ok=1")
+        if actual != expected:
+            return False
+    return True
 
 
 def check_include(text):
@@ -83,6 +95,7 @@ def klt(args):
         Path.home() / ".local/opt/xschem-3.4.7/share/xschem/xschem_library/devices",
         Path("/usr/share/xschem/xschem_library/devices")) if (d / "ipin.sym").is_file()), None)
     cmd = ["klt", "netlist", str(SCH), "--block", "--relative-paths",
+           "--rcfile", str(SCH.parent / "xschemrc"), "--pdk", "ihp-sg13cmos5l",
            "--symbol-path", str(cache),
            "--symbol-path", str(SCH.parent),
            "--symbol-path", str(Path(pdk_root) / "ihp-sg13cmos5l/libs.tech/xschem"), *args]
@@ -102,21 +115,23 @@ def export():
     top = re.search(r"(?ms)^\.subckt pll_top .*?^\.ends$", full)
     if not top:
         raise NetlistError("no pll_top subcircuit in the export")
-    pinned = {}
-    texts = [i.data.decode() for i in inputs if i.path.endswith(".spice")]
     local = LOCAL.read_text()
     check_include(local)
-    for source in [*texts, local]:
-        for name, cards in definitions(source).items():
-            if pinned.setdefault(name, cards) != cards:
-                raise NetlistError(f"sub-block netlists disagree about {name}")
     built = definitions(full)
     built.pop("pll_top")
-    differing = sorted(n for n in set(built) | set(pinned) if built.get(n) != pinned.get(n))
     missing = [b for b in (*BLOCKS, "bias_trim") if b not in built]
     if missing:
         raise NetlistError(f"blocks absent from the export: {missing}")
-    return HEADER + top[0] + "\n", differing
+    local_defs = definitions(local)
+    seen = set(local_defs)
+    differing = {name for name, cards in local_defs.items() if cards != built.get(name)}
+    for item in inputs:
+        if item.path.endswith(".spice"):
+            for name, cards in definitions(item.data.decode()).items():
+                seen.add(name)
+                if not pinned_cards_match(built.get(name, []), cards):
+                    differing.add(name)
+    return HEADER + top[0] + "\n", sorted(differing | (built.keys() - seen))
 
 
 def main():

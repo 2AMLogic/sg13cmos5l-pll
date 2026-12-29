@@ -8,6 +8,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from sim.harness import reuse
 
@@ -123,6 +124,15 @@ class LocalInclude(unittest.TestCase):
         cards = netlist.definitions(".subckt a x\nR1 x 0 1k\n* note\n+ m=2\n.ends\n")
         self.assertEqual(cards["a"][1], "R1 x 0 1k m=2")
 
+    def test_only_a_pinned_device_can_omit_exported_mm_ok(self):
+        device = "X1 d g s b sg13_hv_nmos w=4u"
+        exported = [device + " mm_ok=1"]
+        self.assertTrue(netlist.pinned_cards_match(exported, [device]))
+        self.assertFalse(netlist.pinned_cards_match([device], exported))
+        self.assertFalse(netlist.pinned_cards_match(exported, [device + " mm_ok=0"]))
+        cards = netlist.definitions(".subckt local d g s b\n" + exported[0] + "\n.ends")
+        self.assertEqual(cards["local"][1], exported[0])
+
 
 def can_netlist():
     if not (shutil.which("klt") and shutil.which("xschem") and os.environ.get("PDK_ROOT")):
@@ -139,6 +149,18 @@ class NetlistStaleness(unittest.TestCase):
 
     def test_committed_netlist_matches_the_schematic(self):
         self.assertEqual(self.check(), 0)
+
+    def test_missing_mismatch_parameter_in_bias_and_decoder_fails(self):
+        lines = netlist.LOCAL.read_text().splitlines()
+        for index, line in enumerate(lines):
+            if line.startswith(("XMNRC ", "XMP ")):
+                lines[index] = line.replace(" mm_ok=1", "")
+        with tempfile.TemporaryDirectory() as tmp:
+            altered = Path(tmp) / "bias_trim.spice"
+            altered.write_text("\n".join(lines) + "\n")
+            with patch.object(netlist, "LOCAL", altered):
+                _, differing = netlist.export()
+        self.assertEqual(differing, ["bias_trim", "bt_inv"])
 
     def test_altered_netlist_fails(self):
         text = (ROOT / "design/netlist/pll_top.spice").read_text()

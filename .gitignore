@@ -11,6 +11,8 @@ sim/build/
 # per-invocation harness scratch workspaces (kept for diagnosis, never evidence)
 sim/*/_build/
 sim/*/_selftest/
+# An interrupted lock collector can leave private staging files here.
+/sim/sg13cmos5l-pll-lock/records/.collect-*/
 # floorplan build scratch
 layout/floorplan/build/
 # synthesis / P&R scratch

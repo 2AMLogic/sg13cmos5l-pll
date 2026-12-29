@@ -8,9 +8,9 @@ contains `bias_trim`, fed by an ideal 10 µA into `IREF`.
 | `testbench/gen.py` | writes the four `klt sim` requests and decks (two operating points, each with a wrong-trim-code control) |
 | `testbench/lock.py` | the lock criterion; verdict `locked`, `not_locked` or `no_verdict` |
 | `testbench/run.sh` | check the netlist, generate, submit to the batch fleet, grade |
-| `testbench/collect.py` | copy one pass into `reports/` and `netlist-snapshots/` |
-| `records/` | results (append-only) |
-| `reports/`, `netlist-snapshots/` | requests, `klt sim` reports, decks, verdicts |
+| `testbench/collect.py` | verify and archive one pass under `records/run-<workdir name>/` |
+| `records/` | append-only records and collected runs |
+| `reports/`, `netlist-snapshots/` | requests, simulator reports, decks and verdicts for RECORD-001 and RECORD-002 |
 
 ```sh
 PDK_ROOT=<pinned tree> sim/sg13cmos5l-pll-lock/testbench/run.sh
@@ -26,6 +26,23 @@ python3 sim/sg13cmos5l-pll-lock/testbench/lock.py \
 Each `run.sh` pass works in a new directory under `sim/build/pll-lock/`, which
 it prints; that is the `<workdir>` to give `collect.py`. A failed batch leaves
 the script with a non-zero status.
+
+To archive a pass, give the collector all its reports together. Each path may
+point to the batch output or to the report of a separately attached job.
+
+```sh
+python3 sim/sg13cmos5l-pll-lock/testbench/collect.py "$workdir" \
+    "trim-code3=$workdir/out/trim-code3/report.json" \
+    "trim-code7-wrong=$workdir/out/trim-code7-wrong/report.json" \
+    "rule-code2=$workdir/out/rule-code2/report.json" \
+    "rule-code7-wrong=$workdir/out/rule-code7-wrong/report.json"
+```
+
+The collector checks each report against the deck, the two local netlists and
+the six sibling netlists pinned in `reuse.lock.json`. The published directory
+contains `reports/` (including `verdicts.json`) and `netlist-snapshots/`. A
+failed collection can be retried with the same work directory. Each work
+directory name identifies one complete record and can be published once.
 
 Reports of RECORD-002 are named after the runs in `gen.py`; its verdicts are in
 `reports/verdicts-20261229.json`.
