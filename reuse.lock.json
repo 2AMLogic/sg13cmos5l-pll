@@ -58,6 +58,246 @@
         {
           "path": "sim/sg13cmos5l-vco-kvco-table/netlist-snapshots/vco.spice",
           "sha256": "2d4433cedb12fd3888a0ba8825651de07097d301c410307c9db1173e2704b68b"
+        },
+        {
+          "path": "design/sg13cmos5l/pfd.sym",
+          "sha256": "4cf589bfd84539b634d05bbcedff9a69dbbe4a8349936edd0105b46e03ca99b5"
+        },
+        {
+          "path": "design/sg13cmos5l/cp.sym",
+          "sha256": "fe6ccbb33ef4967b5f8882ecec99048c84ff7226572cc22bffb3db4509f0a1c2"
+        },
+        {
+          "path": "design/sg13cmos5l/loop_filter.sym",
+          "sha256": "c82dd8a406db89688315560edc41128895bf58af88873bf2d965aea9720c606d"
+        },
+        {
+          "path": "design/sg13cmos5l/vco.sym",
+          "sha256": "48f8ad195d75c555070194eb4366b6ae19f6ede0f19ca681ae50cf1f9f99a601"
+        },
+        {
+          "path": "design/sg13cmos5l/divider_chain.sym",
+          "sha256": "7222e595f6441596e4ac3de034aaac04989ab554730526e3d52bfdd21c9dd58a"
+        },
+        {
+          "path": "design/sg13cmos5l/lock_detector.sym",
+          "sha256": "0a74bc3b9bcea3cfa68582ecc253f1d821ceef630ea876eb39e1d09eea85ce2c"
+        },
+        {
+          "path": "design/sg13cmos5l/and_tg.sch",
+          "sha256": "35dc45a943606100077ef2f2456c2fef6e7e53461e917cd150e9bde311af6465"
+        },
+        {
+          "path": "design/sg13cmos5l/and_tg.sym",
+          "sha256": "5dd349a6329ddcd6fc25b14049aec7a3e82b58ee1ed9b7732869e92fbe0cfd45"
+        },
+        {
+          "path": "design/sg13cmos5l/cp.sch",
+          "sha256": "35bf4696b602435021118682726a2cc799c8e537872080f10d17eeffafa89cac"
+        },
+        {
+          "path": "design/sg13cmos5l/cp_dumpbuf.sch",
+          "sha256": "79d0436bf4df480ba6a1589208d9c1d3e5966c405d095624b3d94ef6e12af934"
+        },
+        {
+          "path": "design/sg13cmos5l/cp_dumpbuf.sym",
+          "sha256": "aaf509b880022e8de4d2c757008753d7057d1698f2f27b6e9d2fb3e82cb60d94"
+        },
+        {
+          "path": "design/sg13cmos5l/cp_leg_n.sch",
+          "sha256": "1ff0958afebbe96e7ac7190aaebf197f530b08638f7a1e87f181f43c0ab0a106"
+        },
+        {
+          "path": "design/sg13cmos5l/cp_leg_n.sym",
+          "sha256": "f305b420f573959f419a2a468d8debf28560601be771be10efd748572cfdee55"
+        },
+        {
+          "path": "design/sg13cmos5l/cp_leg_p.sch",
+          "sha256": "6c2049a2b41872e840415f7386162d1ea361209b74f542ffd8191b088f2bf1ac"
+        },
+        {
+          "path": "design/sg13cmos5l/cp_leg_p.sym",
+          "sha256": "96ed8409b7a1886d4e7c24b7affa361bca90935c17965e2ccba1aa423b3c03d7"
+        },
+        {
+          "path": "design/sg13cmos5l/delaywin_hv.sch",
+          "sha256": "7db30f3031bcf2c53aea3dbce63a86546f50637d903d137ed63361254e4d3fcf"
+        },
+        {
+          "path": "design/sg13cmos5l/delaywin_hv.sym",
+          "sha256": "b62baefae1c92cec78a691320cf8df4904e6edc35e01a3471b19031041df2655"
+        },
+        {
+          "path": "design/sg13cmos5l/dff_dynamic_tg.sch",
+          "sha256": "4a15029b91cda8aad5726ad0fa40741aafe51c5db61d9ce08e24a4833cac004c"
+        },
+        {
+          "path": "design/sg13cmos5l/dff_dynamic_tg.sym",
+          "sha256": "2d47dc2f388f84a099248b5096041744a0dacb01b0de3465ae436fc31640e47a"
+        },
+        {
+          "path": "design/sg13cmos5l/dff_tg_hv.sch",
+          "sha256": "c73daada1dc4367bb163bd10cfdcc3464c33c97a860d816155185003584b0cc6"
+        },
+        {
+          "path": "design/sg13cmos5l/dff_tg_hv.sym",
+          "sha256": "92e43b477537997e2e18b752641e657976c3578aea95c5a4ce60d5a2f2c9cd68"
+        },
+        {
+          "path": "design/sg13cmos5l/dff_tspc.sch",
+          "sha256": "ac2676016a41073339f7193d46c9fa9adcdbd4efcf76095de5ddd3b796a15e48"
+        },
+        {
+          "path": "design/sg13cmos5l/dff_tspc.sym",
+          "sha256": "a09950089413b11bd380f024781bad39f0e59e0265c05430c1c8ce0fccf6b7c5"
+        },
+        {
+          "path": "design/sg13cmos5l/div23_cell.sch",
+          "sha256": "1a42064b6bf67419b97de6e542aaccb0bae1f8577f5743a50112987ff28231f8"
+        },
+        {
+          "path": "design/sg13cmos5l/div23_cell.sym",
+          "sha256": "4d95d7dbfe8c94c64ba38f6a4b430e03acdad4332f3538e32f795eb4973cb1fc"
+        },
+        {
+          "path": "design/sg13cmos5l/div23_cell_fast.sch",
+          "sha256": "7a404f792e14fb082a146e31a6ebfcc5d85a0a3dc6147f43ff57c4436376aa6e"
+        },
+        {
+          "path": "design/sg13cmos5l/div23_cell_fast.sym",
+          "sha256": "900c2d9ba2375ed14b666a0ff70789d81eed8073e896c93e53f8e484fb620e8a"
+        },
+        {
+          "path": "design/sg13cmos5l/div23_cell_first.sch",
+          "sha256": "a35ece09e4cabd52c7d4f6805237fd2fdf868b8276709c9c847ef8a7b5a105ab"
+        },
+        {
+          "path": "design/sg13cmos5l/div23_cell_first.sym",
+          "sha256": "372499de7da55bfc8f86ab6ef246614cf3d91404027a048ad6701e692c716e7f"
+        },
+        {
+          "path": "design/sg13cmos5l/divider_chain.sch",
+          "sha256": "5eb58cc1eac83aea6c25b1bb79a58763a9c71eb3e012aa09fc33bbe5fe29a9e1"
+        },
+        {
+          "path": "design/sg13cmos5l/edgedet.sch",
+          "sha256": "ac11ef1a19332668e7e0f30915e7f4d6d1a3e6666899332abd49f1ac77912f3a"
+        },
+        {
+          "path": "design/sg13cmos5l/edgedet.sym",
+          "sha256": "b87550aa75b3f56f36f3c5d29ba2b5447a1288e34a31657b54cb0d639fd42a53"
+        },
+        {
+          "path": "design/sg13cmos5l/inv2x_hv.sch",
+          "sha256": "0b93e4639c8102105b4a6259f3bd4a47738092c1b72fa220aadb096b5738dd3f"
+        },
+        {
+          "path": "design/sg13cmos5l/inv2x_hv.sym",
+          "sha256": "21815ca13705eb65efccbc81712fe732530eefe0da540f79252039db57d02e1a"
+        },
+        {
+          "path": "design/sg13cmos5l/inv_hv.sch",
+          "sha256": "de71d6fed884437bedfde92a306d5d15636df27a8b4687f592404dfaa399c1bb"
+        },
+        {
+          "path": "design/sg13cmos5l/inv_hv.sym",
+          "sha256": "0d6018a61bab07930911b4c6954f8132d62a13a8f641dbd9175529b768fd49d6"
+        },
+        {
+          "path": "design/sg13cmos5l/lock_detector.sch",
+          "sha256": "476bf4cab834d543d9994923720dce753221cb1468e57d76bd816e95564c34be"
+        },
+        {
+          "path": "design/sg13cmos5l/loop_filter.sch",
+          "sha256": "ffb6f6422498819aeb59e448442b66646af7f84c945849a778a50d3f39bc75c5"
+        },
+        {
+          "path": "design/sg13cmos5l/nand2_hv.sch",
+          "sha256": "370a3745f45bed18991356f95031a53f633b3151215cf33643db4e1969d0b7bd"
+        },
+        {
+          "path": "design/sg13cmos5l/nand2_hv.sym",
+          "sha256": "85435bcdde7116a5aa4da132b71be003e8887a23ce6690c2afbfb6d63fdc8014"
+        },
+        {
+          "path": "design/sg13cmos5l/nand3_hv.sch",
+          "sha256": "54116fd05c0ac3c265363e8f9655b6b72385da2b01e7e57ce45890f89273a04a"
+        },
+        {
+          "path": "design/sg13cmos5l/nand3_hv.sym",
+          "sha256": "3d22373f6b93dd819fb785176cdd14154a5005c3ebab96d43029354da55f06e5"
+        },
+        {
+          "path": "design/sg13cmos5l/nor2_hv.sch",
+          "sha256": "eaf5b137e2a10541cba31725f9237c853b3e08d368236d45dbeae514e0b42c19"
+        },
+        {
+          "path": "design/sg13cmos5l/nor2_hv.sym",
+          "sha256": "335a7c2dc957d38755efea21d4bba74978b4aac76f8366d1a69210d7983b8a0e"
+        },
+        {
+          "path": "design/sg13cmos5l/pfd.sch",
+          "sha256": "dbe8733d677c01fde127d8953d04cbac2e84495a7b4c2094af41c15f29bf8425"
+        },
+        {
+          "path": "design/sg13cmos5l/schmitt_hv.sch",
+          "sha256": "974c3f5900fe5ce88a7cd1e127e21bcf93faf95b0debeff625a4efbce59d6a1a"
+        },
+        {
+          "path": "design/sg13cmos5l/schmitt_hv.sym",
+          "sha256": "62e7cd0c6ad7ba6b2c904e575e8dae5de0eaec7e6aa20833f9e099c4646d1da9"
+        },
+        {
+          "path": "design/sg13cmos5l/srlatch.sch",
+          "sha256": "9c08ce8abf5a2fa19ef3fbbd16d7ecd88a7ab1ab35b9c61a19f1efadc60c906b"
+        },
+        {
+          "path": "design/sg13cmos5l/srlatch.sym",
+          "sha256": "e9b3cc297f833d89264bb8d984b956a359f7ec3a3194213a97f77f17ed900a5f"
+        },
+        {
+          "path": "design/sg13cmos5l/swallow_aoi31.sch",
+          "sha256": "fb5aef0c768c24eecee0252e4ed5d879e7554a140b490ffabc0467f5bd598ce2"
+        },
+        {
+          "path": "design/sg13cmos5l/swallow_aoi31.sym",
+          "sha256": "1f0ac3289100f25e2272a2cc2766d8afe7c6e10cd20bcff18bc25fe141e9b07e"
+        },
+        {
+          "path": "design/sg13cmos5l/tgate_hv.sch",
+          "sha256": "666b91e4c60beda5c943fb0b5514702fada90d36c5c67e85c4f61e2ccf4607a3"
+        },
+        {
+          "path": "design/sg13cmos5l/tgate_hv.sym",
+          "sha256": "76e405b8aa299d978de043a3d5811339c4fdfd6117676410174acd871ab6b7b0"
+        },
+        {
+          "path": "design/sg13cmos5l/vco.sch",
+          "sha256": "8536d84f89ead174da356302d11b682d8b85c56937b62e5c1a7c028f517fffb2"
+        },
+        {
+          "path": "design/sg13cmos5l/vco_bias.sch",
+          "sha256": "a35b5d9da51396c051f97d5cbf2dc97367e7db37fdf616ffb32529efacc30e15"
+        },
+        {
+          "path": "design/sg13cmos5l/vco_bias.sym",
+          "sha256": "7c883acc1ca08af3e2b809fa0cbb787347084a7d904c3bcdfcd2e1cf8d011eb2"
+        },
+        {
+          "path": "design/sg13cmos5l/vco_stage.sch",
+          "sha256": "a4de1313208033847dcc5f008b77b70579577d8e515f07c7bb6cec9ee49f25da"
+        },
+        {
+          "path": "design/sg13cmos5l/vco_stage.sym",
+          "sha256": "eb2c9d1e5e0caf1867f90e41f795b4c58590b69de4870697a1ecacaf5db43ba9"
+        },
+        {
+          "path": "design/sg13cmos5l/xor2_hv.sch",
+          "sha256": "fe3c2bdc7111b40dbd3c729b7193f0cf5b7f13c82b9aab1988df6c6c5bd1673a"
+        },
+        {
+          "path": "design/sg13cmos5l/xor2_hv.sym",
+          "sha256": "aacd51b4ad983de66d48f4b2185c6224adf8928396eb952b9901a78761f9a9f9"
         }
       ]
     }
