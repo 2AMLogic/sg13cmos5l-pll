@@ -8,6 +8,7 @@ Closed-loop lock of `design/pll_top` (schematic), one PVT point.
 | `testbench/lock.py` | the lock criterion; verdict `locked`, `not_locked` or `no_verdict` |
 | `testbench/run.sh` | check the netlist, generate, submit to the batch fleet, grade |
 | `testbench/collect.py` | copy one pass into `reports/` and `netlist-snapshots/` |
+| `testbench/offset_gen.py`, `testbench/offset.py` | static phase offset attribution (issue #31): decks, requests, analysis |
 | `records/` | results (append-only) |
 | `reports/`, `netlist-snapshots/` | requests, `klt sim` reports, decks, verdicts |
 

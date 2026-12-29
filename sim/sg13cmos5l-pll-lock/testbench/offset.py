@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Attribute the static phase offset from `klt sim` reports (issue #31).
 
-    python3 offset.py NAME=REPORT.json[.gz] ... [-o offset.json]
+    python3 offset.py REPORT.json[.gz] ... [-o offset.json]
 
-NAME is a variant of `offset_gen.py`. Over the reference cycles from 3 us to the
+Each report corner is one variant of `offset_gen.py`, named by its process entry. Over the reference cycles from 3 us to the
 end of the 5 us window:
 
     phase = t(FB rise) - t(REF rise), positive when FB is late
@@ -68,12 +68,12 @@ def cycles(edges, up="up", dn="dn"):
     return out
 
 
-def analyse(report):
-    corners = report.get("corners") or []
-    if len(corners) != 1 or corners[0].get("status") != "pass":
-        status = [c.get("status") for c in corners]
-        return {"verdict": "no_verdict", "reason": f"klt status {status}"}
-    meas = {m["name"]: m for m in corners[0]["measurements"]}
+def analyse(corner):
+    if corner.get("status") != "pass":
+        codes = [d.get("code") for d in corner.get("diagnostics") or []]
+        return {"verdict": "no_verdict",
+                "reason": f"klt status {corner.get('status')!r} {codes}"}
+    meas = {m["name"]: m for m in corner["measurements"]}
     edges = {n: m["crossings"].get("times") or [] for n, m in meas.items() if m.get("crossings")}
     if any(m["crossings"].get("truncated") for m in meas.values() if m.get("crossings")):
         return {"verdict": "no_verdict", "reason": "truncated edge series"}
@@ -96,7 +96,7 @@ def analyse(report):
     out["drift_s"] = statistics.fmean(phase[half:]) - statistics.fmean(phase[:half])
     for key in ("w_up", "w_dn", "d_up", "d_dn", "fall_skew"):
         out[f"{key}_s"] = statistics.fmean(r[key] for r in rows)
-    if "t_upx_rise" in edges:  # what the pump saw with the common pulse cancelled
+    if "t_upx_rise" in edges:  # idealised pulses, used by `reset` variants
         for node in ("upx", "dnx"):
             widths = []
             for rise in edges[f"t_{node}_rise"]:
@@ -139,16 +139,16 @@ def summarise(runs):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    parser.add_argument("reports", nargs="+", metavar="NAME=REPORT")
+    parser.add_argument("reports", nargs="+", metavar="REPORT")
     parser.add_argument("-o", "--output", type=Path)
     args = parser.parse_args()
     runs = {}
-    for item in args.reports:
-        name, path = item.split("=", 1)
+    for path in args.reports:
         data = Path(path).read_bytes()
         if path.endswith(".gz"):
             data = gzip.decompress(data)
-        runs[name] = analyse(json.loads(data))
+        for corner in json.loads(data)["corners"]:
+            runs[corner["process"]] = analyse(corner)
     text = json.dumps({"runs": runs, "summary": summarise(runs)}, indent=1) + "\n"
     if args.output:
         args.output.write_text(text)
