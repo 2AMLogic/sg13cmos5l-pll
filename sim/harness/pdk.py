@@ -286,16 +286,18 @@ def find_pdk(sim_dir: Path | None = None) -> Pdk:
             model_lib_rel=model_lib_rel, **extras,
         )
 
-    search_roots = config.get("search_roots") or ()
-    roots = [
-        (root, f"search_root:{root}") for root in (*search_roots, *BUILTIN_SEARCH_ROOTS)
-    ]
-    pdk_root = os.environ.get("PDK_ROOT")
-    if pdk_root:
-        roots.insert(0, (pdk_root, "PDK_ROOT"))
+    def candidate_roots():
+        pdk_root = os.environ.get("PDK_ROOT")
+        if pdk_root:
+            yield pdk_root, "PDK_ROOT"
+        # Read the fallbacks only after PDK_ROOT misses, so a malformed
+        # search_roots value cannot break a lookup that never needs it.
+        fallbacks = list(config.get("search_roots") or ()) + list(BUILTIN_SEARCH_ROOTS)
+        for root in fallbacks:
+            yield root, f"search_root:{root}"
 
     tried: list[str] = []
-    for root, source in roots:
+    for root, source in candidate_roots():
         path = _expand(root) / variant
         tried.append(str(path))
         if _is_valid_variant_dir(path, model_lib_rel):

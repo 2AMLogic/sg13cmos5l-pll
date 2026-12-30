@@ -69,6 +69,22 @@ class PdkDiscovery(unittest.TestCase):
             attempts = str(caught.exception).split("\n\n", 1)[0].splitlines()[1:]
             self.assertEqual(attempts, [f"  {path}" for path, _ in candidates])
 
+    def test_pdk_root_hit_ignores_malformed_search_roots(self):
+        with (
+            tempfile.TemporaryDirectory() as tmp,
+            mock.patch.dict(os.environ, {"PDK_ROOT": tmp}, clear=True),
+        ):
+            base = Path(tmp)
+            (base / "pdk.json").write_text(json.dumps(CONFIG))
+            (base / "pdk.local.json").write_text(json.dumps({"search_roots": True}))
+            path = base / CONFIG["default_variant"]
+            model = path / CONFIG["model_lib"]
+            model.parent.mkdir(parents=True)
+            model.touch()
+
+            pdk = find_pdk(base)
+            self.assertEqual((pdk.path, pdk.source), (path, "PDK_ROOT"))
+
 
 class Sandbox(unittest.TestCase):
     """A fake PDK tree, a fake ngspice and a synthetic lock, all in a tmpdir."""
