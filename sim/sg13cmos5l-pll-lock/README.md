@@ -10,6 +10,7 @@ contains `bias_trim`, fed by an ideal 10 µA into `IREF`.
 | `testbench/run.sh` | check the netlist, generate, submit to the batch fleet, grade |
 | `testbench/collect.py` | verify and archive one pass under `records/run-<workdir name>/` |
 | `testbench/offset_gen.py`, `testbench/offset.py` | static phase offset attribution (issue #31): decks, requests, analysis |
+| `testbench/run-offset.sh` | submit and grade a fresh phase-offset batch attempt |
 | `records/` | append-only records and collected runs |
 | `reports/`, `netlist-snapshots/` | requests, simulator reports, decks and verdicts for RECORD-001 and RECORD-002 |
 

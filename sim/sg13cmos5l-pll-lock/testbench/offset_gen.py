@@ -13,8 +13,8 @@ and design/ have since moved to `bias_trim` (#29) and are not used for either.
 
 All variants share one deck (tb.sp) that defines one `pll_top_<variant>` each. A
 `klt sim` process entry selects a variant through a section of variants.lib,
-which instantiates it and the NMOS bias sources. So the ten 100 ps variants are
-one batch job on one instance; the 50 ps and 25 ps baselines are one job each.
+which instantiates it and the NMOS bias sources. The 100 ps variants share a
+request, and the 50 ps and 25 ps baselines have their own requests.
 """
 import json
 import os
@@ -32,13 +32,18 @@ IUP, IDN, IDN_INJECT = 10.000627e-6, 10.009492e-6, 12.010395e-6
 # scale of IBN and ICN that makes the DN current equal the UP current
 K_MATCH = 0.999107
 K_INJECT = 1.2      # known larger mismatch for the hand calculation
-I_LEAK = 1.45e-12   # net current leaving VCTRL with the pump off
+# Signed currents into VCTRL at VC0. Normal and matched bias give the same
+# pump-off current at the precision of the DC probe.
+I_CP_OFF = 9.3077628991e-13
+I_LF_DC = -2.380248776e-12
+I_VCO_DC = 0.0
 R_LF, C1_LF, C2_LF = 347.64e3, 1.6912e-12, 100.15e-15
 
 VARIANTS = {  # name: substitutions
     "base100": (),
     "mm": ("mm",),
     "leak": ("leak",),
+    "reset_ref": ("buffer",),
     "reset": ("reset",),
     "filter": ("filter",),
     "all4": ("mm", "leak", "reset", "filter"),
@@ -71,24 +76,40 @@ def subckt(text, name):
     return text[start:text.index("\n.ends", start) + 1] + ".ends\n"
 
 
-def cancel_logic():
-    """upx/dnx: UP and DN with their common (reset) pulse cancelled, no delay."""
-    return (f"Bupx upx 0 V=3.3*{step('up')}*(1-{step('dn')})\n"
-            f"Bdnx dnx 0 V=3.3*{step('dn')}*(1-{step('up')})")
+def pump_drive(cancel_overlap):
+    """Unity-gain drive, optionally suppressed while the opposite output is high."""
+    lines = []
+    for node, opposite in (("up", "dn"), ("dn", "up")):
+        drive = f"v({node},VSS)"
+        if cancel_overlap:
+            # The multiplier is exactly 1 below 1.55 V and 0 above 1.75 V.
+            # Preserve the analog edge whenever the opposite output is low.
+            drive += f"*min(1,max(0,(1.75-v({opposite},VSS))/0.20))"
+        lines.append(f"B{node}x {node}x VSS V={drive}")
+    return "\n".join(lines)
+
+
+def leakage_compensation(subs):
+    """Cancel the pump-off DC currents of the branches still on VCTRL."""
+    pump = 0.0 if "ipump" in subs else I_CP_OFF
+    filter_dc = 0.0 if "filter" in subs else I_LF_DC
+    return -(pump + filter_dc + I_VCO_DC)
 
 
 def top_variant(top, name, subs):
-    """pll_top_<name>. upx/dnx exist in every variant (they load nothing); only
-    `reset` connects them to the pump."""
+    """The buffered reference and reset decks drive the same pump from upx/dnx."""
     body = subckt(top, "pll_top")
     body = once(body, ".subckt pll_top ", f".subckt pll_top_{name} ")
-    body = once(body, "\nXCP up dn ", f"\n{cancel_logic()}\nXCP up dn ")
+    reset = "reset" in subs
+    body = once(body, "\nXCP up dn ", f"\n{pump_drive(reset)}\nXCP up dn ")
     if "leak" in subs:
-        body = once(body, "\nXCP ", f"\nIleak 0 vctrl dc {I_LEAK:.4e}\nXCP ")
+        compensation = leakage_compensation(subs)
+        if compensation:
+            body = once(body, "\nXCP ", f"\nIleak VSS vctrl dc {compensation:.10e}\nXCP ")
     if "filter" in subs:
         body = once(body, "\nXLF vctrl VSS loop_filter\n",
                     "\nXLF vctrl VSS loop_filter_ideal\n")
-    up, dn = ("upx", "dnx") if "reset" in subs else ("up", "dn")
+    up, dn = ("upx", "dnx") if reset or "buffer" in subs else ("up", "dn")
     if "skew" in subs:
         body = once(body, "VDD_CP VSS cp\n", "VDD_CP VSS cp_skew\n")
     if "ipump" in subs:
@@ -176,13 +197,14 @@ def dc_deck(netlists):
     pump("dn", 0, 3.3)
     pump("off", 0, 0)
     pump("match", 0, 3.3, K_MATCH)
+    pump("matchoff", 0, 0, K_MATCH)
     pump("inj", 0, 3.3, K_INJECT)
     lines += [f"Vf f 0 {VC0} ac 1", "Xf f 0 loop_filter",
               f"Vg g 0 {VC0} ac 1", "R1 g nz " + f"{R_LF:.6e}", f"C1 nz 0 {C1_LF:.6e}",
               f"C2 g 0 {C2_LF:.6e}",
               f"Vv v 0 {VC0}", "Vdv vv 0 3.3", "Xv v 0 0 clk vv 0 vco",
               ".control", "set numdgt=10", "op",
-              "print i(voup) i(vodn) i(vooff) i(vomatch) i(voinj)",
+              "print i(voup) i(vodn) i(vooff) i(vomatch) i(vomatchoff) i(voinj)",
               "print i(vf) i(vv)"]
     for freq in ("1meg", "9.375meg", "100meg"):
         lines += [f"ac lin 1 {freq} {freq}",

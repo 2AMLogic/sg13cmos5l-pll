@@ -33,6 +33,22 @@ The filter as drawn has more susceptance than the ideal R and C at high
 frequency. A likely source is the `rppd` resistor's capacitance to substrate;
 that was not isolated.
 
+### Leakage in the generated controls
+
+The `leak` run adds 1.449 pA into VCTRL to cancel the net DC drain. In
+`all4`, the ideal filter removes the 2.38 pA drain, so the correction instead
+draws 0.931 pA to cancel the pump's off current with matched bias. In
+`allideal`, the transistor pump drives its own clamp, the ideal pump gives
+zero current with both inputs low, and the ideal filter has zero DC current.
+That control needs no leakage source.
+
+An ngspice 47 operating point of the generated circuits checked these signs
+and magnitudes. VCTRL was clamped to 1.19 V, UP and DN were held at 0 V with the
+PFD, divider and lock detector disconnected, and the VCO kept its nominal
+band and supply. The clamp read −1.449 pA in `base100`, +0.00064 pA in `leak`,
+−0.000028 pA in `all4`, and 0 pA in `allideal`. The correction is for the
+DC operating point at 1.19 V.
+
 ## Hand estimates, not yet checked by a transient run
 
 Sign: positive phase means `FB` is late. Estimate
@@ -58,15 +74,27 @@ and the proposed fix.
 ## To finish
 
 ```sh
-export PDK_ROOT=<pinned tree>
-W=$PWD/sim/build/pll-offset
-python3 sim/tools/fetch-reuse.py
-python3 sim/sg13cmos5l-pll-lock/testbench/offset_gen.py $W
-klt sim --batch-set $W/offset-grid100.request.json $W/offset-step50.request.json \
-    $W/offset-step25.request.json -o $W/out --max-workers 10 \
-    --wait-for-capacity 600 --capacity-retries 5
-python3 sim/sg13cmos5l-pll-lock/testbench/offset.py $W/out/offset-*/report.json -o $W/offset.json
+export PDK_ROOT=/path/to/pinned/IHP-Open-PDK
+sim/sg13cmos5l-pll-lock/testbench/run-offset.sh
 ```
+
+Each invocation creates a fresh directory under `sim/build/pll-offset/`.
+It retains the fleet result in `batch-set.json` and grades the reports from
+that attempt into `offset.json`. The command exits nonzero on fleet failure
+or missing reports or process rows and records report errors alongside any
+partial analysis.
+
+Phase statistics use all REF–FB pairs in the analysis window. The pulse
+coverage count is `pulse_cycles`. Pulse widths, delays and `pulse_phase_s`
+use the subset with both detector pulses and require at least ten such cycles.
+
+The reset share is `reset_ref` minus `reset`. Both decks drive the pump from
+ideal unity-gain buffers with the same detector loading. The `reset` deck
+suppresses each output while the opposite detector output is high. Either
+buffer passes the analog edge through when the opposite output is low. The
+summary reports the shift from direct drive to buffered drive separately.
+The combined `all4` shift also uses `reset_ref` for comparison, and
+`residual_after_all4_s` is the phase still measured in the `all4` run.
 
 The only kept smoke run is `base100` for 30 ns. No variant has run its full
 5 µs, so lock, run time and the analysis on real reports are unproven.
