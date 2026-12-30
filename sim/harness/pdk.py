@@ -286,25 +286,21 @@ def find_pdk(sim_dir: Path | None = None) -> Pdk:
             model_lib_rel=model_lib_rel, **extras,
         )
 
-    tried: list[str] = []
-
+    search_roots = config.get("search_roots") or ()
+    roots = [
+        (root, f"search_root:{root}") for root in (*search_roots, *BUILTIN_SEARCH_ROOTS)
+    ]
     pdk_root = os.environ.get("PDK_ROOT")
     if pdk_root:
-        path = _expand(pdk_root) / variant
-        tried.append(str(path))
-        if _is_valid_variant_dir(path, model_lib_rel):
-            return Pdk(
-                name=name, path=path, variant=variant, source="PDK_ROOT",
-                model_lib_rel=model_lib_rel, **extras,
-            )
+        roots.insert(0, (pdk_root, "PDK_ROOT"))
 
-    roots = list(config.get("search_roots") or ()) + list(BUILTIN_SEARCH_ROOTS)
-    for root in roots:
+    tried: list[str] = []
+    for root, source in roots:
         path = _expand(root) / variant
         tried.append(str(path))
         if _is_valid_variant_dir(path, model_lib_rel):
             return Pdk(
-                name=name, path=path, variant=variant, source=f"search_root:{root}",
+                name=name, path=path, variant=variant, source=source,
                 model_lib_rel=model_lib_rel, **extras,
             )
 
