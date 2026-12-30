@@ -48,7 +48,7 @@ VARIANTS = {  # name: substitutions
     "filter": ("filter",),
     "all4": ("mm", "leak", "reset", "filter"),
     "inject": ("inject",),
-    "skew": ("skew",),
+    "skew": ("buffer", "skew"),
     "ipump": ("ipump",),
     "allideal": ("ipump", "leak", "reset", "filter"),
 }
@@ -97,7 +97,11 @@ def leakage_compensation(subs):
 
 
 def top_variant(top, name, subs):
-    """The buffered reference and reset decks drive the same pump from upx/dnx."""
+    """The buffered reference, reset and skew decks drive the pump from upx/dnx.
+
+    The ideal filter keeps the drawn filter's DC drain unless leakage is also
+    removed, so that `filter` alone changes only the AC response.
+    """
     body = subckt(top, "pll_top")
     body = once(body, ".subckt pll_top ", f".subckt pll_top_{name} ")
     reset = "reset" in subs
@@ -109,6 +113,8 @@ def top_variant(top, name, subs):
     if "filter" in subs:
         body = once(body, "\nXLF vctrl VSS loop_filter\n",
                     "\nXLF vctrl VSS loop_filter_ideal\n")
+        if "leak" not in subs:
+            body = once(body, "\nXCP ", f"\nIlfdc vctrl VSS dc {-I_LF_DC:.10e}\nXCP ")
     up, dn = ("upx", "dnx") if reset or "buffer" in subs else ("up", "dn")
     if "skew" in subs:
         body = once(body, "VDD_CP VSS cp\n", "VDD_CP VSS cp_skew\n")

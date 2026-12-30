@@ -15,8 +15,11 @@ On cycles with both detector pulses, the exact identity is
     phase = (w_UP - w_DN) - (d_DN - d_UP) + (fall_DN - fall_UP)
 
 where w is pulse width and d is the delay from REF or FB to the corresponding
-detector output. Cause shares use base100 minus the variant, except reset,
-which uses its matched buffered reference reset_ref. The hand calculation for
+detector output. A static share or hand comparison needs both of its runs to be
+`settled`: locked, with the mean phase of each third of the window within
+40 ps of the others. Cause shares use base100 minus the variant, except reset
+and skew, which use their matched buffered reference reset_ref. `filter` is the
+AC response alone: both sides have the same DC drain. The hand calculation for
 `inject` is
 
     shift = (I_DN(inject) - I_DN(base)) / I_UP * w_DN
@@ -37,8 +40,12 @@ FREF = 9.375e6  # the operating point of RECORD-001
 SINCE, TSTOP = 3e-6, 5e-6
 WINDOW_END = TSTOP - 0.6 / FREF
 MIN_CYCLES = 10
+# Largest spread of the block means of a settled window: just inside the hand
+# calculation's pass band (25 % of about 165 ps).
+SETTLE_BLOCKS, SETTLE_TOL_S = 3, 40e-12
 CAUSES = {"mm": "charge-pump up/down DC mismatch", "leak": "leakage",
-          "reset": "detector reset delay", "filter": "loop-filter loss"}
+          "reset": "detector reset delay",
+          "filter": "loop-filter AC response"}
 HAND_TOL = 0.25
 
 
@@ -90,6 +97,11 @@ def analyse(corner):
     out["phase_frac"] = out["phase_s"] * FREF
     half = len(phase) // 2
     out["drift_s"] = statistics.fmean(phase[half:]) - statistics.fmean(phase[:half])
+    n = len(phase)
+    blocks = [statistics.fmean(phase[i * n // SETTLE_BLOCKS:(i + 1) * n // SETTLE_BLOCKS])
+              for i in range(SETTLE_BLOCKS)]
+    out["phase_block_span_s"] = max(blocks) - min(blocks)
+    out["settled"] = out["phase_block_span_s"] <= SETTLE_TOL_S
     missing = {f"t_{node}_{e}" for node in ("up", "dn") for e in ("rise", "fall")} - edges.keys()
     rows = list(detector_rows(pairs, edges)) if not missing else []
     out["pulse_cycles"] = len(rows)
@@ -110,8 +122,11 @@ def analyse(corner):
 
 
 def summarise(runs):
-    phase = {n: r["phase_s"] for n, r in runs.items() if "phase_s" in r}
+    phase = {n: r["phase_s"] for n, r in runs.items() if r.get("settled")}
     out = {}
+    unsettled = sorted(n for n, r in runs.items() if "phase_s" in r and not r.get("settled"))
+    if unsettled:
+        out["unsettled"] = unsettled  # raw statistics stay in runs; no share or agreement
     if "base100" not in phase:
         return out
     base = phase["base100"]
@@ -120,7 +135,7 @@ def summarise(runs):
     if steps:
         out["timestep_shift_s"] = {n: base - v for n, v in steps.items()}
         out["timestep_error_s"] = max(abs(base - v) for v in steps.values())
-    buffered = {"reset", "all4", "allideal"}
+    buffered = {"reset", "skew", "all4", "allideal"}
     shares = {}
     for name in (*CAUSES, "skew", "ipump", "all4", "allideal"):
         reference = "reset_ref" if name in buffered else "base100"

@@ -35,12 +35,21 @@ that was not isolated.
 
 ### Leakage in the generated controls
 
+The `filter` run draws 2.380 pA from VCTRL alongside the ideal R and C, the
+drawn filter's DC drain at 1.19 V, so its net current is that of `base100` and
+its share is the AC response alone. That AC effect includes the drawn filter's
+extra susceptance in the table above, a change in reactive loading as well as
+in loss. Leakage is counted only by `leak`.
+
 The `leak` run adds 1.449 pA into VCTRL to cancel the net DC drain. In
 `all4`, the ideal filter removes the 2.38 pA drain, so the correction instead
 draws 0.931 pA to cancel the pump's off current with matched bias. In
 `allideal`, the transistor pump drives its own clamp, the ideal pump gives
 zero current with both inputs low, and the ideal filter has zero DC current.
 That control needs no leakage source.
+
+An ngspice 47 operating point with the same clamp, later, read −1.449 pA in
+both `base100` and `filter`.
 
 An ngspice 47 operating point of the generated circuits checked these signs
 and magnitudes. VCTRL was clamped to 1.19 V, UP and DN were held at 0 V with the
@@ -93,6 +102,21 @@ ideal unity-gain buffers with the same detector loading. The `reset` deck
 suppresses each output while the opposite detector output is high. Either
 buffer passes the analog edge through when the opposite output is low. The
 summary reports the shift from direct drive to buffered drive separately.
+
+The skew share is also `reset_ref` minus `skew`. Both decks buffer `UP`/`DN`,
+so the detector sees the same load; they differ only in the pump cell. It
+measures replacing the pump's two input inverters with zero-delay inversion,
+which removes their edge shape as well as their delay skew.
+
+A run is `settled` when it is locked and the mean REF–FB phase of each third of
+the window is within 40 ps of the others (`phase_block_span_s`). Only settled
+runs enter the baseline, time-step, share and hand-calculation results; the
+others are listed in `unsettled` with their raw statistics. The 40 ps limit is
+a choice made to sit inside the hand calculation's pass band, and a share
+smaller than that is not resolved. It is strict: the same statistic on the
+reports behind RECORD-001 and RECORD-002 (other decks) often exceeds it, so
+some runs may need a longer transient.
+
 The combined `all4` shift also uses `reset_ref` for comparison, and
 `residual_after_all4_s` is the phase still measured in the `all4` run.
 

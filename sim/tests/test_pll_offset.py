@@ -59,6 +59,28 @@ class Attribution(unittest.TestCase):
             self.assertEqual(base[key], leak[key])
         self.assertEqual(offset.summarise({"base100": base, "leak": leak})["share_s"]["leak"], 0)
 
+    def test_unsettled_window_gets_no_share_or_agreement(self):
+        base = offset.analyse(corner(2e-9))
+        data = corner(2e-9)
+        meas = {m["name"]: m for m in data["measurements"]}
+        ref = meas["t_ref"]["crossings"]["times"]
+        meas["t_fb"]["crossings"]["times"] = [
+            r + max(-2e-9, min(2e-9, -2e-9 + 4e-9 * (r - 3e-6) / 1.5e-6)) for r in ref]
+        ramp = offset.analyse(data)
+        self.assertEqual(ramp["verdict"], "locked")
+        self.assertGreater(ramp["drift_s"], 2e-9)  # raw statistics are kept
+        self.assertFalse(ramp["settled"])
+        self.assertTrue(base["settled"])
+        for name in ("mm", "inject"):
+            with self.subTest(name=name):
+                out = offset.summarise({"base100": base, name: ramp})
+                self.assertEqual(out["unsettled"], [name])
+                self.assertNotIn(name, out["share_s"])
+                self.assertNotIn("hand", out)
+        out = offset.summarise({"base100": ramp, "mm": base})
+        self.assertNotIn("baseline_s", out)
+        self.assertNotIn("share_s", out)
+
     def test_truncated_pulses_keep_phase_and_disable_hand_comparison(self):
         data = corner(2e-9)
         for m in data["measurements"]:
@@ -167,6 +189,24 @@ quit
         self.assertEqual({k.strip(): float(v.split()[0]) for k, v in results.items()},
                          {"up_nonoverlap": 0.0, "dn_nonoverlap": 0.0,
                           "up_overlap": 0.0, "dn_overlap": 0.0})
+
+    def test_filter_control_keeps_the_drawn_dc_drain(self):
+        top = "\n" + (offset_gen.SNAPSHOTS / "lock.pll_top.spice").read_text()
+        deck = offset_gen.top_variant(top, "test", offset_gen.VARIANTS["filter"])
+        cards = [line for line in deck.splitlines() if line.startswith("Ilfdc vctrl VSS dc ")]
+        self.assertEqual(len(cards), 1)
+        self.assertAlmostEqual(float(cards[0].split()[-1]), -offset_gen.I_LF_DC, delta=1e-20)
+        for name in ("base100", "leak", "all4", "allideal"):
+            self.assertNotIn("Ilfdc", offset_gen.top_variant(top, name, offset_gen.VARIANTS[name]))
+
+    def test_skew_deck_differs_from_its_reference_only_in_the_pump_cell(self):
+        top = "\n" + (offset_gen.SNAPSHOTS / "lock.pll_top.spice").read_text()
+        reference = offset_gen.top_variant(top, "test", offset_gen.VARIANTS["reset_ref"])
+        skew = offset_gen.top_variant(top, "test", offset_gen.VARIANTS["skew"])
+        self.assertEqual(skew.replace(" cp_skew\n", " cp\n"), reference)
+        runs = {n: offset.analyse(corner(p)) for n, p in
+                (("base100", 2e-9), ("reset_ref", 1.7e-9), ("skew", 1.6e-9))}
+        self.assertAlmostEqual(offset.summarise(runs)["share_s"]["skew"], 0.1e-9, delta=1e-13)
 
     def test_reset_decks_differ_only_in_overlap_suppression(self):
         top = "\n" + (offset_gen.SNAPSHOTS / "lock.pll_top.spice").read_text()
