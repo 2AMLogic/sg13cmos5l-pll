@@ -502,16 +502,13 @@ def _tuple_coverage(tuples: set, expected: set) -> dict:
     ``absent_samples`` is the first COVERAGE_SAMPLE_LIMIT absent tuples in
     sorted order; ``absent`` is the exact total.
     """
-    absent = sorted(expected - tuples)
+    absent = expected - tuples
     return {
         "complete": not absent,
         "expected": len(expected),
         "observed": len(tuples & expected),
         "absent": len(absent),
-        "absent_samples": [
-            {"corner": c, "temp_c": t, "vdd": v}
-            for c, t, v in absent[:COVERAGE_SAMPLE_LIMIT]
-        ],
+        "absent_samples": _key_samples(absent),
     }
 
 
@@ -609,9 +606,17 @@ def matrix_conformance(tb: Testbench, points) -> dict:
     used; this returns what is missing so the caller can insist on a written
     justification instead of quietly recording a thinner run.
     """
-    temps = {round(p.temp_c, 6) for p in points}
-    supplies = {round(p.vdd, 6) for p in points}
-    process = {p.corner.name for p in points}
+    tuples = set()
+    process = set()
+    temps = set()
+    supplies = set()
+    for point in points:
+        key = _point_key(point)
+        tuples.add(key)
+        corner, temp, vdd = key
+        process.add(corner)
+        temps.add(temp)
+        supplies.add(vdd)
 
     required_temps = {round(t, 6) for t in DEFAULT_TEMPERATURES_C}
     nominal = tb.nominal_supply_v
@@ -639,7 +644,6 @@ def matrix_conformance(tb: Testbench, points) -> dict:
     # Tuple coverage: every observed process must appear at every required
     # temperature/supply, and the observed axes must form a full Cartesian
     # product (holes involving extra temperatures/supplies count too).
-    tuples = {(p.corner.name, round(p.temp_c, 6), round(p.vdd, 6)) for p in points}
     expected = {
         (c, t, v)
         for c in process
