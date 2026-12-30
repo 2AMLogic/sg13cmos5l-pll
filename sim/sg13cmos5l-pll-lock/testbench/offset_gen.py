@@ -7,6 +7,10 @@ Writes three `klt sim` requests and the DC probe deck <workdir>/dc.sp. Every
 variant is the lock bench of `gen.py` with one (or a named set of) substitution
 made in generated copies; nothing in the pinned cells or design/ is edited.
 
+The circuit is the one of RECORD-001 (ideal bias sources), where the offset was
+found: its deck and `pll_top` netlist are read from netlist-snapshots/. gen.py
+and design/ have since moved to `bias_trim` (#29) and are not used for either.
+
 All variants share one deck (tb.sp) that defines one `pll_top_<variant>` each. A
 `klt sim` process entry selects a variant through a section of variants.lib,
 which instantiates it and the NMOS bias sources. So the ten 100 ps variants are
@@ -20,10 +24,11 @@ from pathlib import Path
 import gen
 from harness import reuse
 
+SNAPSHOTS = Path(__file__).resolve().parents[1] / "netlist-snapshots"
 VC0 = 1.19          # the locked control voltage of RECORD-001
 TSTOP_NS = 5000
-# DC values at VOUT = 1.19 V from the probe (dc.sp); offset.py re-checks them
-IUP = 10.000627e-6
+# DC currents at VOUT = 1.19 V from the probe (dc.sp, reports/offset-dc.log), A
+IUP, IDN, IDN_INJECT = 10.000627e-6, 10.009492e-6, 12.010395e-6
 # scale of IBN and ICN that makes the DN current equal the UP current
 K_MATCH = 0.999107
 K_INJECT = 1.2      # known larger mismatch for the hand calculation
@@ -110,8 +115,8 @@ def extra_cells(cp):
 
 
 def bench(cp, top):
-    """gen.py's deck without the pll_top instance and the NMOS bias sources."""
-    text = gen.bench(False)
+    """The RECORD-001 deck without the pll_top instance and the NMOS bias sources."""
+    text = (SNAPSHOTS / "lock.tb.spice").read_text()
     start = text.index("Irefbn ")
     instance = text[start:text.index("* initial conditions")]
     text = text.replace(instance, "")
@@ -191,7 +196,7 @@ def main():
     work.mkdir(parents=True, exist_ok=True)
     pinned = {Path(i.path).name: i.data.decode() for i in reuse.load_inputs(
         [f"design/sg13cmos5l/netlist/{b}.spice" for b in gen.BLOCKS])}
-    top = (gen.ROOT / "design/netlist/pll_top.spice").read_text()
+    top = (SNAPSHOTS / "lock.pll_top.spice").read_text()
     tb, cells, instance = bench(pinned["cp.spice"], "\n" + top)
     files = {**pinned, "variants.spice": cells, "variants.lib": library(instance),
              "tb.sp": tb}
@@ -218,5 +223,4 @@ def main():
 
 
 if __name__ == "__main__":
-    sys.path.insert(0, str(gen.ROOT / "sim"))
     main()

@@ -1,0 +1,325 @@
+Warning: redefinition of .subckt inv_hv, ignored
+Warning: redefinition of .subckt inv2x_hv, ignored
+Warning: redefinition of .subckt inv_hv, ignored
+Warning: redefinition of .subckt nand2_hv, ignored
+Warning: redefinition of .subckt nand2_hv, ignored
+Warning: redefinition of .subckt inv_hv, ignored
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+
+Note: No compatibility mode selected!
+
+
+Circuit: * 30 ns smoke run of the base100 variant: the first up and dn pulses (record-003)
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+OSDI(debug) n.xpll.xld.xrpu.nr1: WARNING: V(i2,c) voltage is greater than specified by vmax
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+ibn                                   0.768005
+icn                                    1.15736
+xpll.xpfd.xed_up.d1                        3.3
+ref                                          0
+vdd_pfd                                    3.3
+xpll.xpfd.xed_up.d2                3.54847e-09
+xpll.xpfd.xed_up.d3                        3.3
+xpll.xpfd.xed_up.d4                3.54847e-09
+xpll.xpfd.xed_up.xd5                       3.3
+xpll.xpfd.xed_up.ntmp                      3.3
+xpll.xpfd.xed_up.xn1.mid1          8.43532e-11
+xpll.xpfd.set_up                   3.54847e-09
+xpll.xpfd.xed_dn.d1                        3.3
+xpll.fb                            3.54847e-09
+xpll.xpfd.xed_dn.d2                3.54847e-09
+xpll.xpfd.xed_dn.d3                        3.3
+xpll.xpfd.xed_dn.d4                3.54847e-09
+xpll.xpfd.xed_dn.xd5                       3.3
+xpll.xpfd.xed_dn.ntmp                      3.3
+xpll.xpfd.xed_dn.xn1.mid1          8.43533e-11
+xpll.xpfd.set_dn                   3.54847e-09
+xpll.xpfd.xlu.sb                           3.3
+xpll.xpfd.xlu.rb                           3.3
+xpll.xpfd.reset                    2.16258e-09
+xpll.up                                      0
+xpll.xpfd.net1                             3.3
+xpll.xpfd.xlu.xnq.mid1                       0
+xpll.xpfd.xlu.xnqb.mid1                2.61402
+xpll.xpfd.xld.sb                           3.3
+xpll.xpfd.xld.rb                           3.3
+xpll.dn                                      0
+xpll.xpfd.net2                             3.3
+xpll.xpfd.xld.xnq.mid1                       0
+xpll.xpfd.xld.xnqb.mid1                2.61402
+xpll.xpfd.reset_raw                        3.3
+xpll.xpfd.xnr.mid1                   0.0191406
+xpll.xpfd.reset_d1                 3.54847e-09
+xpll.xpfd.reset_d2                         3.3
+xpll.upx                           1.53877e-14
+xpll.dnx                           1.53877e-14
+xpll.xcp.upb                               3.3
+vdd_cp                                     3.3
+xpll.xcp.dnb                               3.3
+xpll.xcp.xlegp.tail                    2.97695
+ibp                                     2.5122
+xpll.xcp.xlegp.sw                      1.29377
+icp                                    2.04467
+xpll.vctrl                                1.19
+xpll.xcp.vdump                         1.19207
+xpll.xcp.xlegn.tail                   0.311734
+xpll.xcp.xlegn.sw                      1.19023
+xpll.xcp.xbuf.nsrc                    0.262548
+xpll.xcp.xbuf.nda                      2.57927
+xpll.xcp.xbuf.psrc                     1.94558
+xpll.xcp.xbuf.pda                     0.624084
+xpll.xcp.nxp                           2.97823
+xpll.xcp.nxn                          0.307813
+sub!                                         0
+xpll.xlf.nz                               1.19
+xpll.xlf.xr1.dt                              0
+xpll.xvco.xbias.vb1                   0.689477
+vdd_vco                                    3.3
+xpll.xvco.xbias.vb2                    2.87751
+xpll.xvco.xbias.n2s                    1.32875
+xpll.xvco.xbias.xrs.dt                       0
+xpll.xvco.xbias.xrstart.dt                   0
+xpll.xvco.xbias.vfix                   2.98356
+xpll.xvco.xbias.vfixmid                1.34476
+xpll.xvco.vbp                          1.81623
+xpll.xvco.xbias.dega                    1.3722
+xpll.xvco.xbias.xrdega.dt                    0
+xpll.xvco.xbias.degb                  0.242355
+xpll.xvco.xbias.xrdegb0.dt                   0
+b0                                           0
+xpll.xvco.xbias.nb0                0.000870043
+xpll.xvco.xbias.xrdegb1.dt                   0
+b1                                           0
+xpll.xvco.xbias.nb1                0.000442702
+xpll.xvco.xbias.xrdegb2.dt                   0
+xpll.xvco.vbn                          1.30735
+xpll.xvco.xs1.nh                       1.73384
+xpll.xvco.ring1                            0.5
+xpll.xvco.ring5                    1.21636e-08
+xpll.xvco.xs1.nt                   7.24918e-08
+xpll.xvco.xs2.nh                       3.20357
+xpll.xvco.ring2                        3.15409
+xpll.xvco.xs2.nt                     0.0789234
+xpll.xvco.xs3.nh                           3.3
+xpll.xvco.ring3                    3.17607e-07
+xpll.xvco.xs3.nt                   2.25881e-07
+xpll.xvco.xs4.nh                       3.29905
+xpll.xvco.ring4                        3.29858
+xpll.xvco.xs4.nt                   0.000768668
+xpll.xvco.xs5.nh                           3.3
+xpll.xvco.xs5.nt                   8.69579e-09
+xpll.xvco.bufmid                       3.29988
+clk                                2.16291e-09
+xpll.xdiv.xd0.dq                           3.3
+xpll.xdiv.ck1                      6.92418e-09
+xpll.xdiv.xd0.xsw.pu                       3.3
+vdd_div                                    3.3
+xpll.xdiv.mod0                     3.54847e-09
+p0                                           0
+xpll.xdiv.net1                             3.3
+xpll.xdiv.xd0.xsw.n1                 0.0191406
+xpll.xdiv.xd0.xsw.n2               1.05425e-11
+xpll.xdiv.xd0.xdffq.mp                  0.9871
+xpll.xdiv.xd0.xdffq.m                        0
+xpll.xdiv.xd0.xdffq.s                        0
+xpll.xdiv.xd0.xdffq.sn                       0
+xpll.xdiv.xd0.xdffq.qb                     3.3
+xpll.xdiv.xd0.xdffq.qn               0.0191406
+xpll.xdiv.xd0.pb                           3.3
+xpll.xdiv.xd0.dmodout              3.02094e-09
+xpll.xdiv.xd0.xdffm.ckb                    3.3
+xpll.xdiv.xd0.xdffm.m                        0
+xpll.xdiv.xd0.xdffm.mb                     3.3
+xpll.xdiv.xd0.xdffm.s                        0
+xpll.xdiv.xd1.dq                           3.3
+xpll.xdiv.ck2                      3.54847e-09
+xpll.xdiv.xd1.xsw.pu                       3.3
+xpll.xdiv.mod1                     3.54847e-09
+p1                                           0
+xpll.xdiv.xd1.xsw.n1                 0.0198605
+xpll.xdiv.xd1.xsw.n2                0.00353253
+xpll.xdiv.xd1.xdffq.mp                  0.9871
+xpll.xdiv.xd1.xdffq.m                        0
+xpll.xdiv.xd1.xdffq.s                        0
+xpll.xdiv.xd1.xdffq.sn                       0
+xpll.xdiv.xd1.xdffq.qb                     3.3
+xpll.xdiv.xd1.xdffq.qn               0.0191406
+xpll.xdiv.xd1.nm                           3.3
+xpll.xdiv.xd1.xn2.mid1               0.0191406
+xpll.xdiv.xd1.dmodout              3.54847e-09
+xpll.xdiv.xd1.xdffm.mp                 2.66542
+xpll.xdiv.xd1.xdffm.m                        0
+xpll.xdiv.xd1.xdffm.s                        0
+xpll.xdiv.xd1.xdffm.sn                       0
+xpll.xdiv.xd1.xdffm.qb                     3.3
+xpll.xdiv.xd1.xdffm.qn               0.0191406
+xpll.xdiv.xd2.dq                           3.3
+xpll.xdiv.ck3                      3.54847e-09
+xpll.xdiv.xd2.xsw.pu                       3.3
+xpll.xdiv.mod2                     3.54847e-09
+p2                                           0
+xpll.xdiv.xd2.xsw.n1                 0.0198605
+xpll.xdiv.xd2.xsw.n2                0.00353253
+xpll.xdiv.xd2.xdffq.mp                  0.9871
+xpll.xdiv.xd2.xdffq.m                        0
+xpll.xdiv.xd2.xdffq.s                        0
+xpll.xdiv.xd2.xdffq.sn                       0
+xpll.xdiv.xd2.xdffq.qb                     3.3
+xpll.xdiv.xd2.xdffq.qn               0.0191406
+xpll.xdiv.xd2.nm                           3.3
+xpll.xdiv.xd2.xn2.mid1               0.0191406
+xpll.xdiv.xd2.dmodout              3.54847e-09
+xpll.xdiv.xd2.xdffm.mp                 2.66542
+xpll.xdiv.xd2.xdffm.m                        0
+xpll.xdiv.xd2.xdffm.s                        0
+xpll.xdiv.xd2.xdffm.sn                       0
+xpll.xdiv.xd2.xdffm.qb                     3.3
+xpll.xdiv.xd2.xdffm.qn               0.0191406
+xpll.xdiv.xd3.nt                           3.3
+xpll.xdiv.mod3                     3.54847e-09
+p3                                           0
+xpll.xdiv.xd3.xn3.mid1               0.0198605
+xpll.xdiv.xd3.xn3.mid2              0.00353253
+xpll.xdiv.xd3.t1                   3.54847e-09
+xpll.xdiv.xd3.xnor.midp                2.67177
+xpll.xdiv.ck4                      3.54847e-09
+xpll.xdiv.xd3.dq                      0.416102
+xpll.xdiv.xd3.xdffq.clkb                   3.3
+xpll.xdiv.xd3.xdffq.ckbb           3.54847e-09
+xpll.xdiv.xd3.xdffq.m                        0
+xpll.xdiv.xd3.xdffq.mb                     3.3
+xpll.xdiv.xd3.xdffq.mfb            6.92418e-09
+xpll.xdiv.xd3.xdffq.s                        0
+xpll.xdiv.xd3.xdffq.sb                     3.3
+xpll.xdiv.xd3.xdffq.sfb            3.10732e-09
+xpll.xdiv.xd3.nm                           3.3
+xpll.xdiv.xd3.xn2.mid1               0.0191406
+xpll.xdiv.xd3.dmodout              3.10732e-09
+xpll.xdiv.xd3.xdffm.clkb                   3.3
+xpll.xdiv.xd3.xdffm.ckbb           3.54847e-09
+xpll.xdiv.xd3.xdffm.m                        0
+xpll.xdiv.xd3.xdffm.mb                     3.3
+xpll.xdiv.xd3.xdffm.mfb            6.92418e-09
+xpll.xdiv.xd3.xdffm.s                        0
+xpll.xdiv.xd3.xdffm.sb                     3.3
+xpll.xdiv.xd3.xdffm.sfb            3.10732e-09
+xpll.xdiv.xd4.nt                           3.3
+xpll.xdiv.mod4                     3.54847e-09
+p4                                           0
+xpll.xdiv.xd4.xn3.mid1               0.0198605
+xpll.xdiv.xd4.xn3.mid2              0.00353253
+xpll.xdiv.xd4.t1                   3.54847e-09
+xpll.xdiv.xd4.xnor.midp                2.67177
+xpll.xdiv.ck5                      3.54847e-09
+xpll.xdiv.xd4.dq                      0.416102
+xpll.xdiv.xd4.xdffq.clkb                   3.3
+xpll.xdiv.xd4.xdffq.ckbb           3.54847e-09
+xpll.xdiv.xd4.xdffq.m                        0
+xpll.xdiv.xd4.xdffq.mb                     3.3
+xpll.xdiv.xd4.xdffq.mfb            6.92418e-09
+xpll.xdiv.xd4.xdffq.s                        0
+xpll.xdiv.xd4.xdffq.sb                     3.3
+xpll.xdiv.xd4.xdffq.sfb            3.10732e-09
+xpll.xdiv.xd4.nm                           3.3
+xpll.xdiv.xd4.xn2.mid1               0.0191406
+xpll.xdiv.xd4.dmodout              3.10732e-09
+xpll.xdiv.xd4.xdffm.clkb                   3.3
+xpll.xdiv.xd4.xdffm.ckbb           3.54847e-09
+xpll.xdiv.xd4.xdffm.m                        0
+xpll.xdiv.xd4.xdffm.mb                     3.3
+xpll.xdiv.xd4.xdffm.mfb            6.92418e-09
+xpll.xdiv.xd4.xdffm.s                        0
+xpll.xdiv.xd4.xdffm.sb                     3.3
+xpll.xdiv.xd4.xdffm.sfb            3.10732e-09
+xpll.xdiv.xd5.nt                           3.3
+p5                                           0
+xpll.xdiv.xd5.xn3.mid1                 2.61419
+xpll.xdiv.xd5.xn3.mid2               0.0157888
+xpll.xdiv.xd5.t1                   3.54847e-09
+xpll.xdiv.xd5.xnor.midp                2.67177
+xpll.divout                        3.10732e-09
+xpll.xdiv.xd5.dq                      0.416102
+xpll.xdiv.xd5.xdffq.clkb                   3.3
+xpll.xdiv.xd5.xdffq.ckbb           3.54847e-09
+xpll.xdiv.xd5.xdffq.m                        0
+xpll.xdiv.xd5.xdffq.mb                     3.3
+xpll.xdiv.xd5.xdffq.mfb            6.92418e-09
+xpll.xdiv.xd5.xdffq.s                        0
+xpll.xdiv.xd5.xdffq.sb                     3.3
+xpll.xdiv.xd5.xdffq.sfb            3.10732e-09
+xpll.xdiv.xd5.nm                           3.3
+xpll.xdiv.xd5.xn2.mid1                 2.61402
+xpll.xdiv.xd5.dmodout              3.10732e-09
+xpll.xdiv.xd5.xdffm.clkb                   3.3
+xpll.xdiv.xd5.xdffm.ckbb           3.54847e-09
+xpll.xdiv.xd5.xdffm.m                        0
+xpll.xdiv.xd5.xdffm.mb                     3.3
+xpll.xdiv.xd5.xdffm.mfb            6.92418e-09
+xpll.xdiv.xd5.xdffm.s                        0
+xpll.xdiv.xd5.xdffm.sb                     3.3
+xpll.xdiv.xd5.xdffm.sfb            3.10732e-09
+xpll.xdiv.xfrt.clkb                        3.3
+xpll.xdiv.xfrt.ckbb                3.54847e-09
+xpll.xdiv.xfrt.m                             0
+xpll.xdiv.xfrt.mb                          3.3
+xpll.xdiv.xfrt.mfb                 6.92418e-09
+xpll.xdiv.xfrt.s                             0
+xpll.xdiv.xfrt.sb                          3.3
+xpll.xdiv.xfrt.sfb                 3.10732e-09
+xpll.xld.xxor.n1                           3.3
+vdd_ld                                     3.3
+xpll.xld.xxor.xn1.mid1               0.0191406
+xpll.xld.xxor.n2                           3.3
+xpll.xld.xxor.xn2.mid1             8.43532e-11
+xpll.xld.xxor.n3                           3.3
+xpll.xld.xxor.xn3.mid1             8.43532e-11
+xpll.xld.err                       1.41939e-08
+xpll.xld.xxor.xn4.mid1             7.09693e-09
+xpll.xld.xdw.d1                            3.3
+xpll.xld.xdw.d2                    3.54847e-09
+xpll.xld.xdw.d3                            3.3
+xpll.xld.errd                      3.54847e-09
+xpll.xld.nwide                             3.3
+xpll.xld.xnw.mid1                    0.0191406
+xpll.xld.wide                      3.54847e-09
+xpll.xld.vwin                          3.29999
+xpll.xld.xrpu.dt                             0
+xpll.xld.xsch.np                       1.10014
+lock                               2.73222e-08
+xpll.xld.xsch.nn                   1.36877e-08
+b.xpll.bdnx#branch                           0
+b.xpll.bupx#branch                           0
+vp5#branch                                   0
+vp4#branch                                   0
+vp3#branch                                   0
+vp2#branch                                   0
+vp1#branch                                   0
+vp0#branch                                   0
+vb1#branch                                   0
+vb0#branch                                   0
+vref#branch                                  0
+vdd_ld#branch                      -6.6424e-11
+vdd_div#branch                     -0.00685214
+vdd_vco#branch                     -0.00105178
+vdd_cp#branch                     -6.06019e-05
+vdd_pfd#branch                    -1.18807e-10
+vsub#branch                                  0
+
+ Reference value :  0.00000e+00 Reference value :  2.00000e-12 Reference value :  4.00000e-12 Reference value :  3.20000e-11 Reference value :  7.93087e-11 Reference value :  1.56806e-10 Reference value :  2.51689e-10 Reference value :  3.51825e-10 Reference value :  4.53924e-10 Reference value :  5.71105e-10 Reference value :  6.06801e-10 Reference value :  6.77957e-10 Reference value :  7.45826e-10 Reference value :  8.49213e-10 Reference value :  9.37669e-10 Reference value :  9.67075e-10 Reference value :  9.92806e-10 Reference value :  1.02382e-09 Reference value :  1.19002e-09 Reference value :  1.23543e-09 Reference value :  1.31008e-09 Reference value :  1.35038e-09 Reference value :  1.43475e-09 Reference value :  1.47912e-09 Reference value :  1.52158e-09 Reference value :  1.56660e-09 Reference value :  1.61072e-09 Reference value :  1.66154e-09 Reference value :  1.70150e-09 Reference value :  1.79821e-09 Reference value :  1.90523e-09 Reference value :  1.95583e-09 Reference value :  2.00755e-09 Reference value :  2.05827e-09 Reference value :  2.15170e-09 Reference value :  2.19857e-09 Reference value :  2.23775e-09 Reference value :  2.32860e-09 Reference value :  2.36586e-09 Reference value :  2.45184e-09 Reference value :  2.50011e-09 Reference value :  2.54646e-09 Reference value :  2.59380e-09 Reference value :  2.64521e-09 Reference value :  2.68346e-09 Reference value :  2.76046e-09 Reference value :  2.86202e-09 Reference value :  2.90375e-09 Reference value :  2.99907e-09 Reference value :  3.04007e-09 Reference value :  3.08461e-09 Reference value :  3.12875e-09 Reference value :  3.16913e-09 Reference value :  3.21186e-09 Reference value :  3.27300e-09 Reference value :  3.32804e-09 Reference value :  3.37566e-09 Reference value :  3.42576e-09 Reference value :  3.47238e-09 Reference value :  3.57439e-09 Reference value :  3.63084e-09 Reference value :  3.68729e-09 Reference value :  3.74047e-09 Reference value :  3.79087e-09 Reference value :  3.89917e-09 Reference value :  3.94828e-09 Reference value :  3.99642e-09 Reference value :  4.03715e-09 Reference value :  4.08011e-09 Reference value :  4.13144e-09 Reference value :  4.18110e-09 Reference value :  4.23382e-09 Reference value :  4.27129e-09 Reference value :  4.36039e-09 Reference value :  4.40342e-09 Reference value :  4.43844e-09 Reference value :  4.47797e-09 Reference value :  4.50947e-09 Reference value :  4.57521e-09 Reference value :  4.64007e-09 Reference value :  4.70618e-09 Reference value :  4.81547e-09 Reference value :  4.87241e-09 Reference value :  4.97899e-09 Reference value :  5.05324e-09 Reference value :  5.09440e-09 Reference value :  5.21728e-09 Reference value :  5.28499e-09 Reference value :  5.39357e-09 Reference value :  5.45556e-09 Reference value :  5.51952e-09 Reference value :  5.59329e-09 Reference value :  5.70860e-09 Reference value :  5.74205e-09 Reference value :  5.81844e-09 Reference value :  5.85750e-09 Reference value :  5.96347e-09 Reference value :  6.02308e-09 Reference value :  6.08388e-09 Reference value :  6.21314e-09 Reference value :  6.34802e-09 Reference value :  6.40959e-09 Reference value :  6.63401e-09 Reference value :  6.91066e-09 Reference value :  7.04417e-09 Reference value :  7.23005e-09 Reference value :  7.33204e-09 Reference value :  7.38116e-09 Reference value :  7.50128e-09 Reference value :  7.66087e-09 Reference value :  7.78705e-09 Reference value :  7.89893e-09 Reference value :  8.11162e-09 Reference value :  8.24269e-09 Reference value :  8.39170e-09 Reference value :  8.57126e-09 Reference value :  8.68168e-09 Reference value :  8.76722e-09 Reference value :  8.90956e-09 Reference value :  9.02777e-09 Reference value :  9.12319e-09 Reference value :  9.26381e-09 Reference value :  9.36466e-09 Reference value :  9.49893e-09 Reference value :  9.74722e-09 Reference value :  1.00901e-08 Reference value :  1.02434e-08 Reference value :  1.03990e-08 Reference value :  1.05715e-08 Reference value :  1.06959e-08 Reference value :  1.07310e-08 Reference value :  1.08793e-08 Reference value :  1.09805e-08 Reference value :  1.10955e-08 Reference value :  1.12613e-08 Reference value :  1.16171e-08 Reference value :  1.17645e-08 Reference value :  1.18573e-08 Reference value :  1.19873e-08 Reference value :  1.21282e-08 Reference value :  1.22348e-08 Reference value :  1.23158e-08 Reference value :  1.24490e-08 Reference value :  1.25776e-08 Reference value :  1.26645e-08 Reference value :  1.28144e-08 Reference value :  1.31402e-08 Reference value :  1.33188e-08 Reference value :  1.35216e-08 Reference value :  1.37476e-08 Reference value :  1.38300e-08 Reference value :  1.40310e-08 Reference value :  1.41633e-08 Reference value :  1.42876e-08 Reference value :  1.44353e-08 Reference value :  1.46197e-08 Reference value :  1.47436e-08 Reference value :  1.49289e-08 Reference value :  1.51011e-08 Reference value :  1.52336e-08 Reference value :  1.53736e-08 Reference value :  1.54490e-08 Reference value :  1.55585e-08 Reference value :  1.56935e-08 Reference value :  1.57835e-08 Reference value :  1.59195e-08 Reference value :  1.61571e-08 Reference value :  1.65108e-08 Reference value :  1.66703e-08 Reference value :  1.68263e-08 Reference value :  1.70018e-08 Reference value :  1.71257e-08 Reference value :  1.72998e-08 Reference value :  1.73905e-08 Reference value :  1.74657e-08 Reference value :  1.75905e-08 Reference value :  1.78771e-08 Reference value :  1.81514e-08 Reference value :  1.83357e-08 Reference value :  1.84650e-08 Reference value :  1.86273e-08 Reference value :  1.87143e-08 Reference value :  1.88373e-08 Reference value :  1.89791e-08 Reference value :  1.91113e-08 Reference value :  1.92617e-08 Reference value :  1.95900e-08 Reference value :  1.97527e-08 Reference value :  1.98961e-08 Reference value :  2.00435e-08 Reference value :  2.01991e-08 Reference value :  2.02850e-08 Reference value :  2.03730e-08 Reference value :  2.05388e-08 Reference value :  2.06236e-08 Reference value :  2.06927e-08 Reference value :  2.08152e-08 Reference value :  2.09395e-08 Reference value :  2.10239e-08 Reference value :  2.11575e-08 Reference value :  2.13287e-08 Reference value :  2.14803e-08 Reference value :  2.16121e-08 Reference value :  2.17431e-08 Reference value :  2.19201e-08 Reference value :  2.20309e-08 Reference value :  2.21387e-08 Reference value :  2.22262e-08 Reference value :  2.22698e-08 Reference value :  2.23523e-08 Reference value :  2.23958e-08 Reference value :  2.25029e-08 Reference value :  2.26449e-08 Reference value :  2.29387e-08 Reference value :  2.30132e-08 Reference value :  2.31425e-08 Reference value :  2.32582e-08 Reference value :  2.33189e-08 Reference value :  2.34274e-08 Reference value :  2.34805e-08 Reference value :  2.36180e-08 Reference value :  2.37021e-08 Reference value :  2.37934e-08 Reference value :  2.38359e-08 Reference value :  2.38795e-08 Reference value :  2.39101e-08 Reference value :  2.39840e-08 Reference value :  2.41432e-08 Reference value :  2.42919e-08 Reference value :  2.44919e-08 Reference value :  2.45919e-08 Reference value :  2.46631e-08 Reference value :  2.47654e-08 Reference value :  2.48662e-08 Reference value :  2.49020e-08 Reference value :  2.50363e-08 Reference value :  2.51439e-08 Reference value :  2.52186e-08 Reference value :  2.53469e-08 Reference value :  2.54504e-08 Reference value :  2.55364e-08 Reference value :  2.56225e-08 Reference value :  2.57919e-08 Reference value :  2.60613e-08 Reference value :  2.62334e-08 Reference value :  2.63656e-08 Reference value :  2.65488e-08 Reference value :  2.66077e-08 Reference value :  2.66535e-08 Reference value :  2.67405e-08 Reference value :  2.68213e-08 Reference value :  2.69361e-08 Reference value :  2.69791e-08 Reference value :  2.70799e-08 Reference value :  2.71600e-08 Reference value :  2.72443e-08 Reference value :  2.73936e-08 Reference value :  2.74815e-08 Reference value :  2.76375e-08 Reference value :  2.77523e-08 Reference value :  2.78467e-08 Reference value :  2.79423e-08 Reference value :  2.79848e-08 Reference value :  2.80801e-08 Reference value :  2.81576e-08 Reference value :  2.83116e-08 Reference value :  2.83543e-08 Reference value :  2.84393e-08 Reference value :  2.84773e-08 Reference value :  2.85253e-08 Reference value :  2.86130e-08 Reference value :  2.86995e-08 Reference value :  2.87459e-08 Reference value :  2.87881e-08 Reference value :  2.88736e-08 Reference value :  2.89088e-08 Reference value :  2.89848e-08 Reference value :  2.90788e-08 Reference value :  2.93732e-08 Reference value :  2.95295e-08 Reference value :  2.95771e-08 Reference value :  2.96192e-08 Reference value :  2.97216e-08 Reference value :  2.98998e-08 Reference value :  2.99499e-08
+No. of Data Rows : 607
+up_rise             =  4.97420e-10
+up_fall             =  5.54144e-09
+dn_rise             =  4.72472e-09
+dn_fall             =  5.54948e-09
+w_up = 5.044015400000e-09
+w_dn = 8.247570000000e-10
+Note: Simulation executed from .control section 

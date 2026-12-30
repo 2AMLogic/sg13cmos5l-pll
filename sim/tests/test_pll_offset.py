@@ -5,6 +5,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "sg13cmos5l-pll-lock/testbench"))
 import offset  # noqa: E402
+import offset_gen  # noqa: E402
 
 T = 1 / offset.FREF
 
@@ -48,6 +49,35 @@ class Attribution(unittest.TestCase):
         self.assertAlmostEqual(out["sum_of_four_s"], 0.601e-9, delta=1e-13)
         self.assertAlmostEqual(out["residual_after_sum_s"], 1.399e-9, delta=1e-13)
         self.assertTrue(out["hand"]["agrees"])
+
+    def test_all_four_together_is_compared_with_the_sum(self):
+        phases = {"base100": 2e-9, "mm": 1.9e-9, "leak": 2e-9, "reset": 1.5e-9,
+                  "filter": 1.9e-9, "all4": 1.0e-9}
+        out = offset.summarise({n: offset.analyse(corner(p)) for n, p in phases.items()})
+        self.assertAlmostEqual(out["residual_after_all4_s"], 1.0e-9, delta=1e-13)
+        self.assertAlmostEqual(out["interaction_s"], 0.3e-9, delta=1e-13)
+
+    def test_missing_dn_pulse_does_not_lose_the_summary(self):
+        runs = {n: offset.analyse(corner(2e-9)) for n in ("base100", "inject")}
+        runs["inject"]["w_dn_s"] = 0.0
+        out = offset.summarise(runs)
+        self.assertIsNone(out["hand"]["ratio"])
+        self.assertIsNone(out["hand"]["agrees"])
+        self.assertIn("baseline_s", out)
+
+
+class Decks(unittest.TestCase):
+    def test_every_variant_builds_from_the_record_001_snapshots(self):
+        netlists = offset_gen.SNAPSHOTS
+        top = "\n" + (netlists / "lock.pll_top.spice").read_text()
+        # stand-in for the pinned cp.spice, which is fetched and not committed
+        cp = "\n.subckt cp UP DN\nXIUP UP UPB VDD VSS inv_hv\nXIDN DN DNB VDD VSS inv_hv\n.ends\n"
+        tb, cells, instance = offset_gen.bench(cp, top)
+        self.assertNotIn("Irefbn", tb)
+        for name in offset_gen.VARIANTS:
+            self.assertIn(f".subckt pll_top_{name} ", cells)
+        library = offset_gen.library(instance)
+        self.assertEqual(library.count(".endl "), len(offset_gen.VARIANTS))
 
 
 if __name__ == "__main__":

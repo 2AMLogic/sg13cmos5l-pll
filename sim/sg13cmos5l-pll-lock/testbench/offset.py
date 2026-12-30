@@ -31,13 +31,12 @@ import statistics
 from pathlib import Path
 
 import lock
+from offset_gen import IDN, IDN_INJECT, IUP
 
-FREF = lock.FREF
+FREF = 9.375e6  # the operating point of RECORD-001
 SINCE, TSTOP = 3e-6, 5e-6
 CAUSES = {"mm": "charge-pump up/down DC mismatch", "leak": "leakage",
           "reset": "detector reset delay", "filter": "loop-filter loss"}
-# DC probe (dc.sp / reports/offset-dc.log), A
-IUP, IDN, IDN_INJECT = 10.000627e-6, 10.009492e-6, 12.010395e-6
 HAND_TOL = 0.25
 
 
@@ -77,7 +76,7 @@ def analyse(corner):
     edges = {n: m["crossings"].get("times") or [] for n, m in meas.items() if m.get("crossings")}
     if any(m["crossings"].get("truncated") for m in meas.values() if m.get("crossings")):
         return {"verdict": "no_verdict", "reason": "truncated edge series"}
-    graded = lock.grade(edges.get("t_ref", []), edges.get("t_fb", []), TSTOP)
+    graded = lock.grade(edges.get("t_ref", []), edges.get("t_fb", []), TSTOP, FREF)
     out = {"verdict": graded["verdict"], "reason": graded.get("reason"),
            "final20_max_abs_df_frac": graded.get("final20_max_abs_df_frac"),
            "vctrl": {k: meas[f"vc_{k}"].get("value") for k in ("avg", "max", "min")}}
@@ -125,14 +124,19 @@ def summarise(runs):
     if len(shares) == len(CAUSES):
         out["sum_of_four_s"] = sum(shares.values())
         out["residual_after_sum_s"] = base - sum(shares.values())
+    if "all4" in phase:
+        out["residual_after_all4_s"] = phase["all4"]  # offset left with all four ideal
+        if "sum_of_four_s" in out:  # zero if the four causes add linearly
+            out["interaction_s"] = base - phase["all4"] - out["sum_of_four_s"]
     if "inject" in phase:
         w_dn = runs["inject"]["w_dn_s"]
         predicted = (IDN_INJECT - IDN) / IUP * w_dn
         measured = phase["inject"] - base
         out["hand"] = {"w_dn_s": w_dn, "predicted_shift_s": predicted,
                        "simulated_shift_s": measured,
-                       "ratio": measured / predicted,
-                       "agrees": abs(measured / predicted - 1) <= HAND_TOL,
+                       # no DN pulse: nothing to compare, not a disagreement
+                       "ratio": measured / predicted if predicted else None,
+                       "agrees": abs(measured / predicted - 1) <= HAND_TOL if predicted else None,
                        "mm_predicted_shift_s": (IDN - IUP) / IUP * runs["base100"]["w_dn_s"]}
     return out
 

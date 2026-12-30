@@ -1,4 +1,5 @@
 """Checks on the pll_top floorplan and the area bound (DR-004). No klt needed."""
+import hashlib
 import importlib.util
 import itertools
 import json
@@ -39,14 +40,21 @@ class CommittedFloorplan(unittest.TestCase):
         instances = dict(re.findall(
             r"^X(\w+) .* (\w+)$",
             (ROOT / "design/netlist/pll_top.spice").read_text(), re.M))
-        self.assertEqual(set(instances.values()), set(FP.GDS))
+        # the six sub-blocks with layouts, and bias_trim, placed from its netlist
+        self.assertEqual(set(instances.values()), set(FP.GDS) | {"bias_trim"})
         self.assertLessEqual(set(FP.GDS) | {"bias_trim", "decap_extra"},
                              set(REPORT["placement_um"]))
 
-    def test_bias_arrays_hold_every_device(self):
+    def test_bias_trim_is_the_drawn_cell(self):
+        entry = REPORT["bias_trim"]
         bias = FP.flatten((ROOT / "design/netlist/bias_trim.spice").read_text(), "bias_trim")
-        self.assertEqual(sum(g["units"] for g in REPORT["bias_trim"]["arrays"]),
-                         sum(bias.values()))
+        self.assertEqual(entry["devices"], sum(bias.values()))
+        self.assertEqual(entry["gds_sha256"],
+                         hashlib.sha256(FP.BIAS_GDS.read_bytes()).hexdigest())
+        placed = REPORT["placement_um"]["bias_trim"]
+        self.assertEqual((placed["w"], placed["h"]),
+                         (entry["width_um"], entry["height_um"]))
+        self.assertEqual(entry["footprint_um2"], round(FP.footprint_um2(bias), 1))
 
     def test_placements_fit_without_overlap(self):
         outline = REPORT["outline"]
