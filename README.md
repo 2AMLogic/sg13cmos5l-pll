@@ -39,9 +39,10 @@ bias trim, and the schematic locks with the trim supplying the bias (`mos_tt`,
 Nothing has been taped out or measured. The sub-blocks (phase detector, charge
 pump, loop filter, VCO, divider, lock detector) come from
 [sg13g2-pll](https://github.com/2AMLogic/sg13g2-pll/tree/main/design/sg13cmos5l)
-by pinned reference. They have layouts there; the divider's is being redrawn
-after a design change
-([sg13g2-pll#735](https://github.com/2AMLogic/sg13g2-pll/issues/735)).
+by pinned reference. Upstream has landed the
+[compact divider layout and nominal extraction](https://github.com/2AMLogic/sg13g2-pll/pull/810).
+[Extracted corner qualification](https://github.com/2AMLogic/sg13g2-pll/issues/735)
+is still open.
 
 **Not here yet:**
 
@@ -59,8 +60,11 @@ after a design change
   currents checked at one nominal point only) that is not routed into a top
   level. The
   [trim rule](spec/trim-rule.md) covers only points the sibling simulated.
-- **A frequency range that survives layout.** The extracted VCO is much slower
-  than its schematic (issue #4), so no output range is offered yet.
+- **A frequency range that survives layout.** Issue #4 measured a slower
+  extracted VCO at the pinned revision. The
+  [VCO re-floorplan](https://github.com/2AMLogic/sg13g2-pll/pull/761)
+  has merged upstream. This repository still uses the earlier revision in
+  [reuse.lock.json](reuse.lock.json) and has no verified output range.
 
 **Not planned for the first version:** a fractional divider, an LC oscillator, a
 1.2 V core, spread spectrum and a power-down mode.
