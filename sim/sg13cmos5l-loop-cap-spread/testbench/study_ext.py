@@ -220,6 +220,9 @@ def run(arm, grid_out, outdir, dest):
                      {f"{n}_{k}": s["mos"][n][k] for n in study.MOS_CANDIDATES
                       for k in ("pm_min_deg", "fc_max_khz", "passes")} for s in best])
 
+    # read back what was written: both summaries use the serialized precision
+    new, kept = read_pvt(dest / "pvt.csv.gz")
+
     summary = dict(
         arm=arm, spread=study.SPREAD, composition_error=study.DATA.check_composition(),
         repeated_points=repeat[0], repeated_points_max_rel_diff=repeat[1],
@@ -232,8 +235,8 @@ def run(arm, grid_out, outdir, dest):
         passes_by_code={str(c): sum(s["passes"] for s in settings if s["code_ua"] == c)
                         for c in g.TRIMS_UA},
         failed_settings=failed, best=best, decided=decided,
-        baseline_n_rule=baseline_n_rule(dest),
-        comparison=compare(dest, best))
+        baseline_n_rule=baseline_n_rule(kept),
+        comparison=compare(dest, new))
     (dest / "summary.json").write_text(json.dumps(summary, indent=1) + "\n")
     print(f"{arm}: {len(settings)} settings, {len(best)} operating points, "
           f"{summary['passes']} pass, {len(failed)} failed settings, "
@@ -243,15 +246,19 @@ def run(arm, grid_out, outdir, dest):
 # ---------------------------------------------------------------- baseline
 
 def read_pvt(path):
-    """{tuple: {pvt: {code: (pm_min, fc_max kHz)}}}"""
-    out = {}
+    """Two {tuple: {pvt: {code: (pm_min, fc_max kHz)}}}: all rows, and those
+    marked baseline_n_rule (none in a CSV without that column)."""
+    out, kept = {}, {}
     with gzip.open(path, "rt") as fh:
         for r in csv.DictReader(fh):
             t = r["band"], r["interval"], float(r["fref_mhz"])
             p = r["mos"], r["res"], int(r["temp_c"])
-            out.setdefault(t, {}).setdefault(p, {})[float(r["code_ua"])] = (
-                float(r["pm_min_deg"]), float(r["fc_max_khz"]))
-    return out
+            code = float(r["code_ua"])
+            margins = float(r["pm_min_deg"]), float(r["fc_max_khz"])
+            out.setdefault(t, {}).setdefault(p, {})[code] = margins
+            if r.get("baseline_n_rule") == "1":
+                kept.setdefault(t, {}).setdefault(p, {})[code] = margins
+    return out, kept
 
 
 def best_on(rows, pvts, fref):
@@ -293,26 +300,17 @@ def compare_cells(dest, old, new):
     return {k: sum(r[k] for r in rows) for k in rows[0] if k not in ("band", "interval")}
 
 
-def baseline_n_rule(dest):
+def baseline_n_rule(kept):
     """The same results restricted to the points the baseline's N rule keeps,
     N = round(f_mid / f_ref), so the effect of the wider rule is visible."""
-    kept = {}
-    with gzip.open(dest / "pvt.csv.gz", "rt") as fh:
-        for r in csv.DictReader(fh):
-            if r["baseline_n_rule"] == "1":
-                t = r["band"], r["interval"], float(r["fref_mhz"])
-                p = r["mos"], r["res"], int(r["temp_c"])
-                kept.setdefault(t, {}).setdefault(p, {})[float(r["code_ua"])] = (
-                    float(r["pm_min_deg"]), float(r["fc_max_khz"]))
     passing = [t for t, rows in kept.items() if best_on(rows, sorted(rows), t[2])[0]]
     return dict(points=sum(map(len, kept.values())), tuples=len(kept),
                 passing=["/".join(map(str, t)) for t in sorted(passing)])
 
 
-def compare(dest, best):
+def compare(dest, new):
     """Tuples of the same name, then band / interval / PVT cells."""
-    old = read_pvt(g.EXP / "corners" / BASELINE_ID / "pvt.csv.gz")
-    new = read_pvt(dest / "pvt.csv.gz")
+    old, _ = read_pvt(g.EXP / "corners" / BASELINE_ID / "pvt.csv.gz")
     rows = []
     for t in sorted(set(old) | set(new)):
         o, n = old.get(t, {}), new.get(t, {})
