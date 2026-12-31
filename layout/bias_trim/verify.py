@@ -9,7 +9,6 @@ non-zero if the cell is not clean and matching, or if a control is not caught.
 """
 import gzip
 import json
-import os
 import subprocess
 import sys
 import tempfile

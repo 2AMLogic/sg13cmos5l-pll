@@ -15,7 +15,6 @@ filter, with inputs measured before the transient was run.
 
 import hashlib
 import json
-import math
 import re
 import sys
 from pathlib import Path
