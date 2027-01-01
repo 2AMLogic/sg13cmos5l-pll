@@ -5,7 +5,7 @@
 
 One request is one deck, one process corner and one temperature. Each of its
 units sets three deck parameters: the ramp time, whether the reference starts
-after the ramp, and `up` (1 = the supplies-up comparison of that unit).
+after the ramp, and `up` (1 = supplies at 3.3 V from time zero).
 """
 import argparse
 import hashlib
@@ -43,17 +43,28 @@ NODES = (*RAILS, "refdrive", "ref", "iref", *PINS, "xpll.xbias.vg",
 VECTORS = [f"v({n})" for n in NODES] + ["i(viref)"]
 # MOS corner -> (resistor corner, temperature). Capacitors are cap_typ throughout.
 CORNERS = {"tt": ("typ", 27), "ss": ("wcs", -40), "ff": ("bcs", 125)}
-# name -> MOS corner, fault injection, units as (ramp, reference order, up).
-# `up` = 1 is the supplies-up comparison of the same unit.
-PAIR = (("fast", "early", 0), ("fast", "early", 1))
+
+
+def _request(mos, *units, fault=None, stop_ns=STOP_NS, presets=False):
+    return dict(mos=mos, units=units, fault=fault, stop_ns=stop_ns, presets=presets)
+
+
+# Units are (ramp, reference order, up); `up` = 1 holds the supplies at 3.3 V.
+# The slow-ramp units get a longer window: after the fast ramp the loop was
+# inside the limits only 5.2 µs after the supply, and it must hold for 20 cycles.
+# A supplies-up comparison carries RECORD-002's presets, because ngspice finds
+# no DC operating point of the powered PLL without them (first attempt of
+# `tt_fast_early`). It is a separate deck: no ramped deck has a preset.
 REQUESTS = {
-    "tt_fast_early": ("tt", None, PAIR),
-    "tt_fast_late": ("tt", None, (("fast", "late", 0),)),
-    "tt_slow": ("tt", None, (("slow", "early", 0), ("slow", "late", 0))),
-    "ss_slow_late": ("ss", None, (("slow", "late", 0), ("slow", "late", 1))),
-    "ff_fast_early": ("ff", None, PAIR),
-    "xrstart_open": ("tt", "xrstart_open", PAIR),
-    "ring_open": ("tt", "ring_open", PAIR),
+    "tt_fast_early": _request("tt", ("fast", "early", 0)),
+    "tt_fast_late": _request("tt", ("fast", "late", 0)),
+    "tt_slow": _request("tt", ("slow", "early", 0), ("slow", "late", 0), stop_ns=12000),
+    "ss_slow_late": _request("ss", ("slow", "late", 0), stop_ns=13000),
+    "ff_fast_early": _request("ff", ("fast", "early", 0)),
+    "xrstart_open": _request("tt", ("fast", "early", 0), fault="xrstart_open"),
+    "ring_open": _request("tt", ("fast", "early", 0), fault="ring_open"),
+    "ss_slow_late_up": _request("ss", ("slow", "late", 1), presets=True),
+    "ff_fast_early_up": _request("ff", ("fast", "early", 1), presets=True),
 }
 
 
@@ -68,12 +79,13 @@ def unit(prefix, ramp, order, up):
 
 
 def settings(name):
-    mos, fault, units = REQUESTS[name]
+    spec = REQUESTS[name]
+    mos, fault = spec["mos"], spec["fault"]
     res, temp = CORNERS[mos]
     return dict(name=name, mos=mos, res=res, cap="typ", temp_c=temp, vdd_v=VDD,
-                fref_hz=FREF, divide=DIVIDE, trim_code=CODE, stop_ns=STOP_NS,
+                fref_hz=FREF, divide=DIVIDE, trim_code=CODE, stop_ns=spec["stop_ns"],
                 maxstep_ps=MAXSTEP_PS, waveform_decimate=DECIMATE, fault=fault,
-                units=[unit(fault or mos, *u) for u in units])
+                presets=spec["presets"], units=[unit(fault or mos, *u) for u in spec["units"]])
 
 
 def param_lists(case):
@@ -119,6 +131,12 @@ def bench(case):
         "Xpll ref p0 p1 p2 p3 p4 p5 b0 b1 t2 t1 t0 iref clk lock",
         "+ vdd_pfd vdd_cp vdd_bias vdd_vco vdd_div vdd_ld 0 0 pll_top",
     ]
+    if case["presets"]:
+        warm = gen.STARTS["warm"]
+        lines += ["* supplies-up comparison only: the presets of RECORD-002's operating-point start",
+                  f".ic v(xpll.vctrl)={warm} v(xpll.xlf.nz)={warm}",
+                  ".ic v(xpll.xvco.ring1)=0.5"]
+        lines += [f".ic v(xpll.xdiv.{f}.m)=0 v(xpll.xdiv.{f}.s)=0" for f in gen.FLOPS]
     return "\n".join(lines) + "\n"
 
 

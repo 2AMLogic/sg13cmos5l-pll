@@ -20,8 +20,14 @@ class Stimuli(unittest.TestCase):
     def test_every_pin_has_a_source_and_no_node_is_preset(self):
         for name in startup.REQUESTS:
             with self.subTest(name=name):
-                deck = startup.bench(startup.settings(name))
-                self.assertNotRegex(deck.lower(), r"(?m)^\s*\.(ic|nodeset)\b|\buic\b")
+                case = startup.settings(name)
+                deck = startup.bench(case)
+                # Only a supplies-up comparison is preset, and it never ramps.
+                ups = {unit["params"]["up"] for unit in case["units"]}
+                self.assertEqual(ups, {1} if case["presets"] else {0})
+                preset = re.search(r"(?m)^\s*\.(ic|nodeset)\b|\buic\b", deck.lower())
+                self.assertEqual(bool(preset), case["presets"])
+                self.assertEqual(name.endswith("_up"), case["presets"])
                 cards = [line.split() for line in deck.splitlines()]
                 driven = {c[1] for c in cards if c[0][0] in "VB" and c[2] == "0"}
                 joined = deck.replace("\n+", "")
@@ -64,9 +70,9 @@ class Stimuli(unittest.TestCase):
         for unit in ("tt_fast_early", "tt_fast_late", "tt_slow_early", "tt_slow_late",
                      "ss_slow_late", "ff_fast_early", "xrstart_open_fast_early"):
             self.assertIn(unit, names)
-        for unit in ("ss_slow_late", "ff_fast_early", "xrstart_open_fast_early",
-                     "ring_open_fast_early", "tt_fast_early"):
+        for unit in ("ss_slow_late", "ff_fast_early"):
             self.assertIn(unit + "_up", names)
+        self.assertIn("ring_open_fast_early", names)
 
     def test_request_fits_the_fleet_profile_and_saves_the_required_vectors(self):
         with patch.dict(os.environ, {"PDK_ROOT": "/pdk"}):
@@ -107,8 +113,12 @@ class Stimuli(unittest.TestCase):
 class Observations(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.case = startup.settings("tt_fast_early")
-        cls.unit = cls.case["units"][1]  # supplies up: the synthetic rails are steady
+        # supplies up: the synthetic rails are steady. A second, ramped unit
+        # stands for one the fleet did not return.
+        cls.case = startup.settings("ff_fast_early_up")
+        cls.case["units"].insert(0, startup.settings("ff_fast_early")["units"][0])
+        cls.case.update(mos="tt", temp_c=27)
+        cls.unit = cls.case["units"][1]
 
         # Real passing and swapped edge series from the old supplies-up record.
         # Pair them with synthetic analog vectors solely to exercise the grader.
@@ -222,12 +232,12 @@ class Observations(unittest.TestCase):
             (work / "out/report.json").write_text(json.dumps(report))
             result = startup_result.collect(work, record)
             # one unit has its row and waveform; the other was never returned
-            self.assertEqual(result["tt_fast_early_up"]["verdict"], "locked")
-            self.assertEqual(result["tt_fast_early"]["verdict"], "no_verdict")
+            self.assertEqual(result["ff_fast_early_up"]["verdict"], "locked")
+            self.assertEqual(result["ff_fast_early"]["verdict"], "no_verdict")
             self.assertEqual(startup_result.regrade(record), result)
             self.assertEqual(json.loads((record / "verdicts.json").read_text()), result)
-            self.assertTrue((record / "tt_fast_early_up.waveform.json.gz").is_file())
-            self.assertFalse((record / "tt_fast_early.waveform.json.gz").exists())
+            self.assertTrue((record / "ff_fast_early_up.waveform.json.gz").is_file())
+            self.assertFalse((record / "ff_fast_early.waveform.json.gz").exists())
 
     def test_error_receipts_survive_collection_and_cannot_be_overwritten(self):
         with tempfile.TemporaryDirectory() as tmp:
