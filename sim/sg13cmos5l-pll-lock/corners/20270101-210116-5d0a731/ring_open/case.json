@@ -1,0 +1,40 @@
+{
+  "name": "ring_open",
+  "mos": "tt",
+  "res": "typ",
+  "cap": "typ",
+  "temp_c": 27,
+  "vdd_v": 3.3,
+  "fref_hz": 9375000.0,
+  "divide": 64,
+  "trim_code": 3,
+  "stop_ns": 10000,
+  "maxstep_ps": 100,
+  "waveform_decimate": 20,
+  "fault": "ring_open",
+  "presets": false,
+  "units": [
+    {
+      "name": "ring_open_fast_early",
+      "ramp": "fast",
+      "order": "early",
+      "params": {
+        "ramp_ns": 50,
+        "late": 0,
+        "up": 0
+      },
+      "supplies_up": false,
+      "ramp_start_ns": 250,
+      "ramp_end_ns": 300,
+      "ref_start_ns": 0
+    }
+  ],
+  "repo_commit": "cd3b16c5940893ad37f5b77a2eb96a42c3f1ace7",
+  "subblock_commit": "ed38c2847a5e5288d55516b733421a5e5ed4a6c4",
+  "pdk_commit": "f7bca32694fe3d58be0cc7d9df4b9f5db7161a14",
+  "netlist_level": "schematic",
+  "bias": "bias_trim, ideal IREF",
+  "top_sha256": "c1ff8d4a11c448684bffe86a9693c93c27bb5f3bd03d09a928d76a8b5de7d691",
+  "bias_trim_sha256": "620765c63c8b24f4f69ce2e8f88b886c09dffaa832f3161c64d85bac31423a51",
+  "vco_sha256": "eeb8a65348df184e75510efb0c49ae3182271c5b790e3c5c57e3f98116b67407"
+}

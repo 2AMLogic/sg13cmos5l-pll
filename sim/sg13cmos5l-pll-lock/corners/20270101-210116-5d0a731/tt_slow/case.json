@@ -1,0 +1,54 @@
+{
+  "name": "tt_slow",
+  "mos": "tt",
+  "res": "typ",
+  "cap": "typ",
+  "temp_c": 27,
+  "vdd_v": 3.3,
+  "fref_hz": 9375000.0,
+  "divide": 64,
+  "trim_code": 3,
+  "stop_ns": 12000,
+  "maxstep_ps": 100,
+  "waveform_decimate": 20,
+  "fault": null,
+  "presets": false,
+  "units": [
+    {
+      "name": "tt_slow_early",
+      "ramp": "slow",
+      "order": "early",
+      "params": {
+        "ramp_ns": 2000,
+        "late": 0,
+        "up": 0
+      },
+      "supplies_up": false,
+      "ramp_start_ns": 250,
+      "ramp_end_ns": 2250,
+      "ref_start_ns": 0
+    },
+    {
+      "name": "tt_slow_late",
+      "ramp": "slow",
+      "order": "late",
+      "params": {
+        "ramp_ns": 2000,
+        "late": 1,
+        "up": 0
+      },
+      "supplies_up": false,
+      "ramp_start_ns": 250,
+      "ramp_end_ns": 2250,
+      "ref_start_ns": 2500
+    }
+  ],
+  "repo_commit": "cd3b16c5940893ad37f5b77a2eb96a42c3f1ace7",
+  "subblock_commit": "ed38c2847a5e5288d55516b733421a5e5ed4a6c4",
+  "pdk_commit": "f7bca32694fe3d58be0cc7d9df4b9f5db7161a14",
+  "netlist_level": "schematic",
+  "bias": "bias_trim, ideal IREF",
+  "top_sha256": "c1ff8d4a11c448684bffe86a9693c93c27bb5f3bd03d09a928d76a8b5de7d691",
+  "bias_trim_sha256": "620765c63c8b24f4f69ce2e8f88b886c09dffaa832f3161c64d85bac31423a51",
+  "vco_sha256": "cbca345d40c5be4b8c8686451c53304600b29fbde6b0349c8d306e11092435c8"
+}

@@ -31,7 +31,7 @@ MAXSTEP_PS = 100
 DECIMATE = 20
 JOB_CEILING_S = 3600  # the only fleet profile for this PDK (klayout-tools#12107)
 # The probe ran two one-thread units in 2900 to 3000 s of that ceiling. Four
-# threads per unit is the setting of RECORD-002 (1700 to 1850 s for a unit alone).
+# threads per unit is the setting of RECORD-002 (1700 to 1950 s for a unit alone).
 THREADS, UNITS_PER_JOB = 4, 2
 RAILS = ("vdd_pfd", "vdd_cp", "vdd_bias", "vdd_vco", "vdd_div", "vdd_ld")
 PINS = ("xpll.ibp", "xpll.icp", "xpll.ibn", "xpll.icn")

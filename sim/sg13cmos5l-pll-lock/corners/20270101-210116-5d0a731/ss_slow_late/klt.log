@@ -1,0 +1,10 @@
+klt: batch job klt-sim-a4c0ebb99e10a58a2a8db1b3b8ad submitting to s3://<bucket>/jobs/klt-sim-a4c0ebb99e10a58a2a8db1b3b8ad
+klt sim: batch job klt-sim-a4c0ebb99e10a58a2a8db1b3b8ad: submitted
+klt sim: waiting for capacity: job klt-sim-a4c0ebb99e10a58a2a8db1b3b8ad: launch refused [batch_no_capacity] -- batch-fleet-provision.sh launch failed (exit 75): error: 288 vCPU already running + 704 vCPU in flight (launches admitted but not yet in the inventory, 2am#9936) + 64 vCPU of it under 2 durable request(s) of finished job(s) — diagnostic only, still counted (2am#10251) + 192 vCPU held by 6 other launch(es) with unconfirmed admission, counted here (2am#10327) + 1 instance(s) of up to 32 vCPU exceeds BATCH_MAX_VCPU=1024, and only 0 type(s) fit the -160 vCPU left (floor 2) — the spot quota is shared with ci-spot (batch-fleet.md §vCPU budget) (image profile sim: shared vCPU budget exceeded); attempt 1, 92s of 600s capacity wait left
+{
+  "schema_version": 1,
+  "error": {
+    "command": "sim",
+    "message": "batch backend failed: batch-fleet-provision.sh launch failed (exit 77): WARNING: stale image for profile=cmos5l: resolved AMI ami-0a289c4144fb85435 (created 2026-12-07T11:20:57.000Z) has PinDigest=b226ad5c385b53638003f608396931c05d8476e9804e247df722ca8591f98d01, expected d70323b4a2d11f2163f5fc0a255ba49f45992ba8e6a6c7b4adebbf18b14d6502 from this checkout's infra/aws (batch-image-pins-cmos5l.env) \u2014 pass --require-current-image to refuse instead\nerror: klt-sim-a4c0ebb99e10a58a2a8db1b3b8ad is cancelled (status.json state=cancelled, 2am#8954) \u2014 not launching. Not retryable: the job is terminal; an instance a launch already returned is `cancel klt-sim-a4c0ebb99e10a58a2a8db1b3b8ad --apply`'s to terminate."
+  }
+}

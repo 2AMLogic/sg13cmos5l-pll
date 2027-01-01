@@ -1,0 +1,6 @@
+{
+  "ss_slow_late": {
+    "verdict": "no_verdict",
+    "reason": "batch backend failed: batch-fleet-provision.sh launch failed (exit 77): WARNING: stale image for profile=cmos5l: resolved AMI ami-0a289c4144fb85435 (created 2026-12-07T11:20:57.000Z) has PinDigest=b226ad5c385b53638003f608396931c05d8476e9804e247df722ca8591f98d01, expected d70323b4a2d11f2163f5fc0a255ba49f45992ba8e6a6c7b4adebbf18b14d6502 from this checkout's infra/aws (batch-image-pins-cmos5l.env) \u2014 pass --require-current-image to refuse instead\nerror: klt-sim-a4c0ebb99e10a58a2a8db1b3b8ad is cancelled (status.json state=cancelled, 2am#8954) \u2014 not launching. Not retryable: the job is terminal; an instance a launch already returned is `cancel klt-sim-a4c0ebb99e10a58a2a8db1b3b8ad --apply`'s to terminate."
+  }
+}

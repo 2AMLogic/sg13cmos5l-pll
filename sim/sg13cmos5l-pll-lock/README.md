@@ -69,8 +69,9 @@ The circuit is `pll_top` with its own `bias_trim` (schematic), at RECORD-002's
 comparison point: `REF` 9.375 MHz, N = 64, band 00, trim code 3. Results are in
 [RECORD-005](records/RECORD-005-start-from-zero-supply.md).
 
-Each run begins with a DC operating-point solve. No node is preset: the decks
-have no `.ic`, `.nodeset` or `uic`, no symmetry kick and no noise source.
+Each run begins with a DC operating-point solve. No node is preset in a ramped
+deck: it has no `.ic`, `.nodeset` or `uic`, no symmetry kick and no noise
+source.
 
 | Source | Law |
 |---|---|
@@ -82,20 +83,29 @@ have no `.ic`, `.nodeset` or `uic`, no symmetry kick and no noise source.
 
 `CLK` and `LOCK` carry only the schematic loads.
 
-| Request | Units | MOS | Resistors | Temperature |
-|---|---|---|---|---:|
-| `tt_fast_early` | `tt_fast_early`, `tt_fast_early_up` | mos_tt | res_typ | 27 °C |
-| `tt_fast_late` | `tt_fast_late` | mos_tt | res_typ | 27 °C |
-| `tt_slow` | `tt_slow_early`, `tt_slow_late` | mos_tt | res_typ | 27 °C |
-| `ss_slow_late` ("slow-cold") | `ss_slow_late`, `ss_slow_late_up` | mos_ss | res_wcs | −40 °C |
-| `ff_fast_early` ("fast-hot") | `ff_fast_early`, `ff_fast_early_up` | mos_ff | res_bcs | 125 °C |
-| `xrstart_open` (control) | `xrstart_open_fast_early`, `xrstart_open_fast_early_up` | mos_tt | res_typ | 27 °C |
-| `ring_open` (control) | `ring_open_fast_early`, `ring_open_fast_early_up` | mos_tt | res_typ | 27 °C |
+| Request | Units | MOS | Resistors | Temperature | Window |
+|---|---|---|---|---:|---:|
+| `tt_fast_early` | `tt_fast_early` | mos_tt | res_typ | 27 °C | 10 µs |
+| `tt_fast_late` | `tt_fast_late` | mos_tt | res_typ | 27 °C | 10 µs |
+| `tt_slow` | `tt_slow_early`, `tt_slow_late` | mos_tt | res_typ | 27 °C | 12 µs |
+| `ss_slow_late` ("slow-cold") | `ss_slow_late` | mos_ss | res_wcs | −40 °C | 13 µs |
+| `ff_fast_early` ("fast-hot") | `ff_fast_early` | mos_ff | res_bcs | 125 °C | 10 µs |
+| `xrstart_open` (control) | `xrstart_open_fast_early` | mos_tt | res_typ | 27 °C | 10 µs |
+| `ring_open` (control) | `ring_open_fast_early` | mos_tt | res_typ | 27 °C | 10 µs |
+| `ss_slow_late_up` (comparison) | `ss_slow_late_up` | mos_ss | res_wcs | −40 °C | 10 µs |
+| `ff_fast_early_up` (comparison) | `ff_fast_early_up` | mos_ff | res_bcs | 125 °C | 10 µs |
 
 All use cap_typ and a 3.3 V endpoint. A unit is named corner (or control),
-ramp, reference order. `_up` is its supplies-up comparison: the same deck with
-the parameter `up` = 1, which holds the six supplies at 3.3 V from time zero.
-Nothing else differs, and both are graded from the same instant.
+ramp, reference order. The slow-ramp windows are longer because the loop needs
+about 5 µs after the supply before it is inside the limits (RECORD-005), and
+then 20 reference cycles to be graded.
+
+`_up` is a supplies-up comparison: the six supplies at 3.3 V from time zero,
+the same corner and reference timing, graded from the same instant. It is a
+separate deck, because it needs presets: ngspice finds no DC operating point of
+the powered PLL without them (RECORD-005). They are RECORD-002's: `VCTRL` and
+the filter node at 1.23 V, ring node `ring1` at 0.5 V, divider flops at 0 V.
+No ramped deck has a preset.
 
 `xrstart_open` removes `XRSTART` in the build copy of the pinned VCO netlist.
 `ring_open` also ties the first ring stage's input to ground, so the ring
@@ -113,22 +123,29 @@ solver threads each). The fleet's only profile for this PDK stops a job at
 tb=sim/sg13cmos5l-pll-lock/testbench
 records=sim/sg13cmos5l-pll-lock/corners/$(date -u +%Y%m%d-%H%M%S)-$(git rev-parse --short HEAD)
 "$tb/run-startup.sh" tt_fast_early "$records/tt_fast_early"     # the probe
-for r in tt_fast_late tt_slow ss_slow_late ff_fast_early xrstart_open ring_open; do
-    "$tb/run-startup.sh" "$r" "$records/$r" &
-done; wait
+for r in tt_fast_late tt_slow ss_slow_late ff_fast_early xrstart_open; do
+    "$tb/run-startup.sh" "$r" "$records/$r"
+done
+# if the PLL still starts without XRSTART
+"$tb/run-startup.sh" ring_open "$records/ring_open"
+# for a unit that did not lock
+"$tb/run-startup.sh" ss_slow_late_up "$records/ss_slow_late_up"
 # re-grade an archived attempt, or tabulate a set
 PYTHONPATH=sim python3 "$tb/startup_result.py" "$records/tt_fast_early"
 PYTHONPATH=sim python3 "$tb/startup_result.py" --table "$records"
 ```
 
-Every attempt goes to a new directory, including a retry and a refusal.
+Every attempt goes to a new directory, including a retry and a refusal. Submit
+one or two requests at a time: each waiting launch is counted against the
+fleet's vCPU budget, so a burst of them holds admission against itself.
 
 ### Record and verdict
 
 An attempt holds `case.json` (settings, units, this repo's commit, the
 sub-block and PDK pins, netlist hashes), the deck, the request, the klt log and
 exit status, the report, one `<unit>.waveform.json.gz` per unit and
-`verdicts.json`.
+`verdicts.json`. Paths into this host's build directory are made relative in
+the log and the report; nothing else in them is changed.
 
 The waveform uses klt's `variables` and `points` (time in seconds). It holds
 the six supplies, the reference generator and `REF`, the `IREF` pin and its
@@ -152,6 +169,6 @@ verdict lists the `CLK` frequency and `VCTRL` in 250 ns steps.
   series, a shortened or gapped window, supplies that did not cover their
   endpoints, or a report that is not from the fleet.
 
-A non-lock is compared with its `_up` unit before it is called a start-up
+A non-lock is compared with its `_up` request before it is called a start-up
 failure. A fault inside a sub-block goes to
 [sg13g2-pll](https://github.com/2AMLogic/sg13g2-pll/issues).

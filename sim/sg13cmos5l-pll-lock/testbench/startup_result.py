@@ -235,6 +235,14 @@ def archive_waveform(path, dest):
             zipped.write(json.dumps(slim, separators=(",", ":")).encode())
 
 
+def portable(text, work):
+    """Drop this host's build directory from paths: artifact paths become relative
+    to the attempt's output directory (as `klt sim --portable-paths` writes them)
+    and the others to the attempt itself. Nothing else is changed."""
+    root = str(work.resolve()) + "/"
+    return text.replace(root + "out/", "").replace(root, "")
+
+
 def collect(work, record, require_batch=True):
     case = json.loads((work / "case.json").read_text())
     record.mkdir(parents=True, exist_ok=False)
@@ -244,13 +252,14 @@ def collect(work, record, require_batch=True):
     for name in names:
         if (work / name).exists():
             shutil.copyfile(work / name, record / name)
+    log = record / "klt.log"
+    if log.exists():
+        log.write_text(portable(log.read_text(), work))
     report = work / "out" / "report.json"
     if not report.is_file():
         report = work / "stdout.json"  # `klt sim --format json` prints the same report
     if report.is_file() and report.stat().st_size:
-        # Artifact paths become relative to the attempt's output directory, as
-        # `klt sim --portable-paths` writes them; nothing else is changed.
-        text = report.read_text().replace(str((work / "out").resolve()) + "/", "")
+        text = portable(report.read_text(), work)
         with (record / "report.json.gz").open("xb") as out:
             with gzip.GzipFile(fileobj=out, mode="wb", mtime=0) as zipped:
                 zipped.write(text.encode())
