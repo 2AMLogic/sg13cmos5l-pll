@@ -39,6 +39,8 @@ class Attribution(unittest.TestCase):
         self.assertAlmostEqual(run["phase_s"], 2e-9, delta=1e-13)
         self.assertAlmostEqual((run["w_up_s"] - run["w_dn_s"]) - (run["d_dn_s"] - run["d_up_s"]),
                                run["phase_s"], delta=1e-13)
+        # UP is high from 0.4 ns, DN from 2.5 ns, and both fall at 3.3 ns
+        self.assertAlmostEqual(run["overlap_s"], 0.8e-9, delta=1e-13)
 
     def test_unlocked_run_has_no_offset(self):
         run = offset.analyse(corner(20e-9))
@@ -119,6 +121,14 @@ class Attribution(unittest.TestCase):
                 self.assertAlmostEqual(out["hand_ideal_pump"]["predicted_shift_s"], shift, delta=1e-15)
                 self.assertEqual(out["hand_ideal_pump"]["agrees"], agrees)
                 self.assertNotIn("ipump_inject", out["share_s"])
+
+    def test_ideal_pump_control_needs_no_transistor_pump_baseline(self):
+        shift = (offset_gen.K_INJECT - 1) * 0.8e-9
+        runs = {"ipump": offset.analyse(corner(0.01e-9)),
+                "ipump_inject": offset.analyse(corner(0.01e-9 + shift))}
+        self.assertTrue(offset.summarise(runs)["hand_ideal_pump"]["agrees"])
+        runs["ipump_inject"]["settled"] = False
+        self.assertNotIn("hand_ideal_pump", offset.summarise(runs))
 
     def test_all_four_together_is_compared_with_the_sum(self):
         phases = {"base100": 2e-9, "mm": 1.9e-9, "leak": 2e-9, "reset_ref": 1.7e-9,
@@ -273,18 +283,40 @@ class BatchReports(unittest.TestCase):
         self.assertIn("missing processes", errors["offset-grid100.request"])
         self.assertIn("'reset_ref'", errors["offset-grid100.request"])
 
-    def test_batch_directory_named_without_the_request_suffix_is_read(self):
-        # current klt strips `.request.json` from a batch-set member's directory name
+    def grade_step_members(self, step25):
+        """Grade a batch with one grid100 row and step25 reports {directory: phase}."""
+        members = {"offset-grid100": ("base100", 2e-9),
+                   **{name: ("base25", late) for name, late in step25.items()}}
         with tempfile.TemporaryDirectory() as work:
-            directory = Path(work) / "offset-step50"
-            directory.mkdir()
-            (directory / "report.json").write_text(json.dumps(
-                {"corners": [{"process": "base50", **corner(2e-9)}]}))
+            for name, (process, late) in members.items():
+                directory = Path(work) / name
+                directory.mkdir()
+                if late is not None:
+                    (directory / "report.json").write_text(json.dumps(
+                        {"corners": [{"process": process, **corner(late)}]}))
             result = subprocess.run([sys.executable, offset.__file__, "--batch-dir", work],
                                     capture_output=True, text=True, check=False)
+        self.assertEqual(result.returncode, 1, result.stderr)  # other members are absent
         data = json.loads(result.stdout)
-        self.assertEqual(data["runs"]["base50"]["verdict"], "locked")
-        self.assertNotIn("offset-step50", {Path(p).parent.name for p in data["report_errors"]})
+        return data, {Path(p).parent.name: why for p, why in data["report_errors"].items()}
+
+    def test_either_batch_directory_name_is_read_alone(self):
+        # current klt strips `.request.json` from a batch-set member's directory name
+        for name in ("offset-step25", "offset-step25.request"):
+            with self.subTest(name=name):
+                data, errors = self.grade_step_members({name: 2.07e-9})
+                self.assertAlmostEqual(data["summary"]["timestep_error_s"], 0.07e-9, delta=1e-13)
+                self.assertNotIn(name, errors)
+
+    def test_two_directories_for_one_member_are_rejected(self):
+        # None: an attempt that left no report must not promote the other one
+        for current, legacy in ((2.07e-9, 2e-9), (None, 2e-9), (2.07e-9, None)):
+            with self.subTest(current=current, legacy=legacy):
+                data, errors = self.grade_step_members(
+                    {"offset-step25": current, "offset-step25.request": legacy})
+                self.assertIn("ambiguous", errors["offset-step25"])
+                self.assertNotIn("base25", data["runs"])
+                self.assertNotIn("timestep_error_s", data["summary"])
 
     def test_refused_batch_cannot_grade_a_previous_attempt(self):
         with tempfile.TemporaryDirectory() as work:

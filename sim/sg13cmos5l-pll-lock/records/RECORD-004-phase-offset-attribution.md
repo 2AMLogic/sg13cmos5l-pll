@@ -123,9 +123,9 @@ The variants were all run at 100 ps. A share smaller than 72 ps is not
 resolved. The offset itself is better stated as 1.98 to 2.05 ns, 1.86 to 1.93 %
 of T_ref.
 
-The open-loop probe below gives the same picture for the pump alone: its
-zero-charge delay is 2.202, 2.207, 2.171, 2.153 and 2.151 ns at 100, 50, 25, 10
-and 5 ps. It moves by 56 ps in all and by 2 ps between the last two.
+These three fleet baselines are the only evidence for the time-step error. A
+local step sweep of the pump alone exists and is not used (see "Excluded: the
+local step sweep").
 
 ## How much each cause explains
 
@@ -152,16 +152,25 @@ leakage and filter shares are also inside it and are not resolved.
 **The sum is not a decomposition.** `reset` and `ipump` each remove the whole
 offset, so the causes are not independent:
 
-- The reset delay is not an error by itself. `ipump` keeps the detector and its
-  826 ps reset pulse, and the offset is gone.
-- The reset delay is what exposes the pump. It fires `UP` and `DN` together for
-  0.83 ns in every cycle, and the transistor pump does not return zero net
-  charge for that pair of pulses.
+- The reset delay is not an error by itself. `ipump` keeps the detector circuit
+  and its reset path, `UP` and `DN` still overlap in every cycle, and the offset
+  is gone. The pulses are not the same ones: their widths change as the loop
+  relocks (table below), and the overlap is longer with the ideal pump, not
+  shorter.
+- The reset delay is what exposes the pump. It holds `UP` and `DN` high together
+  for 0.82 ns in every `base100` cycle, and the transistor pump does not return
+  zero net charge for that pair of pulses.
 - In `reset` the pump receives almost no pulses, so its error is not exercised.
   The price is a dead zone: the phase wanders (standard deviation 131 ps against
   29 ps), and `all4` fails the lock criterion.
 
-In lock the `UP` pulse is 2007 ps longer than the `DN` pulse. At 10 µA that is
+| Mean over 18 cycles, 1.65 V crossings | `base100` | `ipump` |
+|---|---|---|
+| `UP` width (ps) | 2833.3 | 910.6 |
+| `DN` width (ps) | 826.1 | 911.1 |
+| Both high, `overlap_s` (ps) | 817.7 | 891.1 |
+
+In `base100` the `UP` pulse is 2007 ps longer than the `DN` pulse. At 10 µA that is
 20 fC per cycle that the pump fails to deliver.
 
 `reset_ref` sits 134 ps above `base100`. With buffering the detector no longer
@@ -224,11 +233,12 @@ exists.
 
 ## Open-loop probes of the pump
 
-Four single ngspice 47 runs on the dispatch host, not fleet runs: the pinned
+Three single ngspice 47 runs on the dispatch host, not fleet runs: the pinned
 `pfd`, `cp` and `loop_filter` only, with ideal `REF` and `FB` edges a set delay
-apart. Each measures the charge the pump puts into the filter in the second
-reference cycle. Maximum step 10 ps unless stated; decks and logs are
-`reports/offset-openloop*.sp` and `.log`.
+apart. Each is one transient at a maximum step of 10 ps, with four or six copies
+of the circuit side by side, and measures the charge the pump puts into the
+filter in the second reference cycle. Decks and logs are
+`reports/offset-openloop{,2,3}.sp` and `.log`.
 
 They differ from the closed loop: no VCO, divider or lock detector, so the
 detector's pulses are narrower (733 against 826 ps) and `FB` has an ideal edge.
@@ -241,7 +251,7 @@ detector's pulses are narrower (733 against 826 ps) and `FB` has an ideal edge.
 - The charge crosses zero at **2.15 ns**. The closed loop settles at 1.98 to
   2.05 ns. The offset therefore needs only the detector, pump and filter.
 - The first nanosecond of extra `UP` adds 3.6 fC, not 10 fC.
-- Repeats at 2 ns in three of the decks read −1.18, −1.15 and −1.13 fC.
+- Repeats at 2 ns in the first and third decks read −1.18 and −1.15 fC.
 
 Equal pulses, one change per arm (`offset-openloop2`):
 
@@ -257,6 +267,14 @@ Equal pulses, one change per arm (`offset-openloop2`):
 
 Before the pulse the UP leg's switch node is above the dump node by 0.47 V at
 0.80 V, 0.11 V at 1.19 V, 0.02 V at 1.65 V and 0.01 V at 2.10 V.
+
+### Excluded: the local step sweep
+
+A fourth local deck, `reports/offset-openloop4.sp`, ran five transients in one
+process: two delays at each of five maximum steps. That is a grid, and issue #31
+allows grids on the fleet only. **Its results support nothing in this record.**
+The deck and log stay in `reports/` because evidence is not deleted. A step
+sweep of the pump alone would have to be rerun as a `klt sim` request.
 
 ## Largest cause, and what to do about it
 

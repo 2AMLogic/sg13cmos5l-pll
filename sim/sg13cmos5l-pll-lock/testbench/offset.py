@@ -15,7 +15,7 @@ On cycles with both detector pulses, the exact identity is
     phase = (w_UP - w_DN) - (d_DN - d_UP) + (fall_DN - fall_UP)
 
 where w is pulse width and d is the delay from REF or FB to the corresponding
-detector output. A static share or hand comparison needs both of its runs to be
+detector output. `overlap` is the time both outputs are high. A static share or hand comparison needs both of its runs to be
 `settled`: locked, with the mean phase of each third of the window within
 40 ps of the others. Cause shares use base100 minus the variant, except reset
 and skew, which use their matched buffered reference reset_ref. `filter` is the
@@ -67,7 +67,8 @@ def detector_rows(pairs, edges):
         d = next((p for p in dn if fb <= p[0] <= fb + 5e-9), None)
         if u is not None and d is not None:
             yield {"pulse_phase": fb - ref, "w_up": u[1] - u[0], "w_dn": d[1] - d[0],
-                   "d_up": u[0] - ref, "d_dn": d[0] - fb, "fall_skew": d[1] - u[1]}
+                   "d_up": u[0] - ref, "d_dn": d[0] - fb, "fall_skew": d[1] - u[1],
+                   "overlap": max(0.0, min(u[1], d[1]) - max(u[0], d[0]))}
 
 
 def analyse(corner):
@@ -112,7 +113,7 @@ def analyse(corner):
     elif len(rows) < MIN_CYCLES:
         out["pulse_reason"] = f"only {len(rows)} cycles with both UP and DN pulses"
     else:
-        for key in ("pulse_phase", "w_up", "w_dn", "d_up", "d_dn", "fall_skew"):
+        for key in ("pulse_phase", "w_up", "w_dn", "d_up", "d_dn", "fall_skew", "overlap"):
             out[f"{key}_s"] = statistics.fmean(r[key] for r in rows)
     for node in ("upx", "dnx"):  # charge-pump drive, before the pump's own inverters
         if all(f"t_{node}_{e}" in edges for e in ("rise", "fall")):
@@ -129,6 +130,9 @@ def summarise(runs):
     unsettled = sorted(n for n, r in runs.items() if "phase_s" in r and not r.get("settled"))
     if unsettled:
         out["unsettled"] = unsettled  # raw statistics stay in runs; no share or agreement
+    if "ipump" in phase and "ipump_inject" in phase:  # needs no transistor-pump baseline
+        out["hand_ideal_pump"] = hand(K_INJECT - 1, runs["ipump_inject"].get("w_dn_s"),
+                                      phase["ipump_inject"] - phase["ipump"])
     if "base100" not in phase:
         return out
     base = phase["base100"]
@@ -159,9 +163,6 @@ def summarise(runs):
                               phase["inject"] - base),
                        "mm_predicted_shift_s": ((IDN - IUP) / IUP * base_w_dn
                                                 if base_w_dn is not None else None)}
-    if "ipump" in phase and "ipump_inject" in phase:
-        out["hand_ideal_pump"] = hand(K_INJECT - 1, runs["ipump_inject"].get("w_dn_s"),
-                                      phase["ipump_inject"] - phase["ipump"])
     return out
 
 
@@ -196,11 +197,22 @@ def collect_reports(reports):
     return runs, errors
 
 
-def batch_report(batch_dir, stem):
-    """A batch-set member's report: klt names its directory after the request file
-    with `.request.json` stripped; clients before that left `.request` on."""
-    legacy = batch_dir / f"offset-{stem}.request" / "report.json"
-    return legacy if legacy.is_file() else batch_dir / f"offset-{stem}" / "report.json"
+def batch_reports(batch_dir):
+    """The report of every batch-set member, and the members that have two.
+
+    klt names a member's directory after the request file with `.request.json`
+    stripped; clients before that left `.request` on. If both directories exist,
+    nothing says which attempt is meant, so neither is read.
+    """
+    reports, errors = [], {}
+    for stem, (_, processes) in REQUESTS.items():
+        current, legacy = (batch_dir / f"offset-{stem}{suffix}" for suffix in ("", ".request"))
+        if current.exists() and legacy.exists():
+            errors[str(current / "report.json")] = (
+                f"ambiguous batch member: {legacy.name} also exists, neither was read")
+        else:
+            reports.append(((legacy if legacy.exists() else current) / "report.json", processes))
+    return reports, errors
 
 
 def main():
@@ -211,12 +223,13 @@ def main():
     args = parser.parse_args()
     if bool(args.reports) == (args.batch_dir is not None):
         parser.error("supply report paths or --batch-dir")
+    ambiguous = {}
     if args.batch_dir is not None:
-        reports = [(batch_report(args.batch_dir, stem), processes)
-                   for stem, (_, processes) in REQUESTS.items()]
+        reports, ambiguous = batch_reports(args.batch_dir)
     else:
         reports = [(path, None) for path in args.reports]
     runs, errors = collect_reports(reports)
+    errors.update(ambiguous)
     result = {"runs": runs, "summary": summarise(runs)}
     if errors:
         result["report_errors"] = errors
