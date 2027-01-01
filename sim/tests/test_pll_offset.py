@@ -108,6 +108,17 @@ class Attribution(unittest.TestCase):
         self.assertAlmostEqual(out["sum_of_four_s"], 0.601e-9, delta=1e-13)
         self.assertAlmostEqual(out["residual_after_sum_s"], 1.399e-9, delta=1e-13)
         self.assertTrue(out["hand"]["agrees"])
+        self.assertNotIn("hand_ideal_pump", out)
+
+    def test_ideal_pump_control_of_the_hand_calculation(self):
+        shift = (offset_gen.K_INJECT - 1) * 0.8e-9
+        for late, agrees in ((shift, True), (1.3 * shift, False)):
+            with self.subTest(agrees=agrees):
+                phases = {"base100": 2e-9, "ipump": 0.01e-9, "ipump_inject": 0.01e-9 + late}
+                out = offset.summarise({n: offset.analyse(corner(p)) for n, p in phases.items()})
+                self.assertAlmostEqual(out["hand_ideal_pump"]["predicted_shift_s"], shift, delta=1e-15)
+                self.assertEqual(out["hand_ideal_pump"]["agrees"], agrees)
+                self.assertNotIn("ipump_inject", out["share_s"])
 
     def test_all_four_together_is_compared_with_the_sum(self):
         phases = {"base100": 2e-9, "mm": 1.9e-9, "leak": 2e-9, "reset_ref": 1.7e-9,
@@ -223,6 +234,18 @@ quit
                 (("base100", 2e-9), ("reset_ref", 1.7e-9), ("skew", 1.6e-9))}
         self.assertAlmostEqual(offset.summarise(runs)["share_s"]["skew"], 0.1e-9, delta=1e-13)
 
+    def test_control_deck_differs_from_the_ideal_pump_only_in_its_dn_current(self):
+        top = "\n" + (offset_gen.SNAPSHOTS / "lock.pll_top.spice").read_text()
+        ideal = offset_gen.top_variant(top, "test", offset_gen.VARIANTS["ipump"])
+        control = offset_gen.top_variant(top, "test", offset_gen.VARIANTS["ipump_inject"])
+        self.assertEqual(control.count("-1.2*(0.5*(1+tanh((v(dn)-1.65)/0.1)))"), 1)
+        self.assertEqual(control.replace("-1.2*(0.5*", "-(0.5*"), ideal)
+        # its transistor pump, which only loads the detector, keeps the nominal bias
+        cards = offset_gen.library("Irefbn 0 ibn dc 10u\nIrefcn 0 icn dc 10u\nX pll_top\n")
+        section = cards[cards.index(".lib ipump_inject"):]
+        self.assertIn("Irefbn 0 ibn dc 10.000000u", section)
+        self.assertNotIn("ipump_inject", offset_gen.REQUESTS["grid100"][1])
+
     def test_reset_decks_differ_only_in_overlap_suppression(self):
         top = "\n" + (offset_gen.SNAPSHOTS / "lock.pll_top.spice").read_text()
         reference = offset_gen.top_variant(top, "test", offset_gen.VARIANTS["reset_ref"])
@@ -246,7 +269,7 @@ class BatchReports(unittest.TestCase):
         self.assertIn("baseline_s", data["summary"])
         errors = {Path(path).parent.name: reason for path, reason in data["report_errors"].items()}
         self.assertEqual(errors.keys(), {"offset-grid100.request", "offset-step50",
-                                         "offset-step25"})
+                                         "offset-step25", "offset-control100"})
         self.assertIn("missing processes", errors["offset-grid100.request"])
         self.assertIn("'reset_ref'", errors["offset-grid100.request"])
 
@@ -295,7 +318,7 @@ esac
             data = json.loads(attempts[0].read_text())
         self.assertEqual(result.returncode, 4, result.stderr)
         self.assertEqual(data["runs"], {})
-        self.assertEqual(len(data["report_errors"]), 3)
+        self.assertEqual(len(data["report_errors"]), len(offset_gen.REQUESTS))
 
 
 if __name__ == "__main__":

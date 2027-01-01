@@ -3,7 +3,7 @@
 
     python3 offset_gen.py <workdir>   (after sim/tools/fetch-reuse.py; needs PDK_ROOT)
 
-Writes three `klt sim` requests and the DC probe deck <workdir>/dc.sp. Every
+Writes four `klt sim` requests and the DC probe deck <workdir>/dc.sp. Every
 variant is the lock bench of `gen.py` with one (or a named set of) substitution
 made in generated copies; nothing in the pinned cells or design/ is edited.
 
@@ -14,7 +14,8 @@ and design/ have since moved to `bias_trim` (#29) and are not used for either.
 All variants share one deck (tb.sp) that defines one `pll_top_<variant>` each. A
 `klt sim` process entry selects a variant through a section of variants.lib,
 which instantiates it and the NMOS bias sources. The 100 ps variants share a
-request, and the 50 ps and 25 ps baselines have their own requests.
+request, and the 50 ps and 25 ps baselines have their own requests. The control
+of the hand calculation (an ideal pump with a known mismatch) has its own too.
 """
 import json
 import os
@@ -52,9 +53,13 @@ VARIANTS = {  # name: substitutions
     "skew": ("buffer", "skew"),
     "ipump": ("ipump",),
     "allideal": ("ipump", "leak", "reset", "filter"),
+    # positive control of the hand calculation: the ideal pump with a known mismatch
+    "ipump_inject": ("ipump", "idn"),
 }
+CONTROLS = ("ipump_inject",)
 REQUESTS = {  # request: (maximum time step, {process name: variant})
-    "grid100": ("100p", {n: n for n in VARIANTS}),
+    "grid100": ("100p", {n: n for n in VARIANTS if n not in CONTROLS}),
+    "control100": ("100p", {n: n for n in CONTROLS}),
     "step50": ("50p", {"base50": "base100"}),
     "step25": ("25p", {"base25": "base100"}),
 }
@@ -122,9 +127,11 @@ def top_variant(top, name, subs):
     if "ipump" in subs:
         # the transistor pump keeps running into a source held at 1.19 V (its bias
         # pins stay loaded); an ideal pump of equal currents drives the filter
+        # "idn": the ideal DN current alone is K_INJECT times the UP current
+        down = f"{K_INJECT:g}*{step(dn)}" if "idn" in subs else step(dn)
         body = once(body, "\nXCP up dn IBP ICP IBN ICN vctrl ",
                     f"\nVdump vdump 0 {VC0}"
-                    f"\nBip 0 vctrl I={IUP:.6e}*({step(up)}-{step(dn)})"
+                    f"\nBip 0 vctrl I={IUP:.6e}*({step(up)}-{down})"
                     f"\nXCP {up} {dn} IBP ICP IBN ICN vdump ")
     else:
         body = once(body, "\nXCP up dn ", f"\nXCP {up} {dn} ")

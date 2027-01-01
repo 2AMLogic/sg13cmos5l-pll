@@ -24,7 +24,9 @@ AC response alone: both sides have the same DC drain. The hand calculation for
 
     shift = (I_DN(inject) - I_DN(base)) / I_UP * w_DN
 
-(positive: more DN current makes FB later), accepted within 25 %.
+(positive: more DN current makes FB later), accepted within 25 %. The same
+calculation is made for the ideal pump (`ipump_inject` against `ipump`), whose DN
+current alone is raised by the same factor: a control that can pass.
 """
 import argparse
 import gzip
@@ -34,7 +36,7 @@ from bisect import bisect_left
 from pathlib import Path
 
 import lock
-from offset_gen import IDN, IDN_INJECT, IUP, REQUESTS
+from offset_gen import IDN, IDN_INJECT, IUP, K_INJECT, REQUESTS
 
 FREF = 9.375e6  # the operating point of RECORD-001
 SINCE, TSTOP = 3e-6, 5e-6
@@ -152,18 +154,23 @@ def summarise(runs):
         if "sum_of_four_s" in out:  # compare combined and individual changes without the buffer shift
             out["interaction_s"] = shares["all4"] - out["sum_of_four_s"]
     if "inject" in phase:
-        w_dn = runs["inject"].get("w_dn_s")
         base_w_dn = runs["base100"].get("w_dn_s")
-        predicted = (IDN_INJECT - IDN) / IUP * w_dn if w_dn is not None else None
-        measured = phase["inject"] - base
-        ratio = measured / predicted if predicted else None
-        out["hand"] = {"w_dn_s": w_dn, "predicted_shift_s": predicted,
-                       "simulated_shift_s": measured,
-                       "ratio": ratio,
-                       "agrees": abs(ratio - 1) <= HAND_TOL if ratio is not None else None,
+        out["hand"] = {**hand((IDN_INJECT - IDN) / IUP, runs["inject"].get("w_dn_s"),
+                              phase["inject"] - base),
                        "mm_predicted_shift_s": ((IDN - IUP) / IUP * base_w_dn
                                                 if base_w_dn is not None else None)}
+    if "ipump" in phase and "ipump_inject" in phase:
+        out["hand_ideal_pump"] = hand(K_INJECT - 1, runs["ipump_inject"].get("w_dn_s"),
+                                      phase["ipump_inject"] - phase["ipump"])
     return out
+
+
+def hand(mismatch, w_dn, measured):
+    """Compare a simulated shift with (DN current change / UP current) x DN pulse width."""
+    predicted = mismatch * w_dn if w_dn is not None else None
+    ratio = measured / predicted if predicted else None
+    return {"w_dn_s": w_dn, "predicted_shift_s": predicted, "simulated_shift_s": measured,
+            "ratio": ratio, "agrees": abs(ratio - 1) <= HAND_TOL if ratio is not None else None}
 
 
 def collect_reports(reports):

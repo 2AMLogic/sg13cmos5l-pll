@@ -23,7 +23,7 @@ RECORD-003's "Not done" list is answered here, except as stated under "Open".
 | Netlist level | **schematic**. Sub-blocks from `sg13g2-pll` `ed38c2847a5e5288d55516b733421a5e5ed4a6c4` (hashes in `reuse.lock.json`) |
 | Circuit | that of RECORD-001: `netlist-snapshots/lock.tb.spice` and `lock.pll_top.spice` (this repo at `150b21b`), **not** the current `pll_top` with `bias_trim` |
 | Bias | **ideal** 10 µA sources on `IBP`, `ICP`, `IBN`, `ICN`; not `bias_trim` (#29) |
-| Generator | `testbench/offset_gen.py` at the commit that adds this record (`f483d20` plus the batch options below). Decks as run: `netlist-snapshots/offset.tb.spice`, `offset.variants.spice`, `offset.variants.lib` |
+| Generator | `testbench/offset_gen.py` at the commit that adds this record (`f483d20` plus the batch options below). Decks as run: `netlist-snapshots/offset.tb.spice`, `offset.variants.spice`, `offset.variants.lib`. The generator now appends the `ipump_inject` control to the last two and changes nothing else in them |
 | PDK | IHP-Open-PDK `f7bca32694fe3d58be0cc7d9df4b9f5db7161a14`, `ihp-sg13cmos5l`, models staged with each request |
 | Point | `mos_tt`, `res_typ`, `cap_typ`, 27 °C, 3.3 V, `REF` 9.375 MHz, N = 64, `B0` = `B1` = 0, `VCTRL` starting at 1.19 V |
 | Window | transient 0 to 5 µs; phase over the 18 reference cycles from 3 µs. T_ref = 106.67 ns, so the 5 % limit is 5333 ps |
@@ -57,6 +57,13 @@ Two things differ from the commands in #38:
   ([klayout-tools#12107](https://github.com/2AMLogic/klayout-tools/issues/12107)).
 - One launch was refused once for capacity (`batch_no_capacity`, limit
   `shared_vcpu_budget`) and started after a 26 s wait.
+
+**A fourteenth run was refused and did not run.** `ipump_inject`, the control of
+the hand calculation described below, was submitted at 18:55 UTC on 2027-01-01
+as `klt-sim-02660c90e50b3b9354e56597ba5f`. The fleet refused the launch five
+times in the 600 s wait (`batch_no_capacity`, shared vCPU budget exceeded). The
+queued job was then cancelled. It was not run locally. The request and the
+refusals are `reports/offset-control100-refused.*`.
 
 ## Results
 
@@ -208,6 +215,13 @@ calculation the issue asked for.
 The extra bias also moves the pump's idle dump node: it sits 2 mV above `VCTRL`
 at nominal bias and 12 mV below it with 12 µA.
 
+**A control that could pass has not run.** `ipump_inject` is the ideal pump with
+its DN current alone raised by 20 %. The same calculation should hold there,
+which would show that the bench and the formula are sound and that the failure
+belongs to the transistor pump. The fleet refused it for capacity (above), so
+that is not shown. `offset.py` reports it as `hand_ideal_pump` once the run
+exists.
+
 ## Open-loop probes of the pump
 
 Four single ngspice 47 runs on the dispatch host, not fleet runs: the pinned
@@ -276,7 +290,8 @@ bands and frequencies. No corner was run here.
 
 ## Open
 
-- The hand calculation fails, as above.
+- The hand calculation fails, as above. Its control, `ipump_inject`, is written
+  and tested but has not run.
 - The time-step error is not converged, and a finer closed-loop run does not fit
   the fleet's job limit for this PDK.
 - `skew` needs a longer window before it can be given a share.
@@ -288,7 +303,7 @@ bands and frequencies. No corner was run here.
 
 ```sh
 export PDK_ROOT=/path/to/pinned/IHP-Open-PDK
-sim/sg13cmos5l-pll-lock/testbench/run-offset.sh          # all three requests
+sim/sg13cmos5l-pll-lock/testbench/run-offset.sh          # all four requests
 python3 sim/sg13cmos5l-pll-lock/testbench/offset.py \
     sim/sg13cmos5l-pll-lock/reports/offset-{step50,grid100,step25}.sim.json.gz
 ```
