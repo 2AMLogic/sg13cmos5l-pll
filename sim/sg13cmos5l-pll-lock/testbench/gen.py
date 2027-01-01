@@ -1,11 +1,16 @@
 #!/usr/bin/env python3
-"""Write the `klt sim` requests of the whole-PLL lock bench (issue #3).
+"""Write the `klt sim` requests of the whole-PLL lock bench (issues #3, #29).
 
     python3 gen.py <workdir>     (after sim/tools/fetch-reuse.py; needs PDK_ROOT)
 
-Two requests share one deck body: `lock` (the circuit as drawn, started at the
-sibling's operating point and cold at VCTRL = 0 V and VCTRL = supply) and
-`swapped` (negative control: the charge pump's UP and DN exchanged in pll_top).
+`pll_top` carries its own `bias_trim`, fed by an ideal 10 uA into IREF. One
+request per entry of RUNS, in <workdir>/<name>/. Two operating points:
+
+* 9.375 MHz, N = 64 -- the point of the earlier ideal-bias run (RECORD-001).
+  spec/trim-rule.md has no entry for it; code 3 is nominally the same 10 uA.
+* 9 MHz, N = 66 -- a point the trim rule lists, band 00, code 2.
+
+Each has a control with the deliberately wrong code 7 (80 uA).
 """
 import json
 import os
@@ -17,30 +22,38 @@ sys.path.insert(0, str(ROOT / "sim"))
 from harness import reuse  # noqa: E402
 
 BLOCKS = ("pfd", "cp", "loop_filter", "vco", "divider_chain", "lock_detector")
+PINNED_NETLISTS = tuple(f"design/sg13cmos5l/netlist/{b}.spice" for b in BLOCKS)
+LOCAL_NETLISTS = ("bias_trim.spice", "pll_top.spice")
 VDD = 3.3
-FREF = 9.375e6
 TSTOP = "10000n"
 # sibling operating point (row7/pll_3v3.cir), ground, supply
 STARTS = {"warm": 1.23, "cold_low": 0.0, "cold_high": VDD}
+RUNS = {
+    "trim-code3": {"fref": 9.375e6, "n": 64, "code": 3, "starts": ["warm", "cold_low", "cold_high"]},
+    "trim-code7-wrong": {"fref": 9.375e6, "n": 64, "code": 7, "starts": ["warm"]},
+    "rule-code2": {"fref": 9e6, "n": 66, "code": 2, "starts": ["warm"]},
+    "rule-code7-wrong": {"fref": 9e6, "n": 66, "code": 7, "starts": ["warm"]},
+}
 FLOPS = [f"xd{i}.xdff{x}" for i in range(6) for x in "qm"] + ["xfrt"]
 
 
-def bench(swapped):
-    lines = ["* pll_top closed loop, mos_tt 27 C 3.3 V" + (" -- UP/DN SWAPPED" if swapped else ""),
-             ".param vc0=1.23"]
+def bench(run):
+    fref, n, code = run["fref"], run["n"], run["code"]
+    lines = [f"* pll_top closed loop, mos_tt 27 C 3.3 V, f_ref {fref:g} Hz, N {n}, band 00, "
+             f"trim code {code}", ".param vc0=1.23"]
     lines += [f".include {b}.spice" for b in BLOCKS]
-    lines += [".include pll_top.spice",
-              ".global sub!",
-              "Vsub sub! 0 dc 0"]
-    lines += [f"Vdd_{n} vdd_{n} 0 dc {VDD}" for n in ("pfd", "cp", "vco", "div", "ld")]
-    half = 0.5 / FREF - 100e-12
-    lines += [f"Vref ref 0 pulse(0 {VDD} 0 100p 100p {half:.6e} {1 / FREF:.6e})",
+    lines += [f".include {name}" for name in LOCAL_NETLISTS]
+    lines += [".global sub!", "Vsub sub! 0 dc 0"]
+    lines += [f"Vdd_{d} vdd_{d} 0 dc {VDD}" for d in ("pfd", "cp", "bias", "vco", "div", "ld")]
+    half = 0.5 / fref - 100e-12
+    lines += [f"Vref ref 0 pulse(0 {VDD} 0 100p 100p {half:.6e} {1 / fref:.6e})",
               "Vb0 b0 0 dc 0", "Vb1 b1 0 dc 0"]
-    lines += [f"Vp{i} p{i} 0 dc 0" for i in range(6)]
-    lines += ["Irefbp ibp 0 dc 10u", "Irefcp icp 0 dc 10u",
-              "Irefbn 0 ibn dc 10u", "Irefcn 0 icn dc 10u",
-              "Xpll ref p0 p1 p2 p3 p4 p5 b0 b1 ibp icp ibn icn clk lock",
-              "+ vdd_pfd vdd_cp vdd_vco vdd_div vdd_ld 0 0 pll_top",
+    lines += [f"Vp{i} p{i} 0 dc {VDD * ((n - 64) >> i & 1):g}" for i in range(6)]
+    lines += [f"Vt{i} t{i} 0 dc {VDD * (code >> i & 1):g}" for i in range(3)]
+    lines += ["* external reference current, into IREF (DR-001)",
+              "Iref vdd_bias iref dc 10u",
+              "Xpll ref p0 p1 p2 p3 p4 p5 b0 b1 t2 t1 t0 iref clk lock",
+              "+ vdd_pfd vdd_cp vdd_bias vdd_vco vdd_div vdd_ld 0 0 pll_top",
               "* initial conditions: control voltage and the filter's internal node",
               ".ic v(xpll.vctrl)={vc0} v(xpll.xlf.nz)={vc0}",
               "* symmetry breaking: VCO ring node and the divider flops (no reset)",
@@ -65,8 +78,11 @@ def measurements():
     out += [meas(f"lock_{k}", f"{k} v(lock) from=8000n to={TSTOP}")
             for k in ("avg", "max", "min")]
     out += [crossings("t_ref", "v(ref)", 500), crossings("t_fb", "v(xpll.fb)", 2000),
-            crossings("t_clk", "v(clk)", 4000, "7800n"),
+            crossings("t_clk", "v(clk)", 5000, "7800n"),
             crossings("t_lock", "v(lock)", 1000)]
+    out += [meas(f"{p}_avg", f"avg v(xpll.{p}) from=8000n to={TSTOP}")
+            for p in ("ibp", "icp", "ibn", "icn")]
+    out += [meas("iref_avg", f"avg v(iref) from=8000n to={TSTOP}")]
     return out
 
 
@@ -92,7 +108,8 @@ def request(netlist, starts):
             "osdi_preload": [osdi + o for o in ("psp103.osdi", "psp103_nqs.osdi", "mosvar.osdi",
                                                 "r3_cmc.osdi", "cap_cmomi.osdi")],
             "ngspice_init": ["set numdgt=12", "set num_threads=4"],
-            "save_vectors": ["v(ref)", "v(xpll.fb)", "v(xpll.vctrl)", "v(clk)", "v(lock)"],
+            "save_vectors": ["v(ref)", "v(xpll.fb)", "v(xpll.vctrl)", "v(clk)", "v(lock)",
+                             "v(iref)", "v(xpll.ibp)", "v(xpll.icp)", "v(xpll.ibn)", "v(xpll.icn)"],
             "timeout_s": 7000,
         },
         "backend": "batch",
@@ -103,26 +120,17 @@ def request(netlist, starts):
 
 def main():
     work = Path(sys.argv[1])
-    work.mkdir(parents=True, exist_ok=True)
-    pinned = reuse.load_inputs(
-        [f"design/sg13cmos5l/netlist/{b}.spice" for b in BLOCKS])
-    for item in pinned:
-        (work / Path(item.path).name).write_bytes(item.data)
-    top = (ROOT / "design/netlist/pll_top.spice").read_text()
-    (work / "pll_top.spice").write_text(top)
-    if top.count("\nXCP up dn ") != 1:
-        raise SystemExit("pll_top.spice: expected exactly one `XCP up dn` instance")
-    swapped = work / "swapped"
-    swapped.mkdir(exist_ok=True)
-    for item in pinned:
-        (swapped / Path(item.path).name).write_bytes(item.data)
-    (swapped / "pll_top.spice").write_text(top.replace("\nXCP up dn ", "\nXCP dn up "))
-    (work / "tb.sp").write_text(bench(False))
-    (swapped / "tb.sp").write_text(bench(True))
-    (work / "lock.request.json").write_text(
-        json.dumps(request("tb.sp", list(STARTS)), indent=1) + "\n")
-    (swapped / "swapped.request.json").write_text(
-        json.dumps(request("tb.sp", ["warm"]), indent=1) + "\n")
+    pinned = reuse.load_inputs(PINNED_NETLISTS)
+    for name, run in RUNS.items():
+        out = work / name
+        out.mkdir(parents=True, exist_ok=True)
+        for item in pinned:
+            (out / Path(item.path).name).write_bytes(item.data)
+        for local in LOCAL_NETLISTS:
+            (out / local).write_bytes((ROOT / "design/netlist" / local).read_bytes())
+        (out / "tb.sp").write_text(bench(run))
+        (out / f"{name}.request.json").write_text(
+            json.dumps(request("tb.sp", run["starts"]), indent=1) + "\n")
 
 
 if __name__ == "__main__":

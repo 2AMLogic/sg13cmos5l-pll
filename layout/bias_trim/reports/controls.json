@@ -1,0 +1,58 @@
+{
+ "drc_metal1_space": {
+  "status": "violations",
+  "rule_counts": {
+   "metal1.space.1": 1
+  }
+ },
+ "lvs_mos_width": {
+  "planted": "XMSN1 w=2u -> w=2.5u",
+  "status": "mismatch",
+  "counts": {
+   "nets": {
+    "layout": 95,
+    "reference": 95,
+    "matched": 91
+   },
+   "devices": {
+    "layout": 2896,
+    "reference": 2896,
+    "matched": 2895
+   },
+   "pins": {
+    "layout": 10,
+    "reference": 10,
+    "matched": 10
+   }
+  },
+  "error_categories": {
+   "device.property": 1,
+   "topology": 2
+  }
+ },
+ "lvs_resistor_length": {
+  "planted": "XRN l=72u -> l=70u",
+  "status": "mismatch",
+  "counts": {
+   "nets": {
+    "layout": 95,
+    "reference": 95,
+    "matched": 92
+   },
+   "devices": {
+    "layout": 2896,
+    "reference": 2896,
+    "matched": 2895
+   },
+   "pins": {
+    "layout": 10,
+    "reference": 10,
+    "matched": 10
+   }
+  },
+  "error_categories": {
+   "device.property": 2,
+   "topology": 1
+  }
+ }
+}

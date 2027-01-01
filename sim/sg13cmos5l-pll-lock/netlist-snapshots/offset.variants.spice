@@ -1,0 +1,386 @@
+.subckt cp_skew UP DN IBP ICP IBN ICN VOUT VDD VSS
+*.ipin UP
+*.ipin DN
+*.iopin IBP
+*.iopin ICP
+*.iopin IBN
+*.iopin ICN
+*.opin VOUT
+*.iopin VDD
+*.iopin VSS
+BUP UPB 0 V=3.3*(1-(0.5*(1+tanh((v(up)-1.65)/0.1))))
+BDN DNB 0 V=3.3*(1-(0.5*(1+tanh((v(dn)-1.65)/0.1))))
+XLEGP IBP ICP UP UPB VOUT VDUMP VDD cp_leg_p
+XLEGN IBN ICN DN DNB VOUT VDUMP VSS cp_leg_n
+XBUF VOUT IBN IBP VDUMP VDD VSS cp_dumpbuf
+XMBP nxp IBP VDD VDD sg13_hv_pmos w=24u l=1u ng=1 m=1
+XMBPC IBP ICP nxp VDD sg13_hv_pmos w=24u l=1u ng=1 m=1
+XMCP ICP ICP VDD VDD sg13_hv_pmos w=6u l=3u ng=1 m=1
+XMBN nxn IBN VSS VSS sg13_hv_nmos w=8u l=1u ng=1 m=1
+XMBNC IBN ICN nxn VSS sg13_hv_nmos w=8u l=1u ng=1 m=1
+XMCN ICN ICN VSS VSS sg13_hv_nmos w=2u l=3u ng=1 m=1
+.ends
+.subckt loop_filter_ideal VCTRL VSS
+R1 VCTRL NZ 3.476400e+05
+C1 NZ VSS 1.691200e-12
+C2 VCTRL VSS 1.001500e-13
+.ends
+.subckt pll_top_base100 REF P0 P1 P2 P3 P4 P5 B0 B1 IBP ICP IBN ICN CLK LOCK VDD_PFD VDD_CP VDD_VCO VDD_DIV VDD_LD VSS GND_VCO
+*.ipin REF
+*.ipin P0
+*.ipin P1
+*.ipin P2
+*.ipin P3
+*.ipin P4
+*.ipin P5
+*.ipin B0
+*.ipin B1
+*.iopin IBP
+*.iopin ICP
+*.iopin IBN
+*.iopin ICN
+*.opin CLK
+*.opin LOCK
+*.iopin VDD_PFD
+*.iopin VDD_CP
+*.iopin VDD_VCO
+*.iopin VDD_DIV
+*.iopin VDD_LD
+*.iopin VSS
+*.iopin GND_VCO
+XPFD REF fb up dn VDD_PFD VSS pfd
+Bupx upx VSS V=v(up,VSS)
+Bdnx dnx VSS V=v(dn,VSS)
+XCP up dn IBP ICP IBN ICN vctrl VDD_CP VSS cp
+XLF vctrl VSS loop_filter
+XVCO vctrl B0 B1 CLK VDD_VCO GND_VCO vco
+XDIV CLK CLK P0 P1 P2 P3 P4 P5 fb divout VDD_DIV VSS divider_chain
+XLD up dn LOCK VDD_LD VSS lock_detector
+.ends
+.subckt pll_top_mm REF P0 P1 P2 P3 P4 P5 B0 B1 IBP ICP IBN ICN CLK LOCK VDD_PFD VDD_CP VDD_VCO VDD_DIV VDD_LD VSS GND_VCO
+*.ipin REF
+*.ipin P0
+*.ipin P1
+*.ipin P2
+*.ipin P3
+*.ipin P4
+*.ipin P5
+*.ipin B0
+*.ipin B1
+*.iopin IBP
+*.iopin ICP
+*.iopin IBN
+*.iopin ICN
+*.opin CLK
+*.opin LOCK
+*.iopin VDD_PFD
+*.iopin VDD_CP
+*.iopin VDD_VCO
+*.iopin VDD_DIV
+*.iopin VDD_LD
+*.iopin VSS
+*.iopin GND_VCO
+XPFD REF fb up dn VDD_PFD VSS pfd
+Bupx upx VSS V=v(up,VSS)
+Bdnx dnx VSS V=v(dn,VSS)
+XCP up dn IBP ICP IBN ICN vctrl VDD_CP VSS cp
+XLF vctrl VSS loop_filter
+XVCO vctrl B0 B1 CLK VDD_VCO GND_VCO vco
+XDIV CLK CLK P0 P1 P2 P3 P4 P5 fb divout VDD_DIV VSS divider_chain
+XLD up dn LOCK VDD_LD VSS lock_detector
+.ends
+.subckt pll_top_leak REF P0 P1 P2 P3 P4 P5 B0 B1 IBP ICP IBN ICN CLK LOCK VDD_PFD VDD_CP VDD_VCO VDD_DIV VDD_LD VSS GND_VCO
+*.ipin REF
+*.ipin P0
+*.ipin P1
+*.ipin P2
+*.ipin P3
+*.ipin P4
+*.ipin P5
+*.ipin B0
+*.ipin B1
+*.iopin IBP
+*.iopin ICP
+*.iopin IBN
+*.iopin ICN
+*.opin CLK
+*.opin LOCK
+*.iopin VDD_PFD
+*.iopin VDD_CP
+*.iopin VDD_VCO
+*.iopin VDD_DIV
+*.iopin VDD_LD
+*.iopin VSS
+*.iopin GND_VCO
+XPFD REF fb up dn VDD_PFD VSS pfd
+Bupx upx VSS V=v(up,VSS)
+Bdnx dnx VSS V=v(dn,VSS)
+Ileak VSS vctrl dc 1.4494724861e-12
+XCP up dn IBP ICP IBN ICN vctrl VDD_CP VSS cp
+XLF vctrl VSS loop_filter
+XVCO vctrl B0 B1 CLK VDD_VCO GND_VCO vco
+XDIV CLK CLK P0 P1 P2 P3 P4 P5 fb divout VDD_DIV VSS divider_chain
+XLD up dn LOCK VDD_LD VSS lock_detector
+.ends
+.subckt pll_top_reset_ref REF P0 P1 P2 P3 P4 P5 B0 B1 IBP ICP IBN ICN CLK LOCK VDD_PFD VDD_CP VDD_VCO VDD_DIV VDD_LD VSS GND_VCO
+*.ipin REF
+*.ipin P0
+*.ipin P1
+*.ipin P2
+*.ipin P3
+*.ipin P4
+*.ipin P5
+*.ipin B0
+*.ipin B1
+*.iopin IBP
+*.iopin ICP
+*.iopin IBN
+*.iopin ICN
+*.opin CLK
+*.opin LOCK
+*.iopin VDD_PFD
+*.iopin VDD_CP
+*.iopin VDD_VCO
+*.iopin VDD_DIV
+*.iopin VDD_LD
+*.iopin VSS
+*.iopin GND_VCO
+XPFD REF fb up dn VDD_PFD VSS pfd
+Bupx upx VSS V=v(up,VSS)
+Bdnx dnx VSS V=v(dn,VSS)
+XCP upx dnx IBP ICP IBN ICN vctrl VDD_CP VSS cp
+XLF vctrl VSS loop_filter
+XVCO vctrl B0 B1 CLK VDD_VCO GND_VCO vco
+XDIV CLK CLK P0 P1 P2 P3 P4 P5 fb divout VDD_DIV VSS divider_chain
+XLD up dn LOCK VDD_LD VSS lock_detector
+.ends
+.subckt pll_top_reset REF P0 P1 P2 P3 P4 P5 B0 B1 IBP ICP IBN ICN CLK LOCK VDD_PFD VDD_CP VDD_VCO VDD_DIV VDD_LD VSS GND_VCO
+*.ipin REF
+*.ipin P0
+*.ipin P1
+*.ipin P2
+*.ipin P3
+*.ipin P4
+*.ipin P5
+*.ipin B0
+*.ipin B1
+*.iopin IBP
+*.iopin ICP
+*.iopin IBN
+*.iopin ICN
+*.opin CLK
+*.opin LOCK
+*.iopin VDD_PFD
+*.iopin VDD_CP
+*.iopin VDD_VCO
+*.iopin VDD_DIV
+*.iopin VDD_LD
+*.iopin VSS
+*.iopin GND_VCO
+XPFD REF fb up dn VDD_PFD VSS pfd
+Bupx upx VSS V=v(up,VSS)*min(1,max(0,(1.75-v(dn,VSS))/0.20))
+Bdnx dnx VSS V=v(dn,VSS)*min(1,max(0,(1.75-v(up,VSS))/0.20))
+XCP upx dnx IBP ICP IBN ICN vctrl VDD_CP VSS cp
+XLF vctrl VSS loop_filter
+XVCO vctrl B0 B1 CLK VDD_VCO GND_VCO vco
+XDIV CLK CLK P0 P1 P2 P3 P4 P5 fb divout VDD_DIV VSS divider_chain
+XLD up dn LOCK VDD_LD VSS lock_detector
+.ends
+.subckt pll_top_filter REF P0 P1 P2 P3 P4 P5 B0 B1 IBP ICP IBN ICN CLK LOCK VDD_PFD VDD_CP VDD_VCO VDD_DIV VDD_LD VSS GND_VCO
+*.ipin REF
+*.ipin P0
+*.ipin P1
+*.ipin P2
+*.ipin P3
+*.ipin P4
+*.ipin P5
+*.ipin B0
+*.ipin B1
+*.iopin IBP
+*.iopin ICP
+*.iopin IBN
+*.iopin ICN
+*.opin CLK
+*.opin LOCK
+*.iopin VDD_PFD
+*.iopin VDD_CP
+*.iopin VDD_VCO
+*.iopin VDD_DIV
+*.iopin VDD_LD
+*.iopin VSS
+*.iopin GND_VCO
+XPFD REF fb up dn VDD_PFD VSS pfd
+Bupx upx VSS V=v(up,VSS)
+Bdnx dnx VSS V=v(dn,VSS)
+Ilfdc vctrl VSS dc 2.3802487760e-12
+XCP up dn IBP ICP IBN ICN vctrl VDD_CP VSS cp
+XLF vctrl VSS loop_filter_ideal
+XVCO vctrl B0 B1 CLK VDD_VCO GND_VCO vco
+XDIV CLK CLK P0 P1 P2 P3 P4 P5 fb divout VDD_DIV VSS divider_chain
+XLD up dn LOCK VDD_LD VSS lock_detector
+.ends
+.subckt pll_top_all4 REF P0 P1 P2 P3 P4 P5 B0 B1 IBP ICP IBN ICN CLK LOCK VDD_PFD VDD_CP VDD_VCO VDD_DIV VDD_LD VSS GND_VCO
+*.ipin REF
+*.ipin P0
+*.ipin P1
+*.ipin P2
+*.ipin P3
+*.ipin P4
+*.ipin P5
+*.ipin B0
+*.ipin B1
+*.iopin IBP
+*.iopin ICP
+*.iopin IBN
+*.iopin ICN
+*.opin CLK
+*.opin LOCK
+*.iopin VDD_PFD
+*.iopin VDD_CP
+*.iopin VDD_VCO
+*.iopin VDD_DIV
+*.iopin VDD_LD
+*.iopin VSS
+*.iopin GND_VCO
+XPFD REF fb up dn VDD_PFD VSS pfd
+Bupx upx VSS V=v(up,VSS)*min(1,max(0,(1.75-v(dn,VSS))/0.20))
+Bdnx dnx VSS V=v(dn,VSS)*min(1,max(0,(1.75-v(up,VSS))/0.20))
+Ileak VSS vctrl dc -9.3077628991e-13
+XCP upx dnx IBP ICP IBN ICN vctrl VDD_CP VSS cp
+XLF vctrl VSS loop_filter_ideal
+XVCO vctrl B0 B1 CLK VDD_VCO GND_VCO vco
+XDIV CLK CLK P0 P1 P2 P3 P4 P5 fb divout VDD_DIV VSS divider_chain
+XLD up dn LOCK VDD_LD VSS lock_detector
+.ends
+.subckt pll_top_inject REF P0 P1 P2 P3 P4 P5 B0 B1 IBP ICP IBN ICN CLK LOCK VDD_PFD VDD_CP VDD_VCO VDD_DIV VDD_LD VSS GND_VCO
+*.ipin REF
+*.ipin P0
+*.ipin P1
+*.ipin P2
+*.ipin P3
+*.ipin P4
+*.ipin P5
+*.ipin B0
+*.ipin B1
+*.iopin IBP
+*.iopin ICP
+*.iopin IBN
+*.iopin ICN
+*.opin CLK
+*.opin LOCK
+*.iopin VDD_PFD
+*.iopin VDD_CP
+*.iopin VDD_VCO
+*.iopin VDD_DIV
+*.iopin VDD_LD
+*.iopin VSS
+*.iopin GND_VCO
+XPFD REF fb up dn VDD_PFD VSS pfd
+Bupx upx VSS V=v(up,VSS)
+Bdnx dnx VSS V=v(dn,VSS)
+XCP up dn IBP ICP IBN ICN vctrl VDD_CP VSS cp
+XLF vctrl VSS loop_filter
+XVCO vctrl B0 B1 CLK VDD_VCO GND_VCO vco
+XDIV CLK CLK P0 P1 P2 P3 P4 P5 fb divout VDD_DIV VSS divider_chain
+XLD up dn LOCK VDD_LD VSS lock_detector
+.ends
+.subckt pll_top_skew REF P0 P1 P2 P3 P4 P5 B0 B1 IBP ICP IBN ICN CLK LOCK VDD_PFD VDD_CP VDD_VCO VDD_DIV VDD_LD VSS GND_VCO
+*.ipin REF
+*.ipin P0
+*.ipin P1
+*.ipin P2
+*.ipin P3
+*.ipin P4
+*.ipin P5
+*.ipin B0
+*.ipin B1
+*.iopin IBP
+*.iopin ICP
+*.iopin IBN
+*.iopin ICN
+*.opin CLK
+*.opin LOCK
+*.iopin VDD_PFD
+*.iopin VDD_CP
+*.iopin VDD_VCO
+*.iopin VDD_DIV
+*.iopin VDD_LD
+*.iopin VSS
+*.iopin GND_VCO
+XPFD REF fb up dn VDD_PFD VSS pfd
+Bupx upx VSS V=v(up,VSS)
+Bdnx dnx VSS V=v(dn,VSS)
+XCP upx dnx IBP ICP IBN ICN vctrl VDD_CP VSS cp_skew
+XLF vctrl VSS loop_filter
+XVCO vctrl B0 B1 CLK VDD_VCO GND_VCO vco
+XDIV CLK CLK P0 P1 P2 P3 P4 P5 fb divout VDD_DIV VSS divider_chain
+XLD up dn LOCK VDD_LD VSS lock_detector
+.ends
+.subckt pll_top_ipump REF P0 P1 P2 P3 P4 P5 B0 B1 IBP ICP IBN ICN CLK LOCK VDD_PFD VDD_CP VDD_VCO VDD_DIV VDD_LD VSS GND_VCO
+*.ipin REF
+*.ipin P0
+*.ipin P1
+*.ipin P2
+*.ipin P3
+*.ipin P4
+*.ipin P5
+*.ipin B0
+*.ipin B1
+*.iopin IBP
+*.iopin ICP
+*.iopin IBN
+*.iopin ICN
+*.opin CLK
+*.opin LOCK
+*.iopin VDD_PFD
+*.iopin VDD_CP
+*.iopin VDD_VCO
+*.iopin VDD_DIV
+*.iopin VDD_LD
+*.iopin VSS
+*.iopin GND_VCO
+XPFD REF fb up dn VDD_PFD VSS pfd
+Bupx upx VSS V=v(up,VSS)
+Bdnx dnx VSS V=v(dn,VSS)
+Vdump vdump 0 1.19
+Bip 0 vctrl I=1.000063e-05*((0.5*(1+tanh((v(up)-1.65)/0.1)))-(0.5*(1+tanh((v(dn)-1.65)/0.1))))
+XCP up dn IBP ICP IBN ICN vdump VDD_CP VSS cp
+XLF vctrl VSS loop_filter
+XVCO vctrl B0 B1 CLK VDD_VCO GND_VCO vco
+XDIV CLK CLK P0 P1 P2 P3 P4 P5 fb divout VDD_DIV VSS divider_chain
+XLD up dn LOCK VDD_LD VSS lock_detector
+.ends
+.subckt pll_top_allideal REF P0 P1 P2 P3 P4 P5 B0 B1 IBP ICP IBN ICN CLK LOCK VDD_PFD VDD_CP VDD_VCO VDD_DIV VDD_LD VSS GND_VCO
+*.ipin REF
+*.ipin P0
+*.ipin P1
+*.ipin P2
+*.ipin P3
+*.ipin P4
+*.ipin P5
+*.ipin B0
+*.ipin B1
+*.iopin IBP
+*.iopin ICP
+*.iopin IBN
+*.iopin ICN
+*.opin CLK
+*.opin LOCK
+*.iopin VDD_PFD
+*.iopin VDD_CP
+*.iopin VDD_VCO
+*.iopin VDD_DIV
+*.iopin VDD_LD
+*.iopin VSS
+*.iopin GND_VCO
+XPFD REF fb up dn VDD_PFD VSS pfd
+Bupx upx VSS V=v(up,VSS)*min(1,max(0,(1.75-v(dn,VSS))/0.20))
+Bdnx dnx VSS V=v(dn,VSS)*min(1,max(0,(1.75-v(up,VSS))/0.20))
+Vdump vdump 0 1.19
+Bip 0 vctrl I=1.000063e-05*((0.5*(1+tanh((v(upx)-1.65)/0.1)))-(0.5*(1+tanh((v(dnx)-1.65)/0.1))))
+XCP upx dnx IBP ICP IBN ICN vdump VDD_CP VSS cp
+XLF vctrl VSS loop_filter_ideal
+XVCO vctrl B0 B1 CLK VDD_VCO GND_VCO vco
+XDIV CLK CLK P0 P1 P2 P3 P4 P5 fb divout VDD_DIV VSS divider_chain
+XLD up dn LOCK VDD_LD VSS lock_detector
+.ends

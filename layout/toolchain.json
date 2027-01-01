@@ -64,7 +64,12 @@
     "",
     "2026-12-29, issue #9: verified `klt stats`, `draw`, `gen mos_array` /",
     "`gen res_array` and `gen-compose` (placement only) at the same commit,",
-    "run by layout/floorplan/floorplan.py. klt_install is unchanged."
+    "run by layout/floorplan/floorplan.py. klt_install is unchanged.",
+    "",
+    "2026-12-29, issue #30: verified `klt drc`, `klt lvs` (subckt-call",
+    "reference, MOS flavour compared) and `klt extract --parasitics` at the",
+    "same commit on layout/bias_trim/, run by layout/bias_trim/verify.py.",
+    "klt_install is unchanged."
   ],
   "klt_install": "git+https://github.com/2AMLogic/klayout-tools@06e558f074904665748c3c4c62f544a0a5dba083",
   "klt_required_commands": ["drc", "extract", "lvs", "stats", "draw", "gen", "gen-compose"],

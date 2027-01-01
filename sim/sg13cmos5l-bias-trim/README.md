@@ -10,11 +10,15 @@
 | `testbench/mc.request.json` | one bias instance swept through all codes under device mismatch (bias only: the locked `cp` netlist leaves its own mismatch off) | 3 temperatures x 100 |
 | `testbench/startup.request.json` | transient from 0 V (pump output included), two `IREF` turn-on orders, codes 0 and 7 | 135 PVT points |
 
-Current evidence, all schematic: DC from
+Current PVT evidence, all schematic: DC from
 [record `20261228-231800-ce4b8a0`](records/20261228-231800-ce4b8a0.md), startup
 and Monte Carlo from [record `20261229-140923-c2f7f02`](records/20261229-140923-c2f7f02.md).
 The older startup and Monte Carlo data predate two bench changes and are
 withdrawn in [record `20261229-034000-96a61c2`](records/20261229-034000-96a61c2.md).
+
+Extracted netlist of the drawn cell, one nominal point, against schematic:
+[record `20261229-195955-150b21b`](records/20261229-195955-150b21b.md), run with
+`testbench/extracted.py` (local, not the fleet).
 
 This bench runs through `klt sim` on the batch fleet, not `sim/harness/` (the
 harness runs a grid as local ngspice processes).

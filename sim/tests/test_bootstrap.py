@@ -17,7 +17,7 @@ from unittest import mock
 
 from sim.harness import cli, reuse, runner
 from sim.harness.corners import build_grid, resolve_corners
-from sim.harness.pdk import find_pdk
+from sim.harness.pdk import PdkNotFound, find_pdk
 from sim.harness.testbench import freeze, load
 
 SIM_DIR = Path(__file__).resolve().parents[1]
@@ -34,6 +34,56 @@ echo "$FAKE_WARNING"
 echo "m_clk_period_s = 1.4196200000e-09"
 echo "m_delta_vs_sibling_pct = 0.0000000000e+00"
 """
+
+
+class PdkDiscovery(unittest.TestCase):
+    @mock.patch("sim.harness.pdk.BUILTIN_SEARCH_ROOTS", ("~/builtin",))
+    def test_variant_root_precedence_and_sources(self):
+        with (
+            tempfile.TemporaryDirectory() as tmp,
+            mock.patch.dict(os.environ, {"HOME": tmp, "PDK_ROOT": "~/env"}, clear=True),
+        ):
+            base = Path(tmp)
+            (base / "pdk.json").write_text(
+                json.dumps({**CONFIG, "search_roots": ["~/local"]})
+            )
+            variant = CONFIG["default_variant"]
+            candidates = [
+                (base / "env" / variant, "PDK_ROOT"),
+                (base / "local" / variant, "search_root:~/local"),
+                (base / "builtin" / variant, "search_root:~/builtin"),
+            ]
+            for path, _ in candidates:
+                model = path / CONFIG["model_lib"]
+                model.parent.mkdir(parents=True)
+                model.touch()
+
+            for path, source in candidates:
+                with self.subTest(source=source):
+                    pdk = find_pdk(base)
+                    self.assertEqual((pdk.path, pdk.source), (path, source))
+                (path / CONFIG["model_lib"]).unlink()
+
+            with self.assertRaises(PdkNotFound) as caught:
+                find_pdk(base)
+            attempts = str(caught.exception).split("\n\n", 1)[0].splitlines()[1:]
+            self.assertEqual(attempts, [f"  {path}" for path, _ in candidates])
+
+    def test_pdk_root_hit_ignores_malformed_search_roots(self):
+        with (
+            tempfile.TemporaryDirectory() as tmp,
+            mock.patch.dict(os.environ, {"PDK_ROOT": tmp}, clear=True),
+        ):
+            base = Path(tmp)
+            (base / "pdk.json").write_text(json.dumps(CONFIG))
+            (base / "pdk.local.json").write_text(json.dumps({"search_roots": True}))
+            path = base / CONFIG["default_variant"]
+            model = path / CONFIG["model_lib"]
+            model.parent.mkdir(parents=True)
+            model.touch()
+
+            pdk = find_pdk(base)
+            self.assertEqual((pdk.path, pdk.source), (path, "PDK_ROOT"))
 
 
 class Sandbox(unittest.TestCase):

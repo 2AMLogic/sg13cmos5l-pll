@@ -32,30 +32,39 @@ Design stage: schematic-sim
      — describing what this repo has produced and recorded evidence for, never
      what it is aiming at. One token; not a range, not a hedge, not prose. -->
 
-**Early design.** The six sub-blocks are joined in `design/pll_top` and the
-schematic locks at one point (`mos_tt`, 27 °C, 3.3 V, 600 MHz;
-[record](sim/sg13cmos5l-pll-lock/records/RECORD-001-first-whole-pll-lock.md)).
+**Early design.** `design/pll_top` joins the six sub-blocks and the charge-pump
+bias trim, and the schematic locks with the trim supplying the bias (`mos_tt`,
+27 °C, 3.3 V, 600 MHz;
+[record](sim/sg13cmos5l-pll-lock/records/RECORD-002-lock-with-bias-trim.md)).
 Nothing has been taped out or measured. The sub-blocks (phase detector, charge
 pump, loop filter, VCO, divider, lock detector) come from
 [sg13g2-pll](https://github.com/2AMLogic/sg13g2-pll/tree/main/design/sg13cmos5l)
-by pinned reference. They have layouts there; the divider's is being redrawn
-after a design change
-([sg13g2-pll#735](https://github.com/2AMLogic/sg13g2-pll/issues/735)).
+by pinned reference. Upstream has landed the
+[compact divider layout and nominal extraction](https://github.com/2AMLogic/sg13g2-pll/pull/810).
+[Extracted corner qualification](https://github.com/2AMLogic/sg13g2-pll/issues/735)
+is still open.
 
 **Not here yet:**
 
 - **Whole-PLL results beyond one point.** No PVT grid, no extracted netlist, no
   top-level layout. A [floorplan](layout/floorplan/) places the sub-block
-  layouts and sizes what is not drawn; it is not routed or checked.
-- **A verified bias in the loop.** The bias source and trim are drawn
+  layouts and `bias_trim` and sizes what is not drawn; it is not routed or
+  checked as a whole.
+- **A verified bias beyond nominal.** The bias trim
   ([DR-001](spec/decision-records/DR-001-charge-pump-bias-source.md), proposed:
-  external 10 µA reference, on-chip mirrors and 3-bit trim) and simulated
-  against the charge pump at schematic level. They are not joined into
-  `pll_top`, which still takes the pump's currents from pins, and have not been
-  run in a closed loop or laid out. The [trim rule](spec/trim-rule.md) covers
-  only points the sibling simulated.
-- **A frequency range that survives layout.** The extracted VCO is much slower
-  than its schematic (issue #4), so no output range is offered yet.
+  external 10 µA reference, on-chip mirrors and 3-bit trim) is in `pll_top` and
+  has run in the closed loop at the nominal corner only, schematic level, with
+  an ideal reference current and supplies present from time zero. The closed
+  loop has not been powered up from zero. The bias cell has a
+  [layout](layout/bias_trim/) (DRC clean on a partial deck, LVS match, extracted
+  currents checked at one nominal point only) that is not routed into a top
+  level. The
+  [trim rule](spec/trim-rule.md) covers only points the sibling simulated.
+- **A frequency range that survives layout.** Issue #4 measured a slower
+  extracted VCO at the pinned revision. The
+  [VCO re-floorplan](https://github.com/2AMLogic/sg13g2-pll/pull/761)
+  has merged upstream. This repository still uses the earlier revision in
+  [reuse.lock.json](reuse.lock.json) and has no verified output range.
 
 **Not planned for the first version:** a fractional divider, an LC oscillator, a
 1.2 V core, spread spectrum and a power-down mode.
@@ -89,7 +98,7 @@ using IHP SG13CMOS5L, not just this repo.
 | Output levels | high ≥ 0.9 × `VDD`, low ≤ 0.1 × `VDD` into ≤ 50 fF | — | sg13g2-pll row 14 |
 | Lock flag | OPEN. Polarity and thresholds are unsettled in the source block | — | [sg13g2-pll#296](https://github.com/2AMLogic/sg13g2-pll/issues/296) |
 | Power | OPEN, stated at a named output frequency | — | sg13g2-pll row 11 |
-| Area | ≤ 1.20 mm², bounding box of `pll_top` including bias, trim, decoupling, guard rings, supply ring and routing; no pads (PROPOSED) | — | [DR-004](spec/decision-records/DR-004-area-bound.md) (#9), from an unrouted floorplan of 0.9647 mm² |
+| Area | ≤ 1.20 mm², bounding box of `pll_top` including bias, trim, decoupling, guard rings, supply ring and routing; no pads (PROPOSED) | — | [DR-004](spec/decision-records/DR-004-area-bound.md) (#9), from an unrouted floorplan of 0.959 mm² |
 
 Every row is a draft. A target taken from a sibling block is a starting point, not
 a result: no row has been simulated in this repo. `OPEN` means there is no

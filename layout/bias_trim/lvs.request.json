@@ -1,0 +1,27 @@
+{
+  "schema": "klt.lvs.request/1",
+  "engine": "klayout",
+  "layout": {
+    "file": "bias_trim.gds",
+    "deck": "sg13cmos5l",
+    "top": "bias_trim"
+  },
+  "reference": {
+    "netlist": "../../design/netlist/bias_trim.spice",
+    "deck": "sg13cmos5l",
+    "form": "subckt-call",
+    "top": "bias_trim"
+  },
+  "options": {
+    "flatten_layout": true,
+    "flatten_reference": true,
+    "compare_parameters": {
+      "rppd": [
+        "R",
+        "L",
+        "W"
+      ]
+    },
+    "compare_mos_flavour": true
+  }
+}
