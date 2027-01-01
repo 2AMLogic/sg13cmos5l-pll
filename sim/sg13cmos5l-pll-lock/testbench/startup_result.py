@@ -24,6 +24,9 @@ from startup import BIAS, FREF, RAILS, VECTORS, write_json
 TAIL_S = 2e-6
 BIN_S = 250e-9
 DIGITS = 5  # significant digits kept in an archived waveform sample
+SETTLE_V = 0.1
+SETTLE_NODES = ("iref", "xpll.xbias.vg", "xpll.ibp", "xpll.icp", "xpll.ibn", "xpll.icn",
+                BIAS + ".vb1", BIAS + ".vb2", "xpll.xvco.vbp", "xpll.xvco.vbn", "xpll.vctrl")
 
 
 def no_verdict(reason):
@@ -82,6 +85,19 @@ def sampled(points, index, stop):
             j += 1
         out.append(points[j][index])
     return out
+
+
+def settled_at(points, index, tail, tolerance=SETTLE_V):
+    """The time from which the vector stays within `tolerance` of its mean over
+    the tail: 0.0 if it never left, None if it is still outside during the tail."""
+    rows = [p[index] for p in points if p[0] >= tail]
+    mean = sum(rows) / len(rows)
+    last = max((i for i, p in enumerate(points) if abs(p[index] - mean) > tolerance), default=-1)
+    if last < 0:
+        return 0.0
+    if points[last][0] >= tail or last + 1 >= len(points):
+        return None
+    return points[last + 1][0]
 
 
 def grade(case, unit, report, wave, require_batch=True):
@@ -162,6 +178,10 @@ def grade(case, unit, report, wave, require_batch=True):
         "end_v": {node: end[col(node)] for node in (
             "xpll.vctrl", "iref", "xpll.ibp", "xpll.icp", "xpll.ibn", "xpll.icn",
             BIAS + ".vb1", BIAS + ".vb2", BIAS + ".n2s", "xpll.xvco.vbp", "xpll.xvco.vbn", "lock")},
+        # last time each node was more than SETTLE_V from its mean of the last 2 µs
+        "within_100mv_from_s": {node: settled_at(points, col(node), tail)
+                                for node in SETTLE_NODES},
+        "iref_first_99pct_s": next((p[0] for p in points if p[iref] >= 0.99e-5), None),
         "lock_flag_rising_edges_s": times["t_lock"],
         "bin_s": BIN_S,
         "clk_hz_by_bin": binned_frequency(clk, stop),
