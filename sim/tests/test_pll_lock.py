@@ -1,6 +1,7 @@
-"""Whole-PLL lock criterion and netlist staleness check (issue #3)."""
+"""Whole-PLL lock criterion, fleet requests and netlist staleness check (issues #3, #54)."""
 
 import importlib.util
+import json
 import os
 import shutil
 import subprocess
@@ -8,6 +9,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
 from unittest.mock import patch
 
 from sim.harness import reuse
@@ -17,6 +19,11 @@ spec = importlib.util.spec_from_file_location(
     "pll_lock", ROOT / "sim/sg13cmos5l-pll-lock/testbench/lock.py")
 lock = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(lock)
+
+gen_spec = importlib.util.spec_from_file_location(
+    "pll_lock_gen", ROOT / "sim/sg13cmos5l-pll-lock/testbench/gen.py")
+gen = importlib.util.module_from_spec(gen_spec)
+gen_spec.loader.exec_module(gen)
 
 netlist_spec = importlib.util.spec_from_file_location("pll_netlist", ROOT / "design/netlist.py")
 netlist = importlib.util.module_from_spec(netlist_spec)
@@ -68,6 +75,66 @@ class Criterion(unittest.TestCase):
     def test_errored_run_is_no_verdict(self):
         row = lock.grade_corner({"status": "error", "measurements": []})
         self.assertEqual(row["verdict"], "no_verdict")
+
+
+class FleetRequests(unittest.TestCase):
+    """The requests gen.py writes, against the fleet's limits for this PDK (issue #54).
+
+    klt refuses the `simlong` profile for SG13CMOS5L, and the image that carries
+    the PDK kills a job at 3600 s.
+    """
+    JOB_CEILING_S = 3600
+
+    @classmethod
+    def setUpClass(cls):
+        pins = [SimpleNamespace(path=path, data=b"* fixture\n") for path in gen.PINNED_NETLISTS]
+        with tempfile.TemporaryDirectory() as tmp, \
+                patch.dict(os.environ, {"PDK_ROOT": "/pdk"}), \
+                patch.object(gen.reuse, "load_inputs", return_value=pins), \
+                patch.object(sys, "argv", ["gen.py", tmp]):
+            gen.main()
+            cls.requests = {path.parent.name: json.loads(path.read_text())
+                            for path in Path(tmp).glob("*/*.request.json")}
+
+    def test_there_is_one_request_per_run(self):
+        self.assertEqual(sorted(self.requests), sorted(gen.RUNS))
+
+    def test_image_profile_can_run_the_pdk(self):
+        for name, request in self.requests.items():
+            with self.subTest(request=name):
+                self.assertEqual(request["models"]["pdk"], "ihp-sg13cmos5l")
+                self.assertIn(request["batch"].get("image_profile"), (None, "sim"))
+
+    def test_unit_timeout_is_inside_a_job_bound_within_the_ceiling(self):
+        for name, request in self.requests.items():
+            with self.subTest(request=name):
+                unit, job = request["options"]["timeout_s"], request["batch"]["job_timeout_s"]
+                self.assertGreater(unit, 0)
+                self.assertLess(unit, job)
+                self.assertLessEqual(job, self.JOB_CEILING_S)
+
+    def test_every_start_is_a_job_of_its_own(self):
+        # Alone a start took 1708 to 1947 s; three sharing a job took up to
+        # 2777 s each (RECORD-002), too close to the ceiling.
+        jobs = 0
+        for name, request in self.requests.items():
+            corners = request["corners"]
+            starts = corners["params"]["vc0"]
+            # klt cuts the corner grid into jobs of at most max_units_per_job
+            size = request["batch"]["max_units_per_job"]
+            planned = [starts[i:i + size] for i in range(0, len(starts), size)]
+            jobs += len(planned)
+            with self.subTest(request=name):
+                self.assertEqual((len(corners["process"]), corners["temperature_c"]), (1, [27]))
+                self.assertEqual(starts, [gen.STARTS[s] for s in gen.RUNS[name]["starts"]])
+                self.assertEqual(planned, [[start] for start in starts])
+        self.assertEqual(jobs, 6)
+
+    def test_window_is_the_one_the_criterion_grades(self):
+        self.assertEqual(lock.TSTOP, 10000e-9)
+        for name, request in self.requests.items():
+            with self.subTest(request=name):
+                self.assertEqual(request["analysis"]["args"], "100p 10000n 0 100p")
 
 
 class TopNetlist(unittest.TestCase):
