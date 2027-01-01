@@ -10,6 +10,13 @@ _None._
 
 ## Entries
 
+### 2026-12-31
+
+- **PR #50**: Parse the extracted VCO study PVT CSV once per arm
+- **PR #49**: Remove three unused imports from bias trim verification and simulation scripts
+- **Issue #47** (closed): Parse the extracted VCO study PVT CSV once per arm
+- **Issue #41** (closed): Remove three unused imports from bias trim verification and simulation scripts
+
 ### 2026-12-30
 
 - **Issue #35** (closed): Use one variant lookup loop for PDK_ROOT and fallback search roots
