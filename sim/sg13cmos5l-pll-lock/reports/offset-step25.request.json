@@ -1,0 +1,196 @@
+{
+ "engine": "ngspice",
+ "netlist": "tb.sp",
+ "models": {
+  "pdk": "ihp-sg13cmos5l",
+  "lib": "libs.tech/ngspice/models/cornerMOShv.lib"
+ },
+ "corners": {
+  "process": [
+   {
+    "name": "base25",
+    "sections": [
+     "mos_tt",
+     {
+      "lib": "libs.tech/ngspice/models/cornerRES.lib",
+      "section": "res_typ"
+     },
+     {
+      "lib": "libs.tech/ngspice/models/cornerCAP.lib",
+      "section": "cap_typ"
+     },
+     {
+      "lib": "/home/ubuntu/GitHub/sg13cmos5l-pll/.loom/worktrees/issue-31/sim/build/pll-offset/host-vmeyKE/variants.lib",
+      "section": "base100"
+     }
+    ]
+   }
+  ],
+  "temperature_c": [
+   27
+  ],
+  "params": {
+   "vc0": [
+    1.19
+   ]
+  }
+ },
+ "analysis": {
+  "kind": "tran",
+  "args": "25p 5000n 0 25p"
+ },
+ "measurements": [
+  {
+   "name": "vc_avg",
+   "spice": ".meas tran vc_avg avg v(xpll.vctrl) from=3000n to=5000n"
+  },
+  {
+   "name": "vc_max",
+   "spice": ".meas tran vc_max max v(xpll.vctrl) from=3000n to=5000n"
+  },
+  {
+   "name": "vc_min",
+   "spice": ".meas tran vc_min min v(xpll.vctrl) from=3000n to=5000n"
+  },
+  {
+   "name": "t_ref",
+   "unit": null,
+   "crossings": {
+    "signal": "v(ref)",
+    "level": 1.65,
+    "edge": "rise",
+    "max": 200,
+    "from": "2000n"
+   }
+  },
+  {
+   "name": "t_fb",
+   "unit": null,
+   "crossings": {
+    "signal": "v(xpll.fb)",
+    "level": 1.65,
+    "edge": "rise",
+    "max": 200,
+    "from": "2000n"
+   }
+  },
+  {
+   "name": "t_up_rise",
+   "unit": null,
+   "crossings": {
+    "signal": "v(xpll.up)",
+    "level": 1.65,
+    "edge": "rise",
+    "max": 200,
+    "from": "2000n"
+   }
+  },
+  {
+   "name": "t_up_fall",
+   "unit": null,
+   "crossings": {
+    "signal": "v(xpll.up)",
+    "level": 1.65,
+    "edge": "fall",
+    "max": 200,
+    "from": "2000n"
+   }
+  },
+  {
+   "name": "t_dn_rise",
+   "unit": null,
+   "crossings": {
+    "signal": "v(xpll.dn)",
+    "level": 1.65,
+    "edge": "rise",
+    "max": 200,
+    "from": "2000n"
+   }
+  },
+  {
+   "name": "t_dn_fall",
+   "unit": null,
+   "crossings": {
+    "signal": "v(xpll.dn)",
+    "level": 1.65,
+    "edge": "fall",
+    "max": 200,
+    "from": "2000n"
+   }
+  },
+  {
+   "name": "t_upx_rise",
+   "unit": null,
+   "crossings": {
+    "signal": "v(xpll.upx)",
+    "level": 1.65,
+    "edge": "rise",
+    "max": 200,
+    "from": "2000n"
+   }
+  },
+  {
+   "name": "t_upx_fall",
+   "unit": null,
+   "crossings": {
+    "signal": "v(xpll.upx)",
+    "level": 1.65,
+    "edge": "fall",
+    "max": 200,
+    "from": "2000n"
+   }
+  },
+  {
+   "name": "t_dnx_rise",
+   "unit": null,
+   "crossings": {
+    "signal": "v(xpll.dnx)",
+    "level": 1.65,
+    "edge": "rise",
+    "max": 200,
+    "from": "2000n"
+   }
+  },
+  {
+   "name": "t_dnx_fall",
+   "unit": null,
+   "crossings": {
+    "signal": "v(xpll.dnx)",
+    "level": 1.65,
+    "edge": "fall",
+    "max": 200,
+    "from": "2000n"
+   }
+  }
+ ],
+ "options": {
+  "stage_model_inputs": true,
+  "osdi_preload": [
+   "/home/ubuntu/share/pdk/ihp-sg13cmos5l/libs.tech/ngspice/osdi/psp103.osdi",
+   "/home/ubuntu/share/pdk/ihp-sg13cmos5l/libs.tech/ngspice/osdi/psp103_nqs.osdi",
+   "/home/ubuntu/share/pdk/ihp-sg13cmos5l/libs.tech/ngspice/osdi/mosvar.osdi",
+   "/home/ubuntu/share/pdk/ihp-sg13cmos5l/libs.tech/ngspice/osdi/r3_cmc.osdi",
+   "/home/ubuntu/share/pdk/ihp-sg13cmos5l/libs.tech/ngspice/osdi/cap_cmomi.osdi"
+  ],
+  "ngspice_init": [
+   "set numdgt=12",
+   "set num_threads=1"
+  ],
+  "save_vectors": [
+   "v(ref)",
+   "v(xpll.fb)",
+   "v(xpll.vctrl)",
+   "v(xpll.up)",
+   "v(xpll.dn)",
+   "v(xpll.upx)",
+   "v(xpll.dnx)"
+  ],
+  "timeout_s": 3400
+ },
+ "backend": "batch",
+ "batch": {
+  "capacity_wait_s": 600,
+  "job_timeout_s": 3600,
+  "max_units_per_job": 1
+ }
+}

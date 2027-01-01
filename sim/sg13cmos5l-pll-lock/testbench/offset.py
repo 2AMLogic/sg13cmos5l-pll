@@ -189,6 +189,13 @@ def collect_reports(reports):
     return runs, errors
 
 
+def batch_report(batch_dir, stem):
+    """A batch-set member's report: klt names its directory after the request file
+    with `.request.json` stripped; clients before that left `.request` on."""
+    legacy = batch_dir / f"offset-{stem}.request" / "report.json"
+    return legacy if legacy.is_file() else batch_dir / f"offset-{stem}" / "report.json"
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("reports", nargs="*", type=Path, metavar="REPORT")
@@ -198,8 +205,7 @@ def main():
     if bool(args.reports) == (args.batch_dir is not None):
         parser.error("supply report paths or --batch-dir")
     if args.batch_dir is not None:
-        # klt's batch set names each output directory after its request's stem.
-        reports = [(args.batch_dir / f"offset-{stem}.request" / "report.json", processes)
+        reports = [(batch_report(args.batch_dir, stem), processes)
                    for stem, (_, processes) in REQUESTS.items()]
     else:
         reports = [(path, None) for path in args.reports]

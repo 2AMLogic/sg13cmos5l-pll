@@ -8,6 +8,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "sg13cmos5l-pll-lock/testbench"))
 import offset  # noqa: E402
@@ -144,6 +145,20 @@ class Decks(unittest.TestCase):
         library = offset_gen.library(instance)
         self.assertEqual(library.count(".endl "), len(offset_gen.VARIANTS))
 
+    def test_requests_fit_the_default_fleet_profile(self):
+        # klt refuses `simlong` for SG13CMOS5L, and the default profile kills a job at 3600 s
+        with mock.patch.dict(os.environ, {"PDK_ROOT": "/pdk"}):
+            for stem, (maxstep, processes) in offset_gen.REQUESTS.items():
+                with self.subTest(request=stem):
+                    req = offset_gen.request(Path("/work"), maxstep, processes)
+                    self.assertNotIn("image_profile", req["batch"])
+                    self.assertLessEqual(req["batch"]["job_timeout_s"], 3600)
+                    self.assertLess(req["options"]["timeout_s"], req["batch"]["job_timeout_s"])
+                    self.assertLessEqual(req["batch"]["max_units_per_job"], 8)  # one wave
+                    self.assertEqual([p["name"] for p in req["corners"]["process"]],
+                                     list(processes))
+                    self.assertEqual(req["analysis"]["args"], f"{maxstep} 5000n 0 {maxstep}")
+
     def test_leakage_compensation_uses_only_branches_on_vctrl(self):
         top = "\n" + (offset_gen.SNAPSHOTS / "lock.pll_top.spice").read_text()
         for name, expected in (("leak", 1.44947248609e-12), ("all4", -0.93077628991e-12),
@@ -230,10 +245,23 @@ class BatchReports(unittest.TestCase):
         data = json.loads(result.stdout)
         self.assertIn("baseline_s", data["summary"])
         errors = {Path(path).parent.name: reason for path, reason in data["report_errors"].items()}
-        self.assertEqual(errors.keys(), {"offset-grid100.request", "offset-step50.request",
-                                         "offset-step25.request"})
+        self.assertEqual(errors.keys(), {"offset-grid100.request", "offset-step50",
+                                         "offset-step25"})
         self.assertIn("missing processes", errors["offset-grid100.request"])
         self.assertIn("'reset_ref'", errors["offset-grid100.request"])
+
+    def test_batch_directory_named_without_the_request_suffix_is_read(self):
+        # current klt strips `.request.json` from a batch-set member's directory name
+        with tempfile.TemporaryDirectory() as work:
+            directory = Path(work) / "offset-step50"
+            directory.mkdir()
+            (directory / "report.json").write_text(json.dumps(
+                {"corners": [{"process": "base50", **corner(2e-9)}]}))
+            result = subprocess.run([sys.executable, offset.__file__, "--batch-dir", work],
+                                    capture_output=True, text=True, check=False)
+        data = json.loads(result.stdout)
+        self.assertEqual(data["runs"]["base50"]["verdict"], "locked")
+        self.assertNotIn("offset-step50", {Path(p).parent.name for p in data["report_errors"]})
 
     def test_refused_batch_cannot_grade_a_previous_attempt(self):
         with tempfile.TemporaryDirectory() as work:

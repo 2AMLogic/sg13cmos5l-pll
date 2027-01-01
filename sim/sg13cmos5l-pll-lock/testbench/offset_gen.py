@@ -27,6 +27,7 @@ from harness import reuse
 SNAPSHOTS = Path(__file__).resolve().parents[1] / "netlist-snapshots"
 VC0 = 1.19          # the locked control voltage of RECORD-001
 TSTOP_NS = 5000
+JOB_CEILING_S, JOB_UNITS = 3600, 6  # default fleet profile; one wave on 8 cores
 # DC currents at VOUT = 1.19 V from the probe (dc.sp, reports/offset-dc.log), A
 IUP, IDN, IDN_INJECT = 10.000627e-6, 10.009492e-6, 12.010395e-6
 # scale of IBN and ICN that makes the DN current equal the UP current
@@ -183,6 +184,31 @@ def measurements():
     return out
 
 
+def request(work, maxstep, processes):
+    """The `klt sim` request of one entry of REQUESTS."""
+    req = gen.request("tb.sp", ["warm"])
+    common = req["corners"]["process"][0]["sections"]
+    req["corners"]["process"] = [
+        {"name": name, "sections": common + [
+            {"lib": str(work / "variants.lib"), "section": variant}]}
+        for name, variant in processes.items()]
+    req["corners"]["params"]["vc0"] = [VC0]
+    req["analysis"]["args"] = f"{maxstep} {TSTOP_NS}n 0 {maxstep}"
+    req["measurements"] = measurements()
+    req["options"]["save_vectors"] = [
+        "v(ref)", "v(xpll.fb)", "v(xpll.vctrl)", "v(xpll.up)", "v(xpll.dn)",
+        "v(xpll.upx)", "v(xpll.dnx)"]
+    req["options"]["ngspice_init"] = ["set numdgt=12", "set num_threads=1"]
+    # klt refuses `simlong` for this PDK (klayout-tools#12105): the fleet's
+    # SG13CMOS5L image has only the default profile, whose whole-job ceiling
+    # is 3600 s. One job runs at most JOB_UNITS variants, all at once.
+    del req["batch"]["image_profile"]
+    req["batch"]["job_timeout_s"] = JOB_CEILING_S
+    req["options"]["timeout_s"] = JOB_CEILING_S - 200
+    req["batch"]["max_units_per_job"] = min(len(processes), JOB_UNITS)
+    return req
+
+
 def dc_deck(netlists):
     models = os.environ["PDK_ROOT"] + "/ihp-sg13cmos5l/libs.tech/ngspice/models/"
     lines = ["* DC probe: pump currents, leakage and loop filter at VCTRL = 1.19 V",
@@ -231,21 +257,7 @@ def main():
     for filename, text in files.items():
         (work / filename).write_text(text)
     for stem, (maxstep, processes) in REQUESTS.items():
-        req = gen.request("tb.sp", ["warm"])
-        common = req["corners"]["process"][0]["sections"]
-        req["corners"]["process"] = [
-            {"name": name, "sections": common + [
-                {"lib": str(work / "variants.lib"), "section": variant}]}
-            for name, variant in processes.items()]
-        req["corners"]["params"]["vc0"] = [VC0]
-        req["analysis"]["args"] = f"{maxstep} {TSTOP_NS}n 0 {maxstep}"
-        req["measurements"] = measurements()
-        req["options"]["save_vectors"] = [
-            "v(ref)", "v(xpll.fb)", "v(xpll.vctrl)", "v(xpll.up)", "v(xpll.dn)",
-            "v(xpll.upx)", "v(xpll.dnx)"]
-        req["options"]["ngspice_init"] = ["set numdgt=12", "set num_threads=1"]
-        req["options"]["timeout_s"] = 6500
-        req["batch"]["max_units_per_job"] = len(processes)
+        req = request(work, maxstep, processes)
         (work / f"offset-{stem}.request.json").write_text(json.dumps(req, indent=1) + "\n")
     (work / "dc.sp").write_text(dc_deck(work))
 

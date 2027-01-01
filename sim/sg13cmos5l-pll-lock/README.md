@@ -13,6 +13,7 @@ contains `bias_trim`, fed by an ideal 10 µA into `IREF`.
 | `testbench/run-offset.sh` | submit and grade a fresh phase-offset batch attempt |
 | `records/` | append-only records and collected runs |
 | `reports/`, `netlist-snapshots/` | requests, simulator reports, decks and verdicts for RECORD-001 and RECORD-002 |
+| `reports/offset*`, `netlist-snapshots/offset.*` | the same for the phase-offset runs (RECORD-003, RECORD-004), with the open-loop pump probes |
 
 ```sh
 PDK_ROOT=<pinned tree> sim/sg13cmos5l-pll-lock/testbench/run.sh

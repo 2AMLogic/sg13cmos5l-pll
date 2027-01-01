@@ -1,0 +1,715 @@
+Warning: redefinition of .subckt inv_hv, ignored
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+
+Note: No compatibility mode selected!
+
+
+Circuit: * open-loop probe 4 (issue #31): pinned pfd + cp + loop_filter at two delays,
+
+maximum step 100p
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+sub!                                         0
+vdd                                        3.3
+ref                                          0
+fbb200                                       0
+xpfdb200.xed_up.d1                         3.3
+xpfdb200.xed_up.d2                 3.54847e-09
+xpfdb200.xed_up.d3                         3.3
+xpfdb200.xed_up.d4                 3.54847e-09
+xpfdb200.xed_up.xd5                        3.3
+xpfdb200.xed_up.ntmp                       3.3
+xpfdb200.xed_up.xn1.mid1           8.43532e-11
+xpfdb200.set_up                    3.54847e-09
+xpfdb200.xed_dn.d1                         3.3
+xpfdb200.xed_dn.d2                 3.54847e-09
+xpfdb200.xed_dn.d3                         3.3
+xpfdb200.xed_dn.d4                 3.54847e-09
+xpfdb200.xed_dn.xd5                        3.3
+xpfdb200.xed_dn.ntmp                       3.3
+xpfdb200.xed_dn.xn1.mid1           8.43533e-11
+xpfdb200.set_dn                    3.54847e-09
+xpfdb200.xlu.sb                            3.3
+xpfdb200.xlu.rb                            3.3
+xpfdb200.reset                     2.16258e-09
+upb200                                       0
+xpfdb200.net1                              3.3
+xpfdb200.xlu.xnq.mid1                        0
+xpfdb200.xlu.xnqb.mid1                 2.61394
+xpfdb200.xld.sb                            3.3
+xpfdb200.xld.rb                            3.3
+dnb200                                       0
+xpfdb200.net2                              3.3
+xpfdb200.xld.xnq.mid1                        0
+xpfdb200.xld.xnqb.mid1                 2.61394
+xpfdb200.reset_raw                         3.3
+xpfdb200.xnr.mid1                    0.0191406
+xpfdb200.reset_d1                  3.54847e-09
+xpfdb200.reset_d2                          3.3
+ibpb200                                 2.5122
+icpb200                                2.04467
+ibnb200                               0.768005
+icnb200                                1.15736
+xcpb200.upb                                3.3
+xcpb200.dnb                                3.3
+xcpb200.xlegp.tail                     2.97695
+xcpb200.xlegp.sw                       1.29377
+ob200                                     1.19
+xcpb200.vdump                          1.19207
+xcpb200.xlegn.tail                    0.311734
+xcpb200.xlegn.sw                       1.19023
+xcpb200.xbuf.nsrc                     0.262548
+xcpb200.xbuf.nda                       2.57927
+xcpb200.xbuf.psrc                      1.94558
+xcpb200.xbuf.pda                      0.624084
+xcpb200.nxp                            2.97823
+xcpb200.nxn                           0.307813
+vcb200                                    1.19
+xlfb200.nz                                1.19
+xlfb200.xr1.dt                               0
+fbb225                                       0
+xpfdb225.xed_up.d1                         3.3
+xpfdb225.xed_up.d2                 3.54847e-09
+xpfdb225.xed_up.d3                         3.3
+xpfdb225.xed_up.d4                 3.54847e-09
+xpfdb225.xed_up.xd5                        3.3
+xpfdb225.xed_up.ntmp                       3.3
+xpfdb225.xed_up.xn1.mid1           8.43534e-11
+xpfdb225.set_up                    3.54847e-09
+xpfdb225.xed_dn.d1                         3.3
+xpfdb225.xed_dn.d2                 3.54847e-09
+xpfdb225.xed_dn.d3                         3.3
+xpfdb225.xed_dn.d4                 3.54847e-09
+xpfdb225.xed_dn.xd5                        3.3
+xpfdb225.xed_dn.ntmp                       3.3
+xpfdb225.xed_dn.xn1.mid1           8.43532e-11
+xpfdb225.set_dn                    3.54847e-09
+xpfdb225.xlu.sb                            3.3
+xpfdb225.xlu.rb                            3.3
+xpfdb225.reset                     2.16258e-09
+upb225                                       0
+xpfdb225.net1                              3.3
+xpfdb225.xlu.xnq.mid1                        0
+xpfdb225.xlu.xnqb.mid1                 2.61394
+xpfdb225.xld.sb                            3.3
+xpfdb225.xld.rb                            3.3
+dnb225                                       0
+xpfdb225.net2                              3.3
+xpfdb225.xld.xnq.mid1                        0
+xpfdb225.xld.xnqb.mid1                 2.61394
+xpfdb225.reset_raw                         3.3
+xpfdb225.xnr.mid1                    0.0191406
+xpfdb225.reset_d1                  3.54847e-09
+xpfdb225.reset_d2                          3.3
+ibpb225                                 2.5122
+icpb225                                2.04467
+ibnb225                               0.768005
+icnb225                                1.15736
+xcpb225.upb                                3.3
+xcpb225.dnb                                3.3
+xcpb225.xlegp.tail                     2.97695
+xcpb225.xlegp.sw                       1.29377
+ob225                                     1.19
+xcpb225.vdump                          1.19207
+xcpb225.xlegn.tail                    0.311734
+xcpb225.xlegn.sw                       1.19023
+xcpb225.xbuf.nsrc                     0.262548
+xcpb225.xbuf.nda                       2.57927
+xcpb225.xbuf.psrc                      1.94558
+xcpb225.xbuf.pda                      0.624084
+xcpb225.nxp                            2.97823
+xcpb225.nxn                           0.307813
+vcb225                                    1.19
+xlfb225.nz                                1.19
+xlfb225.xr1.dt                               0
+vsb225#branch                                0
+vfbb225#branch                               0
+vsb200#branch                                0
+vfbb200#branch                               0
+vref#branch                                  0
+vdd#branch                        -0.000121204
+vsub#branch                                  0
+
+ Reference value :  0.00000e+00 Reference value :  2.04953e-08 Reference value :  2.56948e-08 Reference value :  4.57948e-08 Reference value :  6.97948e-08 Reference value :  8.18832e-08 Reference value :  1.06583e-07 Reference value :  1.27199e-07 Reference value :  1.32661e-07 Reference value :  1.54061e-07 Reference value :  1.77961e-07 Reference value :  1.88150e-07 Reference value :  2.12550e-07
+No. of Data Rows : 2526
+qb200               =  -1.69496e-15 from=  1.21667e-07 to=  2.28333e-07
+wupb200             =  2.72681e-09 targ=  1.29831e-07 trig=  1.27104e-07
+wdnb200             =  7.38103e-10 targ=  1.29847e-07 trig=  1.29109e-07
+qb225               =  3.97715e-16 from=  1.21667e-07 to=  2.28333e-07
+wupb225             =  2.98060e-09 targ=  1.30084e-07 trig=  1.27104e-07
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+wdnb225             =  7.40258e-10 targ=  1.30100e-07 trig=  1.29360e-07
+maximum step 50p
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+sub!                                         0
+vdd                                        3.3
+ref                                          0
+fbb200                                       0
+xpfdb200.xed_up.d1                         3.3
+xpfdb200.xed_up.d2                 3.54847e-09
+xpfdb200.xed_up.d3                         3.3
+xpfdb200.xed_up.d4                 3.54847e-09
+xpfdb200.xed_up.xd5                        3.3
+xpfdb200.xed_up.ntmp                       3.3
+xpfdb200.xed_up.xn1.mid1           8.43532e-11
+xpfdb200.set_up                    3.54847e-09
+xpfdb200.xed_dn.d1                         3.3
+xpfdb200.xed_dn.d2                 3.54847e-09
+xpfdb200.xed_dn.d3                         3.3
+xpfdb200.xed_dn.d4                 3.54847e-09
+xpfdb200.xed_dn.xd5                        3.3
+xpfdb200.xed_dn.ntmp                       3.3
+xpfdb200.xed_dn.xn1.mid1           8.43533e-11
+xpfdb200.set_dn                    3.54847e-09
+xpfdb200.xlu.sb                            3.3
+xpfdb200.xlu.rb                            3.3
+xpfdb200.reset                     2.16258e-09
+upb200                                       0
+xpfdb200.net1                              3.3
+xpfdb200.xlu.xnq.mid1                        0
+xpfdb200.xlu.xnqb.mid1                 2.61394
+xpfdb200.xld.sb                            3.3
+xpfdb200.xld.rb                            3.3
+dnb200                                       0
+xpfdb200.net2                              3.3
+xpfdb200.xld.xnq.mid1                        0
+xpfdb200.xld.xnqb.mid1                 2.61394
+xpfdb200.reset_raw                         3.3
+xpfdb200.xnr.mid1                    0.0191406
+xpfdb200.reset_d1                  3.54847e-09
+xpfdb200.reset_d2                          3.3
+ibpb200                                 2.5122
+icpb200                                2.04467
+ibnb200                               0.768005
+icnb200                                1.15736
+xcpb200.upb                                3.3
+xcpb200.dnb                                3.3
+xcpb200.xlegp.tail                     2.97695
+xcpb200.xlegp.sw                       1.29377
+ob200                                     1.19
+xcpb200.vdump                          1.19207
+xcpb200.xlegn.tail                    0.311734
+xcpb200.xlegn.sw                       1.19023
+xcpb200.xbuf.nsrc                     0.262548
+xcpb200.xbuf.nda                       2.57927
+xcpb200.xbuf.psrc                      1.94558
+xcpb200.xbuf.pda                      0.624084
+xcpb200.nxp                            2.97823
+xcpb200.nxn                           0.307813
+vcb200                                    1.19
+xlfb200.nz                                1.19
+xlfb200.xr1.dt                               0
+fbb225                                       0
+xpfdb225.xed_up.d1                         3.3
+xpfdb225.xed_up.d2                 3.54847e-09
+xpfdb225.xed_up.d3                         3.3
+xpfdb225.xed_up.d4                 3.54847e-09
+xpfdb225.xed_up.xd5                        3.3
+xpfdb225.xed_up.ntmp                       3.3
+xpfdb225.xed_up.xn1.mid1           8.43534e-11
+xpfdb225.set_up                    3.54847e-09
+xpfdb225.xed_dn.d1                         3.3
+xpfdb225.xed_dn.d2                 3.54847e-09
+xpfdb225.xed_dn.d3                         3.3
+xpfdb225.xed_dn.d4                 3.54847e-09
+xpfdb225.xed_dn.xd5                        3.3
+xpfdb225.xed_dn.ntmp                       3.3
+xpfdb225.xed_dn.xn1.mid1           8.43532e-11
+xpfdb225.set_dn                    3.54847e-09
+xpfdb225.xlu.sb                            3.3
+xpfdb225.xlu.rb                            3.3
+xpfdb225.reset                     2.16258e-09
+upb225                                       0
+xpfdb225.net1                              3.3
+xpfdb225.xlu.xnq.mid1                        0
+xpfdb225.xlu.xnqb.mid1                 2.61394
+xpfdb225.xld.sb                            3.3
+xpfdb225.xld.rb                            3.3
+dnb225                                       0
+xpfdb225.net2                              3.3
+xpfdb225.xld.xnq.mid1                        0
+xpfdb225.xld.xnqb.mid1                 2.61394
+xpfdb225.reset_raw                         3.3
+xpfdb225.xnr.mid1                    0.0191406
+xpfdb225.reset_d1                  3.54847e-09
+xpfdb225.reset_d2                          3.3
+ibpb225                                 2.5122
+icpb225                                2.04467
+ibnb225                               0.768005
+icnb225                                1.15736
+xcpb225.upb                                3.3
+xcpb225.dnb                                3.3
+xcpb225.xlegp.tail                     2.97695
+xcpb225.xlegp.sw                       1.29377
+ob225                                     1.19
+xcpb225.vdump                          1.19207
+xcpb225.xlegn.tail                    0.311734
+xcpb225.xlegn.sw                       1.19023
+xcpb225.xbuf.nsrc                     0.262548
+xcpb225.xbuf.nda                       2.57927
+xcpb225.xbuf.psrc                      1.94558
+xcpb225.xbuf.pda                      0.624084
+xcpb225.nxp                            2.97823
+xcpb225.nxn                           0.307813
+vcb225                                    1.19
+xlfb225.nz                                1.19
+xlfb225.xr1.dt                               0
+vsb225#branch                                0
+vfbb225#branch                               0
+vsb200#branch                                0
+vfbb200#branch                               0
+vref#branch                                  0
+vdd#branch                        -0.000121204
+vsub#branch                                  0
+
+ Reference value :  0.00000e+00 Reference value :  1.14140e-08 Reference value :  2.11695e-08 Reference value :  2.56926e-08 Reference value :  3.68926e-08 Reference value :  4.93426e-08 Reference value :  6.16926e-08 Reference value :  7.34637e-08 Reference value :  8.03822e-08 Reference value :  9.25322e-08 Reference value :  1.04782e-07 Reference value :  1.16532e-07 Reference value :  1.27015e-07 Reference value :  1.30909e-07 Reference value :  1.42659e-07 Reference value :  1.54959e-07 Reference value :  1.67209e-07 Reference value :  1.79509e-07 Reference value :  1.85299e-07 Reference value :  1.97549e-07 Reference value :  2.10699e-07 Reference value :  2.23649e-07
+No. of Data Rows : 4742
+qb200               =  -1.61748e-15 from=  1.21667e-07 to=  2.28333e-07
+wupb200             =  2.72709e-09 targ=  1.29831e-07 trig=  1.27104e-07
+wdnb200             =  7.38894e-10 targ=  1.29848e-07 trig=  1.29109e-07
+qb225               =  3.32463e-16 from=  1.21667e-07 to=  2.28333e-07
+wupb225             =  2.97933e-09 targ=  1.30084e-07 trig=  1.27104e-07
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+wdnb225             =  7.39980e-10 targ=  1.30100e-07 trig=  1.29360e-07
+maximum step 25p
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+sub!                                         0
+vdd                                        3.3
+ref                                          0
+fbb200                                       0
+xpfdb200.xed_up.d1                         3.3
+xpfdb200.xed_up.d2                 3.54847e-09
+xpfdb200.xed_up.d3                         3.3
+xpfdb200.xed_up.d4                 3.54847e-09
+xpfdb200.xed_up.xd5                        3.3
+xpfdb200.xed_up.ntmp                       3.3
+xpfdb200.xed_up.xn1.mid1           8.43532e-11
+xpfdb200.set_up                    3.54847e-09
+xpfdb200.xed_dn.d1                         3.3
+xpfdb200.xed_dn.d2                 3.54847e-09
+xpfdb200.xed_dn.d3                         3.3
+xpfdb200.xed_dn.d4                 3.54847e-09
+xpfdb200.xed_dn.xd5                        3.3
+xpfdb200.xed_dn.ntmp                       3.3
+xpfdb200.xed_dn.xn1.mid1           8.43533e-11
+xpfdb200.set_dn                    3.54847e-09
+xpfdb200.xlu.sb                            3.3
+xpfdb200.xlu.rb                            3.3
+xpfdb200.reset                     2.16258e-09
+upb200                                       0
+xpfdb200.net1                              3.3
+xpfdb200.xlu.xnq.mid1                        0
+xpfdb200.xlu.xnqb.mid1                 2.61394
+xpfdb200.xld.sb                            3.3
+xpfdb200.xld.rb                            3.3
+dnb200                                       0
+xpfdb200.net2                              3.3
+xpfdb200.xld.xnq.mid1                        0
+xpfdb200.xld.xnqb.mid1                 2.61394
+xpfdb200.reset_raw                         3.3
+xpfdb200.xnr.mid1                    0.0191406
+xpfdb200.reset_d1                  3.54847e-09
+xpfdb200.reset_d2                          3.3
+ibpb200                                 2.5122
+icpb200                                2.04467
+ibnb200                               0.768005
+icnb200                                1.15736
+xcpb200.upb                                3.3
+xcpb200.dnb                                3.3
+xcpb200.xlegp.tail                     2.97695
+xcpb200.xlegp.sw                       1.29377
+ob200                                     1.19
+xcpb200.vdump                          1.19207
+xcpb200.xlegn.tail                    0.311734
+xcpb200.xlegn.sw                       1.19023
+xcpb200.xbuf.nsrc                     0.262548
+xcpb200.xbuf.nda                       2.57927
+xcpb200.xbuf.psrc                      1.94558
+xcpb200.xbuf.pda                      0.624084
+xcpb200.nxp                            2.97823
+xcpb200.nxn                           0.307813
+vcb200                                    1.19
+xlfb200.nz                                1.19
+xlfb200.xr1.dt                               0
+fbb225                                       0
+xpfdb225.xed_up.d1                         3.3
+xpfdb225.xed_up.d2                 3.54847e-09
+xpfdb225.xed_up.d3                         3.3
+xpfdb225.xed_up.d4                 3.54847e-09
+xpfdb225.xed_up.xd5                        3.3
+xpfdb225.xed_up.ntmp                       3.3
+xpfdb225.xed_up.xn1.mid1           8.43534e-11
+xpfdb225.set_up                    3.54847e-09
+xpfdb225.xed_dn.d1                         3.3
+xpfdb225.xed_dn.d2                 3.54847e-09
+xpfdb225.xed_dn.d3                         3.3
+xpfdb225.xed_dn.d4                 3.54847e-09
+xpfdb225.xed_dn.xd5                        3.3
+xpfdb225.xed_dn.ntmp                       3.3
+xpfdb225.xed_dn.xn1.mid1           8.43532e-11
+xpfdb225.set_dn                    3.54847e-09
+xpfdb225.xlu.sb                            3.3
+xpfdb225.xlu.rb                            3.3
+xpfdb225.reset                     2.16258e-09
+upb225                                       0
+xpfdb225.net1                              3.3
+xpfdb225.xlu.xnq.mid1                        0
+xpfdb225.xlu.xnqb.mid1                 2.61394
+xpfdb225.xld.sb                            3.3
+xpfdb225.xld.rb                            3.3
+dnb225                                       0
+xpfdb225.net2                              3.3
+xpfdb225.xld.xnq.mid1                        0
+xpfdb225.xld.xnqb.mid1                 2.61394
+xpfdb225.reset_raw                         3.3
+xpfdb225.xnr.mid1                    0.0191406
+xpfdb225.reset_d1                  3.54847e-09
+xpfdb225.reset_d2                          3.3
+ibpb225                                 2.5122
+icpb225                                2.04467
+ibnb225                               0.768005
+icnb225                                1.15736
+xcpb225.upb                                3.3
+xcpb225.dnb                                3.3
+xcpb225.xlegp.tail                     2.97695
+xcpb225.xlegp.sw                       1.29377
+ob225                                     1.19
+xcpb225.vdump                          1.19207
+xcpb225.xlegn.tail                    0.311734
+xcpb225.xlegn.sw                       1.19023
+xcpb225.xbuf.nsrc                     0.262548
+xcpb225.xbuf.nda                       2.57927
+xcpb225.xbuf.psrc                      1.94558
+xcpb225.xbuf.pda                      0.624084
+xcpb225.nxp                            2.97823
+xcpb225.nxn                           0.307813
+vcb225                                    1.19
+xlfb225.nz                                1.19
+xlfb225.xr1.dt                               0
+vsb225#branch                                0
+vfbb225#branch                               0
+vsb200#branch                                0
+vfbb200#branch                               0
+vref#branch                                  0
+vdd#branch                        -0.000121204
+vsub#branch                                  0
+
+ Reference value :  0.00000e+00 Reference value :  6.30700e-09 Reference value :  1.28070e-08 Reference value :  1.94070e-08 Reference value :  2.31613e-08 Reference value :  2.87363e-08 Reference value :  3.53363e-08 Reference value :  4.19113e-08 Reference value :  4.85863e-08 Reference value :  5.51363e-08 Reference value :  6.17863e-08 Reference value :  6.74363e-08 Reference value :  7.34122e-08 Reference value :  7.74458e-08 Reference value :  8.36208e-08 Reference value :  8.97708e-08 Reference value :  9.58958e-08 Reference value :  1.01846e-07 Reference value :  1.07846e-07 Reference value :  1.13946e-07 Reference value :  1.20096e-07 Reference value :  1.26221e-07 Reference value :  1.29628e-07 Reference value :  1.34253e-07 Reference value :  1.40028e-07 Reference value :  1.44803e-07 Reference value :  1.50928e-07 Reference value :  1.57078e-07 Reference value :  1.63253e-07 Reference value :  1.69428e-07 Reference value :  1.75628e-07 Reference value :  1.81013e-07 Reference value :  1.85813e-07 Reference value :  1.91838e-07 Reference value :  1.98163e-07 Reference value :  2.04663e-07 Reference value :  2.11038e-07 Reference value :  2.17038e-07 Reference value :  2.23663e-07
+No. of Data Rows : 9252
+qb200               =  -1.75342e-15 from=  1.21667e-07 to=  2.28333e-07
+wupb200             =  2.72629e-09 targ=  1.29829e-07 trig=  1.27102e-07
+wdnb200             =  7.36632e-10 targ=  1.29845e-07 trig=  1.29109e-07
+qb225               =  8.07264e-16 from=  1.21667e-07 to=  2.28333e-07
+wupb225             =  2.97671e-09 targ=  1.30079e-07 trig=  1.27102e-07
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+wdnb225             =  7.36500e-10 targ=  1.30096e-07 trig=  1.29359e-07
+maximum step 10p
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+sub!                                         0
+vdd                                        3.3
+ref                                          0
+fbb200                                       0
+xpfdb200.xed_up.d1                         3.3
+xpfdb200.xed_up.d2                 3.54847e-09
+xpfdb200.xed_up.d3                         3.3
+xpfdb200.xed_up.d4                 3.54847e-09
+xpfdb200.xed_up.xd5                        3.3
+xpfdb200.xed_up.ntmp                       3.3
+xpfdb200.xed_up.xn1.mid1           8.43532e-11
+xpfdb200.set_up                    3.54847e-09
+xpfdb200.xed_dn.d1                         3.3
+xpfdb200.xed_dn.d2                 3.54847e-09
+xpfdb200.xed_dn.d3                         3.3
+xpfdb200.xed_dn.d4                 3.54847e-09
+xpfdb200.xed_dn.xd5                        3.3
+xpfdb200.xed_dn.ntmp                       3.3
+xpfdb200.xed_dn.xn1.mid1           8.43533e-11
+xpfdb200.set_dn                    3.54847e-09
+xpfdb200.xlu.sb                            3.3
+xpfdb200.xlu.rb                            3.3
+xpfdb200.reset                     2.16258e-09
+upb200                                       0
+xpfdb200.net1                              3.3
+xpfdb200.xlu.xnq.mid1                        0
+xpfdb200.xlu.xnqb.mid1                 2.61394
+xpfdb200.xld.sb                            3.3
+xpfdb200.xld.rb                            3.3
+dnb200                                       0
+xpfdb200.net2                              3.3
+xpfdb200.xld.xnq.mid1                        0
+xpfdb200.xld.xnqb.mid1                 2.61394
+xpfdb200.reset_raw                         3.3
+xpfdb200.xnr.mid1                    0.0191406
+xpfdb200.reset_d1                  3.54847e-09
+xpfdb200.reset_d2                          3.3
+ibpb200                                 2.5122
+icpb200                                2.04467
+ibnb200                               0.768005
+icnb200                                1.15736
+xcpb200.upb                                3.3
+xcpb200.dnb                                3.3
+xcpb200.xlegp.tail                     2.97695
+xcpb200.xlegp.sw                       1.29377
+ob200                                     1.19
+xcpb200.vdump                          1.19207
+xcpb200.xlegn.tail                    0.311734
+xcpb200.xlegn.sw                       1.19023
+xcpb200.xbuf.nsrc                     0.262548
+xcpb200.xbuf.nda                       2.57927
+xcpb200.xbuf.psrc                      1.94558
+xcpb200.xbuf.pda                      0.624084
+xcpb200.nxp                            2.97823
+xcpb200.nxn                           0.307813
+vcb200                                    1.19
+xlfb200.nz                                1.19
+xlfb200.xr1.dt                               0
+fbb225                                       0
+xpfdb225.xed_up.d1                         3.3
+xpfdb225.xed_up.d2                 3.54847e-09
+xpfdb225.xed_up.d3                         3.3
+xpfdb225.xed_up.d4                 3.54847e-09
+xpfdb225.xed_up.xd5                        3.3
+xpfdb225.xed_up.ntmp                       3.3
+xpfdb225.xed_up.xn1.mid1           8.43534e-11
+xpfdb225.set_up                    3.54847e-09
+xpfdb225.xed_dn.d1                         3.3
+xpfdb225.xed_dn.d2                 3.54847e-09
+xpfdb225.xed_dn.d3                         3.3
+xpfdb225.xed_dn.d4                 3.54847e-09
+xpfdb225.xed_dn.xd5                        3.3
+xpfdb225.xed_dn.ntmp                       3.3
+xpfdb225.xed_dn.xn1.mid1           8.43532e-11
+xpfdb225.set_dn                    3.54847e-09
+xpfdb225.xlu.sb                            3.3
+xpfdb225.xlu.rb                            3.3
+xpfdb225.reset                     2.16258e-09
+upb225                                       0
+xpfdb225.net1                              3.3
+xpfdb225.xlu.xnq.mid1                        0
+xpfdb225.xlu.xnqb.mid1                 2.61394
+xpfdb225.xld.sb                            3.3
+xpfdb225.xld.rb                            3.3
+dnb225                                       0
+xpfdb225.net2                              3.3
+xpfdb225.xld.xnq.mid1                        0
+xpfdb225.xld.xnqb.mid1                 2.61394
+xpfdb225.reset_raw                         3.3
+xpfdb225.xnr.mid1                    0.0191406
+xpfdb225.reset_d1                  3.54847e-09
+xpfdb225.reset_d2                          3.3
+ibpb225                                 2.5122
+icpb225                                2.04467
+ibnb225                               0.768005
+icnb225                                1.15736
+xcpb225.upb                                3.3
+xcpb225.dnb                                3.3
+xcpb225.xlegp.tail                     2.97695
+xcpb225.xlegp.sw                       1.29377
+ob225                                     1.19
+xcpb225.vdump                          1.19207
+xcpb225.xlegn.tail                    0.311734
+xcpb225.xlegn.sw                       1.19023
+xcpb225.xbuf.nsrc                     0.262548
+xcpb225.xbuf.nda                       2.57927
+xcpb225.xbuf.psrc                      1.94558
+xcpb225.xbuf.pda                      0.624084
+xcpb225.nxp                            2.97823
+xcpb225.nxn                           0.307813
+vcb225                                    1.19
+xlfb225.nz                                1.19
+xlfb225.xr1.dt                               0
+vsb225#branch                                0
+vfbb225#branch                               0
+vsb200#branch                                0
+vfbb200#branch                               0
+vref#branch                                  0
+vdd#branch                        -0.000121204
+vsub#branch                                  0
+
+ Reference value :  0.00000e+00 Reference value :  2.47280e-09 Reference value :  4.95280e-09 Reference value :  7.37280e-09 Reference value :  9.80280e-09 Reference value :  1.22028e-08 Reference value :  1.45328e-08 Reference value :  1.71528e-08 Reference value :  1.97928e-08 Reference value :  2.16150e-08 Reference value :  2.30450e-08 Reference value :  2.46750e-08 Reference value :  2.70450e-08 Reference value :  2.94750e-08 Reference value :  3.19150e-08 Reference value :  3.43750e-08 Reference value :  3.68250e-08 Reference value :  3.92850e-08 Reference value :  4.17250e-08 Reference value :  4.40850e-08 Reference value :  4.65350e-08 Reference value :  4.89650e-08 Reference value :  5.13950e-08 Reference value :  5.37750e-08 Reference value :  5.61850e-08 Reference value :  5.85750e-08 Reference value :  6.08650e-08 Reference value :  6.31750e-08 Reference value :  6.56050e-08 Reference value :  6.79350e-08 Reference value :  7.02150e-08 Reference value :  7.25150e-08 Reference value :  7.44583e-08 Reference value :  7.60583e-08 Reference value :  7.83583e-08 Reference value :  8.05983e-08 Reference value :  8.26383e-08 Reference value :  8.49183e-08 Reference value :  8.71283e-08 Reference value :  8.94283e-08 Reference value :  9.18283e-08 Reference value :  9.41983e-08 Reference value :  9.66483e-08 Reference value :  9.89983e-08 Reference value :  1.01448e-07 Reference value :  1.03848e-07 Reference value :  1.06248e-07 Reference value :  1.08648e-07 Reference value :  1.11078e-07 Reference value :  1.13498e-07 Reference value :  1.15908e-07 Reference value :  1.18238e-07 Reference value :  1.20498e-07 Reference value :  1.22788e-07 Reference value :  1.25168e-07 Reference value :  1.27112e-07 Reference value :  1.28852e-07 Reference value :  1.30042e-07 Reference value :  1.31992e-07 Reference value :  1.34362e-07 Reference value :  1.36742e-07 Reference value :  1.39122e-07 Reference value :  1.41352e-07 Reference value :  1.43752e-07 Reference value :  1.46162e-07 Reference value :  1.48422e-07 Reference value :  1.50792e-07 Reference value :  1.53112e-07 Reference value :  1.55432e-07 Reference value :  1.56692e-07 Reference value :  1.58142e-07 Reference value :  1.60522e-07 Reference value :  1.62902e-07 Reference value :  1.65222e-07 Reference value :  1.67512e-07 Reference value :  1.69842e-07 Reference value :  1.72242e-07 Reference value :  1.74592e-07 Reference value :  1.76932e-07 Reference value :  1.79242e-07 Reference value :  1.81145e-07 Reference value :  1.82765e-07 Reference value :  1.85035e-07 Reference value :  1.87375e-07 Reference value :  1.89645e-07 Reference value :  1.92065e-07 Reference value :  1.94235e-07 Reference value :  1.96635e-07 Reference value :  1.98715e-07 Reference value :  2.01255e-07 Reference value :  2.03775e-07 Reference value :  2.06025e-07 Reference value :  2.08285e-07 Reference value :  2.10445e-07 Reference value :  2.12665e-07 Reference value :  2.14835e-07 Reference value :  2.17015e-07 Reference value :  2.18915e-07 Reference value :  2.21075e-07 Reference value :  2.23305e-07 Reference value :  2.25555e-07 Reference value :  2.27765e-07
+No. of Data Rows : 23012
+qb200               =  -1.12842e-15 from=  1.21667e-07 to=  2.28333e-07
+wupb200             =  2.72292e-09 targ=  1.29824e-07 trig=  1.27101e-07
+wdnb200             =  7.32763e-10 targ=  1.29840e-07 trig=  1.29108e-07
+qb225               =  7.14308e-16 from=  1.21667e-07 to=  2.28333e-07
+wupb225             =  2.97288e-09 targ=  1.30074e-07 trig=  1.27101e-07
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+wdnb225             =  7.32702e-10 targ=  1.30090e-07 trig=  1.29358e-07
+maximum step 5p
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+sub!                                         0
+vdd                                        3.3
+ref                                          0
+fbb200                                       0
+xpfdb200.xed_up.d1                         3.3
+xpfdb200.xed_up.d2                 3.54847e-09
+xpfdb200.xed_up.d3                         3.3
+xpfdb200.xed_up.d4                 3.54847e-09
+xpfdb200.xed_up.xd5                        3.3
+xpfdb200.xed_up.ntmp                       3.3
+xpfdb200.xed_up.xn1.mid1           8.43532e-11
+xpfdb200.set_up                    3.54847e-09
+xpfdb200.xed_dn.d1                         3.3
+xpfdb200.xed_dn.d2                 3.54847e-09
+xpfdb200.xed_dn.d3                         3.3
+xpfdb200.xed_dn.d4                 3.54847e-09
+xpfdb200.xed_dn.xd5                        3.3
+xpfdb200.xed_dn.ntmp                       3.3
+xpfdb200.xed_dn.xn1.mid1           8.43533e-11
+xpfdb200.set_dn                    3.54847e-09
+xpfdb200.xlu.sb                            3.3
+xpfdb200.xlu.rb                            3.3
+xpfdb200.reset                     2.16258e-09
+upb200                                       0
+xpfdb200.net1                              3.3
+xpfdb200.xlu.xnq.mid1                        0
+xpfdb200.xlu.xnqb.mid1                 2.61394
+xpfdb200.xld.sb                            3.3
+xpfdb200.xld.rb                            3.3
+dnb200                                       0
+xpfdb200.net2                              3.3
+xpfdb200.xld.xnq.mid1                        0
+xpfdb200.xld.xnqb.mid1                 2.61394
+xpfdb200.reset_raw                         3.3
+xpfdb200.xnr.mid1                    0.0191406
+xpfdb200.reset_d1                  3.54847e-09
+xpfdb200.reset_d2                          3.3
+ibpb200                                 2.5122
+icpb200                                2.04467
+ibnb200                               0.768005
+icnb200                                1.15736
+xcpb200.upb                                3.3
+xcpb200.dnb                                3.3
+xcpb200.xlegp.tail                     2.97695
+xcpb200.xlegp.sw                       1.29377
+ob200                                     1.19
+xcpb200.vdump                          1.19207
+xcpb200.xlegn.tail                    0.311734
+xcpb200.xlegn.sw                       1.19023
+xcpb200.xbuf.nsrc                     0.262548
+xcpb200.xbuf.nda                       2.57927
+xcpb200.xbuf.psrc                      1.94558
+xcpb200.xbuf.pda                      0.624084
+xcpb200.nxp                            2.97823
+xcpb200.nxn                           0.307813
+vcb200                                    1.19
+xlfb200.nz                                1.19
+xlfb200.xr1.dt                               0
+fbb225                                       0
+xpfdb225.xed_up.d1                         3.3
+xpfdb225.xed_up.d2                 3.54847e-09
+xpfdb225.xed_up.d3                         3.3
+xpfdb225.xed_up.d4                 3.54847e-09
+xpfdb225.xed_up.xd5                        3.3
+xpfdb225.xed_up.ntmp                       3.3
+xpfdb225.xed_up.xn1.mid1           8.43534e-11
+xpfdb225.set_up                    3.54847e-09
+xpfdb225.xed_dn.d1                         3.3
+xpfdb225.xed_dn.d2                 3.54847e-09
+xpfdb225.xed_dn.d3                         3.3
+xpfdb225.xed_dn.d4                 3.54847e-09
+xpfdb225.xed_dn.xd5                        3.3
+xpfdb225.xed_dn.ntmp                       3.3
+xpfdb225.xed_dn.xn1.mid1           8.43532e-11
+xpfdb225.set_dn                    3.54847e-09
+xpfdb225.xlu.sb                            3.3
+xpfdb225.xlu.rb                            3.3
+xpfdb225.reset                     2.16258e-09
+upb225                                       0
+xpfdb225.net1                              3.3
+xpfdb225.xlu.xnq.mid1                        0
+xpfdb225.xlu.xnqb.mid1                 2.61394
+xpfdb225.xld.sb                            3.3
+xpfdb225.xld.rb                            3.3
+dnb225                                       0
+xpfdb225.net2                              3.3
+xpfdb225.xld.xnq.mid1                        0
+xpfdb225.xld.xnqb.mid1                 2.61394
+xpfdb225.reset_raw                         3.3
+xpfdb225.xnr.mid1                    0.0191406
+xpfdb225.reset_d1                  3.54847e-09
+xpfdb225.reset_d2                          3.3
+ibpb225                                 2.5122
+icpb225                                2.04467
+ibnb225                               0.768005
+icnb225                                1.15736
+xcpb225.upb                                3.3
+xcpb225.dnb                                3.3
+xcpb225.xlegp.tail                     2.97695
+xcpb225.xlegp.sw                       1.29377
+ob225                                     1.19
+xcpb225.vdump                          1.19207
+xcpb225.xlegn.tail                    0.311734
+xcpb225.xlegn.sw                       1.19023
+xcpb225.xbuf.nsrc                     0.262548
+xcpb225.xbuf.nda                       2.57927
+xcpb225.xbuf.psrc                      1.94558
+xcpb225.xbuf.pda                      0.624084
+xcpb225.nxp                            2.97823
+xcpb225.nxn                           0.307813
+vcb225                                    1.19
+xlfb225.nz                                1.19
+xlfb225.xr1.dt                               0
+vsb225#branch                                0
+vfbb225#branch                               0
+vsb200#branch                                0
+vfbb200#branch                               0
+vref#branch                                  0
+vdd#branch                        -0.000121204
+vsub#branch                                  0
+
+ Reference value :  0.00000e+00 Reference value :  1.08640e-09 Reference value :  2.19140e-09 Reference value :  2.97140e-09 Reference value :  4.08140e-09 Reference value :  5.12640e-09 Reference value :  6.09140e-09 Reference value :  7.21140e-09 Reference value :  8.14640e-09 Reference value :  9.18640e-09 Reference value :  1.02514e-08 Reference value :  1.13564e-08 Reference value :  1.24514e-08 Reference value :  1.33114e-08 Reference value :  1.45764e-08 Reference value :  1.58164e-08 Reference value :  1.70864e-08 Reference value :  1.83164e-08 Reference value :  1.95314e-08 Reference value :  2.04125e-08 Reference value :  2.11875e-08 Reference value :  2.21575e-08 Reference value :  2.27925e-08 Reference value :  2.34625e-08 Reference value :  2.42675e-08 Reference value :  2.53325e-08 Reference value :  2.64125e-08 Reference value :  2.75175e-08 Reference value :  2.86225e-08 Reference value :  2.97425e-08 Reference value :  3.08475e-08 Reference value :  3.19475e-08 Reference value :  3.30125e-08 Reference value :  3.41025e-08 Reference value :  3.52175e-08 Reference value :  3.63275e-08 Reference value :  3.74025e-08 Reference value :  3.85175e-08 Reference value :  3.96725e-08 Reference value :  4.07775e-08 Reference value :  4.20475e-08 Reference value :  4.33025e-08 Reference value :  4.45575e-08 Reference value :  4.57925e-08 Reference value :  4.70525e-08 Reference value :  4.82725e-08 Reference value :  4.95075e-08 Reference value :  5.06475e-08 Reference value :  5.17825e-08 Reference value :  5.26625e-08 Reference value :  5.37575e-08 Reference value :  5.48625e-08 Reference value :  5.59225e-08 Reference value :  5.69925e-08 Reference value :  5.80925e-08 Reference value :  5.91175e-08 Reference value :  6.03125e-08 Reference value :  6.15225e-08 Reference value :  6.27675e-08 Reference value :  6.39875e-08 Reference value :  6.52575e-08 Reference value :  6.65025e-08 Reference value :  6.77275e-08 Reference value :  6.89825e-08 Reference value :  7.01575e-08 Reference value :  7.14125e-08 Reference value :  7.26325e-08 Reference value :  7.36558e-08 Reference value :  7.47708e-08 Reference value :  7.56958e-08 Reference value :  7.66808e-08 Reference value :  7.79158e-08 Reference value :  7.91508e-08 Reference value :  8.03858e-08 Reference value :  8.16208e-08 Reference value :  8.27858e-08 Reference value :  8.40058e-08 Reference value :  8.52158e-08 Reference value :  8.64358e-08 Reference value :  8.76858e-08 Reference value :  8.89208e-08 Reference value :  9.00558e-08 Reference value :  9.12308e-08 Reference value :  9.23658e-08 Reference value :  9.35258e-08 Reference value :  9.46208e-08 Reference value :  9.56958e-08 Reference value :  9.67608e-08 Reference value :  9.78558e-08 Reference value :  9.89158e-08 Reference value :  1.00016e-07 Reference value :  1.01176e-07 Reference value :  1.02286e-07 Reference value :  1.03356e-07 Reference value :  1.04591e-07 Reference value :  1.05791e-07 Reference value :  1.07026e-07 Reference value :  1.08261e-07 Reference value :  1.09481e-07 Reference value :  1.10736e-07 Reference value :  1.11976e-07 Reference value :  1.13201e-07 Reference value :  1.14416e-07 Reference value :  1.15651e-07 Reference value :  1.16866e-07 Reference value :  1.18031e-07 Reference value :  1.19276e-07 Reference value :  1.20511e-07 Reference value :  1.21741e-07 Reference value :  1.22951e-07 Reference value :  1.24181e-07 Reference value :  1.25396e-07 Reference value :  1.26664e-07 Reference value :  1.27384e-07 Reference value :  1.28289e-07 Reference value :  1.29144e-07 Reference value :  1.29899e-07 Reference value :  1.30719e-07 Reference value :  1.31969e-07 Reference value :  1.33159e-07 Reference value :  1.34444e-07 Reference value :  1.35724e-07 Reference value :  1.37019e-07 Reference value :  1.38269e-07 Reference value :  1.39559e-07 Reference value :  1.40829e-07 Reference value :  1.42129e-07 Reference value :  1.43309e-07 Reference value :  1.44444e-07 Reference value :  1.45604e-07 Reference value :  1.46744e-07 Reference value :  1.47999e-07 Reference value :  1.49284e-07 Reference value :  1.50549e-07 Reference value :  1.51789e-07 Reference value :  1.52949e-07 Reference value :  1.54189e-07 Reference value :  1.55334e-07 Reference value :  1.56489e-07 Reference value :  1.57674e-07 Reference value :  1.58839e-07 Reference value :  1.60004e-07 Reference value :  1.61164e-07 Reference value :  1.62334e-07 Reference value :  1.63499e-07 Reference value :  1.64634e-07 Reference value :  1.65344e-07 Reference value :  1.66529e-07 Reference value :  1.67729e-07 Reference value :  1.68904e-07 Reference value :  1.70084e-07 Reference value :  1.71264e-07 Reference value :  1.72449e-07 Reference value :  1.73659e-07 Reference value :  1.74924e-07 Reference value :  1.76169e-07 Reference value :  1.77404e-07 Reference value :  1.78684e-07 Reference value :  1.79914e-07 Reference value :  1.80788e-07 Reference value :  1.82004e-07 Reference value :  1.82753e-07 Reference value :  1.84033e-07 Reference value :  1.85338e-07 Reference value :  1.86638e-07 Reference value :  1.87928e-07 Reference value :  1.89238e-07 Reference value :  1.90543e-07 Reference value :  1.91833e-07 Reference value :  1.93133e-07 Reference value :  1.94428e-07 Reference value :  1.95678e-07 Reference value :  1.96693e-07 Reference value :  1.97828e-07 Reference value :  1.99088e-07 Reference value :  2.00388e-07 Reference value :  2.01703e-07 Reference value :  2.02998e-07 Reference value :  2.04308e-07 Reference value :  2.05608e-07 Reference value :  2.06903e-07 Reference value :  2.08198e-07 Reference value :  2.09388e-07 Reference value :  2.10648e-07 Reference value :  2.11963e-07 Reference value :  2.13268e-07 Reference value :  2.14583e-07 Reference value :  2.15808e-07 Reference value :  2.16648e-07 Reference value :  2.17633e-07 Reference value :  2.18943e-07 Reference value :  2.20028e-07 Reference value :  2.21153e-07 Reference value :  2.22363e-07 Reference value :  2.23653e-07 Reference value :  2.24953e-07 Reference value :  2.26273e-07 Reference value :  2.27503e-07 Reference value :  2.28763e-07
+No. of Data Rows : 45948
+qb200               =  -1.13076e-15 from=  1.21667e-07 to=  2.28333e-07
+wupb200             =  2.72244e-09 targ=  1.29823e-07 trig=  1.27101e-07
+wdnb200             =  7.32287e-10 targ=  1.29840e-07 trig=  1.29107e-07
+qb225               =  7.41441e-16 from=  1.21667e-07 to=  2.28333e-07
+wupb225             =  2.97237e-09 targ=  1.30073e-07 trig=  1.27101e-07
+wdnb225             =  7.32223e-10 targ=  1.30090e-07 trig=  1.29357e-07
+Total analysis time (seconds) = 94.9528
+Note: Simulation executed from .control section 
+wall=95.19 s
