@@ -26,6 +26,14 @@ PINNED_NETLISTS = tuple(f"design/sg13cmos5l/netlist/{b}.spice" for b in BLOCKS)
 LOCAL_NETLISTS = ("bias_trim.spice", "pll_top.spice")
 VDD = 3.3
 TSTOP = "10000n"
+# Fleet limits. The SG13CMOS5L image has only the default profile, which kills
+# a job at 3600 s, and klt refuses `simlong` for this PDK
+# (klayout-tools#12105). So each start is a job of its own: alone, with its
+# four threads, a start took 1708 to 1947 s; three sharing a job took up to
+# 2777 s each (RECORD-002).
+JOB_CEILING_S = 3600
+UNIT_TIMEOUT_S = JOB_CEILING_S - 200
+UNITS_PER_JOB = 1
 # sibling operating point (row7/pll_3v3.cir), ground, supply
 STARTS = {"warm": 1.23, "cold_low": 0.0, "cold_high": VDD}
 RUNS = {
@@ -110,11 +118,12 @@ def request(netlist, starts):
             "ngspice_init": ["set numdgt=12", "set num_threads=4"],
             "save_vectors": ["v(ref)", "v(xpll.fb)", "v(xpll.vctrl)", "v(clk)", "v(lock)",
                              "v(iref)", "v(xpll.ibp)", "v(xpll.icp)", "v(xpll.ibn)", "v(xpll.icn)"],
-            "timeout_s": 7000,
+            "timeout_s": UNIT_TIMEOUT_S,
         },
         "backend": "batch",
-        "batch": {"capacity_wait_s": 600, "image_profile": "simlong", "job_timeout_s": 7200,
-                  "max_units_per_job": 4},
+        # no image_profile: klt routes the request to the image of models.pdk
+        "batch": {"capacity_wait_s": 600, "job_timeout_s": JOB_CEILING_S,
+                  "max_units_per_job": UNITS_PER_JOB},
     }
 
 

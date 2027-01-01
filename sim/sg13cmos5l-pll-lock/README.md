@@ -30,6 +30,13 @@ Each `run.sh` pass works in a new directory under `sim/build/pll-lock/`, which
 it prints; that is the `<workdir>` to give `collect.py`. A failed batch leaves
 the script with a non-zero status.
 
+The four requests make six fleet jobs, one per start. The fleet's SG13CMOS5L
+image has only the default profile, which kills a job at 3600 s, and klt
+refuses `image_profile: simlong` for this PDK. So the requests name no profile,
+and each start runs alone with a 3400 s simulator timeout inside a 3600 s job
+bound (RECORD-005). A longer route is
+[klayout-tools#12107](https://github.com/2AMLogic/klayout-tools/issues/12107).
+
 To archive a pass, give the collector all its reports together. Each path may
 point to the batch output or to the report of a separately attached job.
 
