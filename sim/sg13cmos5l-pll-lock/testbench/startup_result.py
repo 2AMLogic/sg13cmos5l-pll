@@ -224,12 +224,6 @@ def regrade(record, require_batch=True):
     return out
 
 
-def archive(path, dest):
-    with path.open("rb") as src, dest.open("xb") as out:
-        with gzip.GzipFile(fileobj=out, mode="wb", mtime=0) as zipped:
-            shutil.copyfileobj(src, zipped)
-
-
 def archive_waveform(path, dest):
     """Keep klt's `variables` and `points`; round samples (not time) to DIGITS."""
     wave = json.loads(path.read_text())
@@ -254,9 +248,14 @@ def collect(work, record, require_batch=True):
     if not report.is_file():
         report = work / "stdout.json"  # `klt sim --format json` prints the same report
     if report.is_file() and report.stat().st_size:
-        archive(report, record / "report.json.gz")
+        # Artifact paths become relative to the attempt's output directory, as
+        # `klt sim --portable-paths` writes them; nothing else is changed.
+        text = report.read_text().replace(str((work / "out").resolve()) + "/", "")
+        with (record / "report.json.gz").open("xb") as out:
+            with gzip.GzipFile(fileobj=out, mode="wb", mtime=0) as zipped:
+                zipped.write(text.encode())
         try:
-            data = json.loads(report.read_text())
+            data = json.loads(text)
         except ValueError:
             data = {}
         for unit in case["units"]:
