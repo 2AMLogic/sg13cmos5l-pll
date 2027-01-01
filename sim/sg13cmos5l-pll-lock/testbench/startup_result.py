@@ -294,8 +294,11 @@ def table(records):
     for record in sorted(p.parent for p in Path(records).glob("*/case.json")):
         for name, v in regrade(record).items():
             if v["verdict"] == "no_verdict":
-                lines.append(f"| `{name}` | `{record.name}` | **no verdict** | {v['reason']} "
-                             + "| " * 9 + "|")
+                # one table cell: the first line of the reason, shortened
+                reason = v["reason"].splitlines()[0].replace("|", "/")
+                reason = reason if len(reason) <= 160 else reason[:157] + "..."
+                lines.append(f"| `{name}` | `{record.name}` | **no verdict** | {reason} "
+                             + "| " * 8 + "|")
                 continue
             end = v["end_v"]
             bias = " / ".join(f"{end[n]:.3f}" for n in (
