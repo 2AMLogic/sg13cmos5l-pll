@@ -1,0 +1,99 @@
+{
+  "bucket_sha256": "2c3f2b42dde66472b1f25cc985dd7e3db6dc5aabf0d8e9d2d30f44044e72fe6b",
+  "dispatch_request_sha256": "a6f4360dfbc4acdbbe00623d20c8318f5361a926b15806b7d19ddb604973c6de",
+  "fingerprint": "d3b2ebafd45f4627329f4e14178d76c1e0fa2327160f1dd82e37fd6d451a8ffe",
+  "fingerprint_keys_ngspice_init": true,
+  "fingerprint_scheme": 1,
+  "hosts": 3,
+  "jobs_prefix": "jobs",
+  "owner_record": "87f4ecc408f744ffabf1d62dbe64e91b",
+  "profile": "batch-runner-submit",
+  "region": "us-east-1",
+  "schema_version": 1,
+  "shards": [
+    {
+      "allocation_confirmed": true,
+      "collected_at": "2027-01-01T21:11:49.321909+00:00",
+      "corner_recovery": {
+        "identity": "080ff4984f33b5ee4fe2afb9997bda22aee7f943682e6815715e8f0d70af5806",
+        "inputs_sha256": "100fe97fadc1851791cae81526a7844ecdcf2cf6fccab5978020c2f78f46781e",
+        "request_sha256": "6f96f8d3b7e9fe17c3b55992e69c7381b9e59a17edcb6fac2aed7a95e098419c"
+      },
+      "index": 0,
+      "inputs_sha256": "701694682f5922c7b0f74c74157f0ca8b1cf81eeaf42b3e8576f60ef6abae411",
+      "interrupted_at": null,
+      "job_id": "klt-sim-2d39cae7a77de7e91c68b0c520cf",
+      "launch_outcome_unknown": null,
+      "launch_started_at": "2027-01-01T20:37:10.447172+00:00",
+      "launched_at": "2027-01-01T20:43:04.471894+00:00",
+      "receipt_request": {
+        "attach_request_sha256": "6dce27a05a7b4a0fa614e2ae28e0ccc92ea21eda3a241266956279ceff58f41a",
+        "request_sha256": "a6f4360dfbc4acdbbe00623d20c8318f5361a926b15806b7d19ddb604973c6de",
+        "submitted_timeout_s": 3400,
+        "units_request_sha256": "6dce27a05a7b4a0fa614e2ae28e0ccc92ea21eda3a241266956279ceff58f41a"
+      },
+      "state": "collected",
+      "submitted_at": "2027-01-01T20:12:01.330491+00:00",
+      "units": [
+        "tt/novdd/27C/params:vc0=1.23"
+      ],
+      "units_sha256": "99f7350c6dbd64f3bbcbceec39731562ad6f6989b957b089128f366a8be1b048"
+    },
+    {
+      "allocation_confirmed": true,
+      "collected_at": "2027-01-01T20:58:57.206520+00:00",
+      "corner_recovery": {
+        "identity": "231840c59969a0bb99c8854cd9cf78c7228e5cd61e545aca71791ae81a50bca2",
+        "inputs_sha256": "100fe97fadc1851791cae81526a7844ecdcf2cf6fccab5978020c2f78f46781e",
+        "request_sha256": "6f96f8d3b7e9fe17c3b55992e69c7381b9e59a17edcb6fac2aed7a95e098419c"
+      },
+      "index": 1,
+      "inputs_sha256": "bceb5b9e7adcbb20fcaa523d01185128706e9504ada19c730a42094498ebe44c",
+      "interrupted_at": null,
+      "job_id": "klt-sim-2d39cae7a77de7e9932dabeaf7c6",
+      "launch_outcome_unknown": null,
+      "launch_started_at": "2027-01-01T20:21:27.976229+00:00",
+      "launched_at": "2027-01-01T20:27:48.686879+00:00",
+      "receipt_request": {
+        "attach_request_sha256": "6dce27a05a7b4a0fa614e2ae28e0ccc92ea21eda3a241266956279ceff58f41a",
+        "request_sha256": "a6f4360dfbc4acdbbe00623d20c8318f5361a926b15806b7d19ddb604973c6de",
+        "submitted_timeout_s": 3400,
+        "units_request_sha256": "6dce27a05a7b4a0fa614e2ae28e0ccc92ea21eda3a241266956279ceff58f41a"
+      },
+      "state": "collected",
+      "submitted_at": "2027-01-01T20:12:04.027039+00:00",
+      "units": [
+        "tt/novdd/27C/params:vc0=0"
+      ],
+      "units_sha256": "755d15315fa0627b5023da7d04eacc6ecfe45e3fe769511002470bd9615eb9b0"
+    },
+    {
+      "allocation_confirmed": true,
+      "collected_at": "2027-01-01T22:06:03.609695+00:00",
+      "corner_recovery": {
+        "identity": "9145d766fcce7533c03e61334232ccd9d4fa1f92ac4b47071635afab996895db",
+        "inputs_sha256": "100fe97fadc1851791cae81526a7844ecdcf2cf6fccab5978020c2f78f46781e",
+        "request_sha256": "6f96f8d3b7e9fe17c3b55992e69c7381b9e59a17edcb6fac2aed7a95e098419c"
+      },
+      "index": 2,
+      "inputs_sha256": "ca24f079c3b13505625692aa6d97f84466efb9d344dd2d245ff1e5356806a6da",
+      "interrupted_at": null,
+      "job_id": "klt-sim-2d39cae7a77de7e9bddb55322949",
+      "launch_outcome_unknown": null,
+      "launch_started_at": "2027-01-01T21:34:25.670334+00:00",
+      "launched_at": "2027-01-01T21:37:13.640106+00:00",
+      "receipt_request": {
+        "attach_request_sha256": "6dce27a05a7b4a0fa614e2ae28e0ccc92ea21eda3a241266956279ceff58f41a",
+        "request_sha256": "a6f4360dfbc4acdbbe00623d20c8318f5361a926b15806b7d19ddb604973c6de",
+        "submitted_timeout_s": 3400,
+        "units_request_sha256": "6dce27a05a7b4a0fa614e2ae28e0ccc92ea21eda3a241266956279ceff58f41a"
+      },
+      "state": "collected",
+      "submitted_at": "2027-01-01T20:12:03.071016+00:00",
+      "units": [
+        "tt/novdd/27C/params:vc0=3.3"
+      ],
+      "units_sha256": "f2424423e7d82893493cbb30b10a0a0764049ac1ca9912bd14a89d73b0677ccd"
+    }
+  ]
+}

@@ -14,6 +14,7 @@ contains `bias_trim`, fed by an ideal 10 µA into `IREF`.
 | `records/` | append-only records and collected runs |
 | `reports/`, `netlist-snapshots/` | requests, simulator reports, decks and verdicts for RECORD-001 and RECORD-002 |
 | `reports/offset*`, `netlist-snapshots/offset.*` | the same for the phase-offset runs (RECORD-003, RECORD-004), with the open-loop pump probes |
+| `records/run-20270101-201121-dxKqR4/`, `reports/lock-fleet-*` | the collected pass of RECORD-005, with its preflight and fleet logs |
 
 ```sh
 PDK_ROOT=<pinned tree> sim/sg13cmos5l-pll-lock/testbench/run.sh
