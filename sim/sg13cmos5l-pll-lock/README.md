@@ -14,6 +14,7 @@ contains `bias_trim`, fed by an ideal 10 µA into `IREF`.
 | `records/` | append-only records and collected runs |
 | `reports/`, `netlist-snapshots/` | requests, simulator reports, decks and verdicts for RECORD-001 and RECORD-002 |
 | `reports/offset*`, `netlist-snapshots/offset.*` | the same for the phase-offset runs (RECORD-003, RECORD-004), with the open-loop pump probes |
+| `reports/offset-control100.sim.json.gz`, `netlist-snapshots/offset-control100.*` | the ideal-pump control of the hand calculation (RECORD-005): its fleet report and decks as run. Its request is `reports/offset-control100.request.json` |
 
 ```sh
 PDK_ROOT=<pinned tree> sim/sg13cmos5l-pll-lock/testbench/run.sh
@@ -58,4 +59,13 @@ python3 sim/sg13cmos5l-pll-lock/testbench/lock.py \
     $(for r in trim-code3 trim-code7-wrong rule-code2 rule-code7-wrong rule-code2-local-3us; do
         echo "$r=sim/sg13cmos5l-pll-lock/reports/$r.sim.json.gz"; done) \
     --window rule-code2-local-3us=3e-6
+```
+
+Re-grade the phase-offset runs of RECORD-004 and RECORD-005. The command prints
+nothing when the result equals the committed analysis:
+
+```sh
+python3 sim/sg13cmos5l-pll-lock/testbench/offset.py \
+    sim/sg13cmos5l-pll-lock/reports/offset-{step50,grid100,step25,control100}.sim.json.gz \
+    | cmp - sim/sg13cmos5l-pll-lock/reports/offset.json
 ```

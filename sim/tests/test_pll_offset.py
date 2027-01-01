@@ -1,4 +1,7 @@
-"""The phase-offset attribution analysis (issue #31) on synthetic edge series."""
+"""The phase-offset attribution analysis (issue #31): synthetic edge series, then the archive."""
+import collections
+import gzip
+import hashlib
 import itertools
 import json
 import os
@@ -351,6 +354,118 @@ esac
         self.assertEqual(result.returncode, 4, result.stderr)
         self.assertEqual(data["runs"], {})
         self.assertEqual(len(data["report_errors"]), len(offset_gen.REQUESTS))
+
+
+def archived(name):
+    return Path(offset.__file__).resolve().parents[1] / "reports" / name
+
+
+def fleet_report(stem):
+    return json.loads(gzip.decompress(archived(f"offset-{stem}.sim.json.gz").read_bytes()))
+
+
+class ArchivedRuns(unittest.TestCase):
+    """The committed fleet reports and their analysis (RECORD-004, RECORD-005)."""
+    STEMS = ("step50", "grid100", "step25", "control100")
+    CONTROL_JOB = "klt-sim-751603bd7fac3ef03cc1b41ab280"
+
+    def grade(self, stems):
+        result = subprocess.run(
+            [sys.executable, offset.__file__,
+             *(archived(f"offset-{stem}.sim.json.gz") for stem in stems)],
+            capture_output=True, text=True, check=False)
+        self.assertEqual(result.returncode, 0, result.stderr)  # 1 is a report error
+        return result.stdout
+
+    def test_regrading_the_four_reports_reproduces_the_analysis(self):
+        text = self.grade(self.STEMS)
+        self.assertEqual(text, archived("offset.json").read_text())
+        data = json.loads(text)
+        self.assertNotIn("report_errors", data)
+        rows = collections.Counter(c["process"] for stem in self.STEMS
+                                   for c in fleet_report(stem)["corners"])
+        expected = {name for _, processes in offset_gen.REQUESTS.values() for name in processes}
+        self.assertEqual(len(expected), 14)
+        self.assertEqual(rows, dict.fromkeys(expected, 1))  # every run exactly once
+        self.assertEqual(data["runs"].keys(), expected)
+
+    def test_the_control_leaves_the_thirteen_earlier_results_unchanged(self):
+        before = json.loads(self.grade(self.STEMS[:3]))  # the analysis of RECORD-004
+        after = json.loads(archived("offset.json").read_text())
+        self.assertEqual(len(before["runs"]), 13)
+        self.assertEqual(after["runs"].keys() - before["runs"].keys(), {"ipump_inject"})
+        self.assertEqual({name: after["runs"][name] for name in before["runs"]}, before["runs"])
+        summary = dict(after["summary"])
+        del summary["hand_ideal_pump"]
+        self.assertEqual(summary, before["summary"])
+
+    def test_hand_calculation_agrees_for_the_ideal_pump_and_not_for_the_transistor_pump(self):
+        data = json.loads(archived("offset.json").read_text())
+        ideal, control = (data["runs"][name] for name in ("ipump", "ipump_inject"))
+        for run in (ideal, control):
+            self.assertEqual(run["verdict"], "locked")
+            self.assertTrue(run["settled"])
+            self.assertEqual(run["pulse_cycles"], run["cycles"])  # both detector pulses, every cycle
+            self.assertNotIn("pulse_reason", run)
+        hand = data["summary"]["hand_ideal_pump"]
+        self.assertAlmostEqual(hand["predicted_shift_s"],
+                               (offset_gen.K_INJECT - 1) * control["w_dn_s"], delta=1e-18)
+        self.assertAlmostEqual(hand["simulated_shift_s"],
+                               control["phase_s"] - ideal["phase_s"], delta=1e-18)
+        self.assertLessEqual(abs(hand["simulated_shift_s"] / hand["predicted_shift_s"] - 1),
+                             offset.HAND_TOL)
+        self.assertIs(hand["agrees"], True)
+        self.assertIs(data["summary"]["hand"]["agrees"], False)  # RECORD-004's failure stands
+
+    def test_the_control_request_is_that_of_the_ideal_pump_but_for_the_variant(self):
+        # `ipump` ran in grid100; only the variant, its path and the job split may differ
+        control, grid = (json.loads(archived(f"offset-{stem}.request.json").read_text())
+                         for stem in ("control100", "grid100"))
+        (ours,) = control["corners"].pop("process")
+        (theirs,) = (p for p in grid["corners"].pop("process") if p["name"] == "ipump")
+        self.assertEqual(control.pop("batch").pop("max_units_per_job"), 1)
+        del grid["batch"]
+        self.assertEqual(control, grid)
+        self.assertEqual(control["analysis"]["args"], "100p 5000n 0 100p")
+        self.assertEqual((ours["name"], ours["sections"][:3]), ("ipump_inject", theirs["sections"][:3]))
+        self.assertEqual([(Path(s["lib"]).name, s["section"])
+                          for s in (ours["sections"][3], theirs["sections"][3])],
+                         [("variants.lib", "ipump_inject"), ("variants.lib", "ipump")])
+
+    def test_the_control_ran_the_ideal_pump_decks_with_only_its_dn_current_scaled(self):
+        # the decks as run are those of the thirteen earlier runs with the control appended
+        old_cells, old_lib, cells, lib = (
+            (offset_gen.SNAPSHOTS / f"{stem}.variants.{kind}").read_text()
+            for stem in ("offset", "offset-control100") for kind in ("spice", "lib"))
+        self.assertTrue(cells.startswith(old_cells) and lib.startswith(old_lib))
+        added = cells[len(old_cells):]
+        self.assertEqual(added.count("-1.2*(0.5*(1+tanh((v(dn)-1.65)/0.1)))"), 1)
+        self.assertEqual(added.replace("pll_top_ipump_inject ", "pll_top_ipump ")
+                         .replace("-1.2*(0.5*", "-(0.5*"), offset_gen.subckt(cells, "pll_top_ipump"))
+        section = old_lib[old_lib.index(".lib ipump\n"):old_lib.index(".endl ipump\n")]
+        self.assertEqual(lib[len(old_lib):], section.replace("ipump", "ipump_inject")
+                         + ".endl ipump_inject\n")
+        # the worker's own hashes: those decks, with the bench and cells of the `ipump` job
+        remote = fleet_report("control100")["environment"]["remote"]
+        self.assertEqual((remote["job_id"], remote["state"], remote["exit_code"]),
+                         (self.CONTROL_JOB, "done", "0"))
+        (job,) = (f for f in fleet_report("grid100")["environment"]["remote"]["fleet"]
+                  if "ipump/novdd/27C/params:vc0=1.19" in f["corner_ids"])
+
+        def sha(text):
+            return hashlib.sha256(text.encode()).hexdigest()
+
+        def worker_inputs(entry):
+            return ({e["sha256"] for e in entry["runner_netlist_closure"]},
+                    {e["name"]: e["sha256"] for e in entry["runner_corner_section_libs"]})
+
+        closure, libs = worker_inputs(job)
+        control_closure, control_libs = worker_inputs(remote)
+        self.assertEqual(len(closure), 8)  # the staged bench, six pinned cells, variants.spice
+        self.assertIn(sha(old_cells), closure)
+        self.assertEqual(control_closure, closure - {sha(old_cells)} | {sha(cells)})
+        self.assertEqual(libs["variants.lib"], sha(old_lib))
+        self.assertEqual(control_libs, {**libs, "variants.lib": sha(lib)})
 
 
 if __name__ == "__main__":

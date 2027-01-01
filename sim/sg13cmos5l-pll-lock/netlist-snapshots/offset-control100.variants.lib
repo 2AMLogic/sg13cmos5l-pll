@@ -1,0 +1,72 @@
+.lib base100
+Irefbn 0 ibn dc 10.000000u
+Irefcn 0 icn dc 10.000000u
+Xpll ref p0 p1 p2 p3 p4 p5 b0 b1 ibp icp ibn icn clk lock
++ vdd_pfd vdd_cp vdd_vco vdd_div vdd_ld 0 0 pll_top_base100
+.endl base100
+.lib mm
+Irefbn 0 ibn dc 9.991070u
+Irefcn 0 icn dc 9.991070u
+Xpll ref p0 p1 p2 p3 p4 p5 b0 b1 ibp icp ibn icn clk lock
++ vdd_pfd vdd_cp vdd_vco vdd_div vdd_ld 0 0 pll_top_mm
+.endl mm
+.lib leak
+Irefbn 0 ibn dc 10.000000u
+Irefcn 0 icn dc 10.000000u
+Xpll ref p0 p1 p2 p3 p4 p5 b0 b1 ibp icp ibn icn clk lock
++ vdd_pfd vdd_cp vdd_vco vdd_div vdd_ld 0 0 pll_top_leak
+.endl leak
+.lib reset_ref
+Irefbn 0 ibn dc 10.000000u
+Irefcn 0 icn dc 10.000000u
+Xpll ref p0 p1 p2 p3 p4 p5 b0 b1 ibp icp ibn icn clk lock
++ vdd_pfd vdd_cp vdd_vco vdd_div vdd_ld 0 0 pll_top_reset_ref
+.endl reset_ref
+.lib reset
+Irefbn 0 ibn dc 10.000000u
+Irefcn 0 icn dc 10.000000u
+Xpll ref p0 p1 p2 p3 p4 p5 b0 b1 ibp icp ibn icn clk lock
++ vdd_pfd vdd_cp vdd_vco vdd_div vdd_ld 0 0 pll_top_reset
+.endl reset
+.lib filter
+Irefbn 0 ibn dc 10.000000u
+Irefcn 0 icn dc 10.000000u
+Xpll ref p0 p1 p2 p3 p4 p5 b0 b1 ibp icp ibn icn clk lock
++ vdd_pfd vdd_cp vdd_vco vdd_div vdd_ld 0 0 pll_top_filter
+.endl filter
+.lib all4
+Irefbn 0 ibn dc 9.991070u
+Irefcn 0 icn dc 9.991070u
+Xpll ref p0 p1 p2 p3 p4 p5 b0 b1 ibp icp ibn icn clk lock
++ vdd_pfd vdd_cp vdd_vco vdd_div vdd_ld 0 0 pll_top_all4
+.endl all4
+.lib inject
+Irefbn 0 ibn dc 12.000000u
+Irefcn 0 icn dc 12.000000u
+Xpll ref p0 p1 p2 p3 p4 p5 b0 b1 ibp icp ibn icn clk lock
++ vdd_pfd vdd_cp vdd_vco vdd_div vdd_ld 0 0 pll_top_inject
+.endl inject
+.lib skew
+Irefbn 0 ibn dc 10.000000u
+Irefcn 0 icn dc 10.000000u
+Xpll ref p0 p1 p2 p3 p4 p5 b0 b1 ibp icp ibn icn clk lock
++ vdd_pfd vdd_cp vdd_vco vdd_div vdd_ld 0 0 pll_top_skew
+.endl skew
+.lib ipump
+Irefbn 0 ibn dc 10.000000u
+Irefcn 0 icn dc 10.000000u
+Xpll ref p0 p1 p2 p3 p4 p5 b0 b1 ibp icp ibn icn clk lock
++ vdd_pfd vdd_cp vdd_vco vdd_div vdd_ld 0 0 pll_top_ipump
+.endl ipump
+.lib allideal
+Irefbn 0 ibn dc 10.000000u
+Irefcn 0 icn dc 10.000000u
+Xpll ref p0 p1 p2 p3 p4 p5 b0 b1 ibp icp ibn icn clk lock
++ vdd_pfd vdd_cp vdd_vco vdd_div vdd_ld 0 0 pll_top_allideal
+.endl allideal
+.lib ipump_inject
+Irefbn 0 ibn dc 10.000000u
+Irefcn 0 icn dc 10.000000u
+Xpll ref p0 p1 p2 p3 p4 p5 b0 b1 ibp icp ibn icn clk lock
++ vdd_pfd vdd_cp vdd_vco vdd_div vdd_ld 0 0 pll_top_ipump_inject
+.endl ipump_inject

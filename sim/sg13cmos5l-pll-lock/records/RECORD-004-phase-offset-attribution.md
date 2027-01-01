@@ -339,3 +339,13 @@ python3 sim/sg13cmos5l-pll-lock/testbench/offset.py \
 The second command re-grades the committed reports and reproduces
 `reports/offset.json`. An open-loop probe is run from a directory written by
 `offset_gen.py`, with `$PDK_ROOT` substituted in the deck.
+
+## Addendum, 2027-01-01: continued in RECORD-005
+
+Nothing above is changed. The control's report was collected afterwards and is
+graded in RECORD-005: the hand calculation agrees for the ideal pump, and the
+failure for the transistor pump recorded here stands.
+
+`reports/offset.json` now also holds that run. The command above still gives
+the thirteen-run analysis of this record, which the file contains unchanged;
+RECORD-005 has the command that reproduces the file.
