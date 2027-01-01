@@ -30,6 +30,9 @@ STOP_NS = 10000
 MAXSTEP_PS = 100
 DECIMATE = 20
 JOB_CEILING_S = 3600  # the only fleet profile for this PDK (klayout-tools#12107)
+# The probe ran two one-thread units in 2900 to 3000 s of that ceiling. Four
+# threads per unit is the setting of RECORD-002 (1700 to 1850 s for a unit alone).
+THREADS, UNITS_PER_JOB = 4, 2
 RAILS = ("vdd_pfd", "vdd_cp", "vdd_bias", "vdd_vco", "vdd_div", "vdd_ld")
 PINS = ("xpll.ibp", "xpll.icp", "xpll.ibn", "xpll.icn")
 VCO = "xpll.xvco"
@@ -45,7 +48,8 @@ CORNERS = {"tt": ("typ", 27), "ss": ("wcs", -40), "ff": ("bcs", 125)}
 PAIR = (("fast", "early", 0), ("fast", "early", 1))
 REQUESTS = {
     "tt_fast_early": ("tt", None, PAIR),
-    "tt_others": ("tt", None, (("fast", "late", 0), ("slow", "early", 0), ("slow", "late", 0))),
+    "tt_fast_late": ("tt", None, (("fast", "late", 0),)),
+    "tt_slow": ("tt", None, (("slow", "early", 0), ("slow", "late", 0))),
     "ss_slow_late": ("ss", None, (("slow", "late", 0), ("slow", "late", 1))),
     "ff_fast_early": ("ff", None, PAIR),
     "xrstart_open": ("tt", "xrstart_open", PAIR),
@@ -153,13 +157,14 @@ def request(case):
         for name, signal, maximum in (("t_ref", "v(ref)", 500), ("t_fb", "v(xpll.fb)", 2000),
                                       ("t_clk", "v(clk)", 20000), ("t_lock", "v(lock)", 1000))]
     req["options"].update(
-        ngspice_init=["set numdgt=12", "set num_threads=1"], save_vectors=VECTORS,
+        ngspice_init=["set numdgt=12", f"set num_threads={THREADS}"], save_vectors=VECTORS,
         waveforms=True, keep_artifacts=True, waveform_decimate=case["waveform_decimate"],
         waveform_max_bytes=512 * 1024 * 1024, timeout_s=JOB_CEILING_S - 200)
     # klt refuses `simlong` for this PDK (klayout-tools#12105). A job runs its
-    # units at once, one thread each, under the default profile's ceiling.
+    # units at once under the default profile's ceiling: two units of four
+    # threads fill the eight cores of a fleet instance.
     req["batch"] = {"capacity_wait_s": 600, "job_timeout_s": JOB_CEILING_S,
-                    "max_units_per_job": 3}
+                    "max_units_per_job": UNITS_PER_JOB}
     return req
 
 

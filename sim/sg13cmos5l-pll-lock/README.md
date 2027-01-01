@@ -85,7 +85,8 @@ have no `.ic`, `.nodeset` or `uic`, no symmetry kick and no noise source.
 | Request | Units | MOS | Resistors | Temperature |
 |---|---|---|---|---:|
 | `tt_fast_early` | `tt_fast_early`, `tt_fast_early_up` | mos_tt | res_typ | 27 °C |
-| `tt_others` | `tt_fast_late`, `tt_slow_early`, `tt_slow_late` | mos_tt | res_typ | 27 °C |
+| `tt_fast_late` | `tt_fast_late` | mos_tt | res_typ | 27 °C |
+| `tt_slow` | `tt_slow_early`, `tt_slow_late` | mos_tt | res_typ | 27 °C |
 | `ss_slow_late` ("slow-cold") | `ss_slow_late`, `ss_slow_late_up` | mos_ss | res_wcs | −40 °C |
 | `ff_fast_early` ("fast-hot") | `ff_fast_early`, `ff_fast_early_up` | mos_ff | res_bcs | 125 °C |
 | `xrstart_open` (control) | `xrstart_open_fast_early`, `xrstart_open_fast_early_up` | mos_tt | res_typ | 27 °C |
@@ -103,16 +104,16 @@ edited; a record of a control keeps its `vco.spice`.
 
 ### Run
 
-A request is one fleet job, with its units side by side. The fleet's only
-profile for this PDK stops a job at 3600 s, which is what limits the window to
-10 µs and the slow ramp to 2 µs.
+A request is one fleet job, with its units side by side (at most two, four
+solver threads each). The fleet's only profile for this PDK stops a job at
+3600 s, which is what limits the window to 10 µs and the slow ramp to 2 µs.
 
 ```sh
 # From the repo root with PDK_ROOT exported, on a worker that can submit
 tb=sim/sg13cmos5l-pll-lock/testbench
 records=sim/sg13cmos5l-pll-lock/corners/$(date -u +%Y%m%d-%H%M%S)-$(git rev-parse --short HEAD)
 "$tb/run-startup.sh" tt_fast_early "$records/tt_fast_early"     # the probe
-for r in tt_others ss_slow_late ff_fast_early xrstart_open ring_open; do
+for r in tt_fast_late tt_slow ss_slow_late ff_fast_early xrstart_open ring_open; do
     "$tb/run-startup.sh" "$r" "$records/$r" &
 done; wait
 # re-grade an archived attempt, or tabulate a set
