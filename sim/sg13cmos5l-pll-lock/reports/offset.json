@@ -357,12 +357,48 @@
    "w_upx_s": 2.902841651311227e-09,
    "dnx_pulses": 18,
    "w_dnx_s": 8.227224705430059e-10
+  },
+  "ipump_inject": {
+   "verdict": "locked",
+   "reason": null,
+   "final20_max_abs_df_frac": 0.0007840220918512344,
+   "vctrl": {
+    "avg": 1.18972,
+    "max": 1.20525,
+    "min": 1.18634
+   },
+   "cycles": 18,
+   "phase_s": 1.4778064966878164e-10,
+   "phase_stdev_s": 3.0350529781175824e-11,
+   "phase_frac": 0.0013854435906448278,
+   "drift_s": -7.27866248421004e-14,
+   "phase_block_span_s": 2.7408290414812227e-11,
+   "settled": true,
+   "pulse_cycles": 18,
+   "pulse_phase_s": 1.4778064966878164e-10,
+   "w_up_s": 1.0141250318386365e-09,
+   "w_dn_s": 8.46582872720639e-10,
+   "d_up_s": 4.4655269280441996e-10,
+   "d_dn_s": 4.785499951308919e-10,
+   "fall_skew_s": 1.2235792877256003e-11,
+   "overlap_s": 8.34347079843383e-10,
+   "upx_pulses": 18,
+   "w_upx_s": 1.0141250318386365e-09,
+   "dnx_pulses": 18,
+   "w_dnx_s": 8.46582872720639e-10
   }
  },
  "summary": {
   "unsettled": [
    "skew"
   ],
+  "hand_ideal_pump": {
+   "w_dn_s": 8.46582872720639e-10,
+   "predicted_shift_s": 1.6931657454412775e-10,
+   "simulated_shift_s": 1.588281773711466e-10,
+   "ratio": 0.9380545159195408,
+   "agrees": true
+  },
   "baseline_s": 1.9820354634228113e-09,
   "timestep_shift_s": {
    "base50": -7.100114692368947e-13,
