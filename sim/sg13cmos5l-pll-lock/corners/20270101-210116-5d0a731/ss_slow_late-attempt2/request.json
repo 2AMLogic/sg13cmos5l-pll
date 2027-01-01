@@ -1,0 +1,141 @@
+{
+  "engine": "ngspice",
+  "netlist": "tb.sp",
+  "models": {
+    "pdk": "ihp-sg13cmos5l",
+    "lib": "libs.tech/ngspice/models/cornerMOShv.lib"
+  },
+  "corners": {
+    "process": [
+      {
+        "name": "ss",
+        "sections": [
+          "mos_ss",
+          {
+            "lib": "libs.tech/ngspice/models/cornerRES.lib",
+            "section": "res_wcs"
+          },
+          {
+            "lib": "libs.tech/ngspice/models/cornerCAP.lib",
+            "section": "cap_typ"
+          }
+        ]
+      }
+    ],
+    "temperature_c": [
+      -40
+    ],
+    "params": {
+      "ramp_ns": [
+        2000
+      ],
+      "late": [
+        1
+      ],
+      "up": [
+        0
+      ]
+    }
+  },
+  "analysis": {
+    "kind": "tran",
+    "args": "100p 13000n 0 100p"
+  },
+  "measurements": [
+    {
+      "name": "t_ref",
+      "unit": null,
+      "crossings": {
+        "signal": "v(ref)",
+        "edge": "rise",
+        "level": 1.65,
+        "max": 500
+      }
+    },
+    {
+      "name": "t_fb",
+      "unit": null,
+      "crossings": {
+        "signal": "v(xpll.fb)",
+        "edge": "rise",
+        "level": 1.65,
+        "max": 2000
+      }
+    },
+    {
+      "name": "t_clk",
+      "unit": null,
+      "crossings": {
+        "signal": "v(clk)",
+        "edge": "rise",
+        "level": 1.65,
+        "max": 20000
+      }
+    },
+    {
+      "name": "t_lock",
+      "unit": null,
+      "crossings": {
+        "signal": "v(lock)",
+        "edge": "rise",
+        "level": 1.65,
+        "max": 1000
+      }
+    }
+  ],
+  "options": {
+    "stage_model_inputs": true,
+    "osdi_preload": [
+      "/home/ubuntu/share/pdk/ihp-sg13cmos5l/libs.tech/ngspice/osdi/psp103.osdi",
+      "/home/ubuntu/share/pdk/ihp-sg13cmos5l/libs.tech/ngspice/osdi/psp103_nqs.osdi",
+      "/home/ubuntu/share/pdk/ihp-sg13cmos5l/libs.tech/ngspice/osdi/mosvar.osdi",
+      "/home/ubuntu/share/pdk/ihp-sg13cmos5l/libs.tech/ngspice/osdi/r3_cmc.osdi",
+      "/home/ubuntu/share/pdk/ihp-sg13cmos5l/libs.tech/ngspice/osdi/cap_cmomi.osdi"
+    ],
+    "ngspice_init": [
+      "set numdgt=12",
+      "set num_threads=4"
+    ],
+    "save_vectors": [
+      "v(vdd_pfd)",
+      "v(vdd_cp)",
+      "v(vdd_bias)",
+      "v(vdd_vco)",
+      "v(vdd_div)",
+      "v(vdd_ld)",
+      "v(refdrive)",
+      "v(ref)",
+      "v(iref)",
+      "v(xpll.ibp)",
+      "v(xpll.icp)",
+      "v(xpll.ibn)",
+      "v(xpll.icn)",
+      "v(xpll.xbias.vg)",
+      "v(xpll.xvco.xbias.vb1)",
+      "v(xpll.xvco.xbias.vb2)",
+      "v(xpll.xvco.xbias.n2s)",
+      "v(xpll.xvco.vbp)",
+      "v(xpll.xvco.vbn)",
+      "v(xpll.xvco.ring1)",
+      "v(xpll.vctrl)",
+      "v(xpll.up)",
+      "v(xpll.dn)",
+      "v(clk)",
+      "v(xpll.fb)",
+      "v(lock)",
+      "i(viref)"
+    ],
+    "timeout_s": 3400,
+    "waveforms": true,
+    "keep_artifacts": true,
+    "waveform_decimate": 20,
+    "waveform_max_bytes": 536870912
+  },
+  "backend": "batch",
+  "batch": {
+    "capacity_wait_s": 600,
+    "job_timeout_s": 3600,
+    "max_units_per_job": 2
+  },
+  "netlist_source": "schematic"
+}

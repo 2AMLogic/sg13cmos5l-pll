@@ -1,0 +1,13 @@
+klt: batch job klt-sim-0776cdb7e85ed325ae022cd3db62 submitting to s3://<bucket>/jobs/klt-sim-0776cdb7e85ed325ae022cd3db62
+klt sim: batch job klt-sim-0776cdb7e85ed325ae022cd3db62: submitted
+klt sim: batch job klt-sim-0776cdb7e85ed325ae022cd3db62 launched; re-attach with `klt sim <request> --backend batch --attach klt-sim-0776cdb7e85ed325ae022cd3db62`
+klt sim: batch job klt-sim-0776cdb7e85ed325ae022cd3db62 state=no status.json yet elapsed=1s
+klt sim: batch job klt-sim-0776cdb7e85ed325ae022cd3db62: running
+klt sim: batch job klt-sim-0776cdb7e85ed325ae022cd3db62 state=running elapsed=33s
+klt sim: batch job klt-sim-0776cdb7e85ed325ae022cd3db62 state=running elapsed=357s
+klt sim: batch job klt-sim-0776cdb7e85ed325ae022cd3db62 state=running elapsed=684s
+klt sim: batch job klt-sim-0776cdb7e85ed325ae022cd3db62 state=running elapsed=999s
+klt sim: batch job klt-sim-0776cdb7e85ed325ae022cd3db62 state=running elapsed=1309s
+klt sim: batch job klt-sim-0776cdb7e85ed325ae022cd3db62 state=running elapsed=1619s
+klt sim: batch job klt-sim-0776cdb7e85ed325ae022cd3db62: done
+klt sim: warning: the client could not verify support for corners.params before launch because the published batch runner image identity is unknown. The worker will check these mandatory features when it starts.
