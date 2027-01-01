@@ -7,7 +7,7 @@ The snapshot may lag live labels. The generation timestamp dates the snapshot.
 <!-- Maintained automatically by the Guide triage agent. -->
 
 <!-- guide:plan-body:start -->
-_Generated: 2026-12-31T19:45:04Z (snapshot; compare against live labels)_
+_Generated: 2027-01-01T02:18:48Z (snapshot; compare against live labels)_
 ## Operator Attention: Merge-Risk-Hold Pileup
 
 Judge-approved PRs under a hold (`loom:blocked` or `loom:operator`) — a human merge decision, or the prerequisite shown, is missing.
@@ -72,9 +72,7 @@ Issues carrying `loom:curated`.
 
 ## Proposed (Architect / Hermit)
 
-- **#41**: Remove three unused imports from bias trim verification and simulation scripts *(hermit)*
-- **#44**: Retire the unused extra_subckts callback from the PLL simulation harness *(hermit)*
-- **#47**: Parse the extracted VCO study PVT CSV once per arm *(hermit)*
+- **#44**: Retire the unused extra_subckts callback from the PLL simulation harness *(hermit)* *(held)*
 
 ## Epics
 
@@ -93,6 +91,6 @@ _None._
 | PRs awaiting review | 0 |
 | Approved PRs awaiting merge | 0 |
 | Curated | 8 |
-| Architect / Hermit proposals | 3 |
+| Architect / Hermit proposals | 1 |
 | Active epics | 0 |
 <!-- guide:plan-body:end -->
