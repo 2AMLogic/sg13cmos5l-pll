@@ -3,6 +3,7 @@
 
     python3 startup_result.py <new record dir> --collect <workdir>
     python3 startup_result.py <record dir>
+    python3 startup_result.py --table <directory of record dirs>
 
 Each unit of the request gets one of `locked`, `not_locked` or `no_verdict`.
 A unit that errored, stopped short, or lacks a vector or an edge series is
@@ -253,13 +254,48 @@ def collect(work, record, require_batch=True):
     return result
 
 
+def table(records):
+    """Markdown rows of every unit under a directory of attempts, re-graded."""
+    def num(value, scale=1.0, digits=3):
+        return "none" if value is None else f"{value * scale:.{digits}f}"
+
+    lines = ["| Unit | Attempt | Verdict | Start | First `CLK` rise (µs) | In limits from (µs) "
+             "| After ready (µs) | `CLK`, last 2 µs (MHz) | `VCTRL`, last 2 µs (V) "
+             "| Last 20: max \\|phase\\| / T_ref | `vb1` / `vb2` / `VBP` / `VBN` at end (V) "
+             "| `IREF` (µA) |", "|" + "---|" * 12]
+    for record in sorted(p.parent for p in Path(records).glob("*/case.json")):
+        for name, v in regrade(record).items():
+            if v["verdict"] == "no_verdict":
+                lines.append(f"| `{name}` | `{record.name}` | **no verdict** | {v['reason']} "
+                             + "| " * 9 + "|")
+                continue
+            end = v["end_v"]
+            bias = " / ".join(f"{end[n]:.3f}" for n in (
+                BIAS + ".vb1", BIAS + ".vb2", "xpll.xvco.vbp", "xpll.xvco.vbn"))
+            phase = v.get("final20_max_abs_phase_frac")
+            lines.append(
+                f"| `{name}` | `{record.name}` | **{v['verdict'].replace('_', ' ')}** "
+                f"| {v['start'].replace('_', ' ')} ({v['clock']}) "
+                f"| {num(v['first_clk_edge_s'], 1e6)} | {num(v.get('settled_at_s'), 1e6)} "
+                f"| {num(v.get('lock_time_after_ready_s'), 1e6)} | {num(v['tail_clk_hz'], 1e-6, 2)} "
+                f"| {v['tail_vctrl_v'][0]:.3f} to {v['tail_vctrl_v'][1]:.3f} "
+                f"| {'n/a' if phase is None else f'{100 * phase:.2f} %'} | {bias} "
+                f"| {v['tail_iref_ua']:.3f} |")
+    return "\n".join(lines)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("record", type=Path)
     parser.add_argument("--collect", metavar="WORK", type=Path)
+    parser.add_argument("--table", action="store_true",
+                        help="RECORD is a directory of attempts; print one row per unit")
     parser.add_argument("--local-ok", action="store_true",
                         help="grade a report without batch provenance (debug probes only)")
     args = parser.parse_args()
+    if args.table:
+        print(table(args.record))
+        raise SystemExit(0)
     result = (collect(args.collect, args.record, not args.local_ok) if args.collect
               else regrade(args.record, not args.local_ok))
     print(json.dumps(result, indent=2))

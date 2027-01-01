@@ -2,10 +2,13 @@
 import copy
 import gzip
 import json
+import os
+import re
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 BENCH = Path(__file__).resolve().parents[1] / "sg13cmos5l-pll-lock"
 sys.path.insert(0, str(BENCH / "testbench"))
@@ -14,22 +17,79 @@ import startup_result
 
 
 class Stimuli(unittest.TestCase):
-    def test_supplies_up_changes_only_the_five_sources(self):
-        for name in startup.CASES:
+    def test_every_pin_has_a_source_and_no_node_is_preset(self):
+        for name in startup.REQUESTS:
             with self.subTest(name=name):
-                case = startup.settings(name, False)
-                cold = startup.bench(case).splitlines()
-                up = startup.bench(startup.settings(name, True)).splitlines()
-                changes = [(a, b) for a, b in zip(cold, up, strict=True) if a != b]
-                self.assertEqual(len(changes), len(startup.RAILS))
-                for a, b in changes:
-                    self.assertIn("pwl(0 0 ", a)
-                    self.assertTrue(b.endswith("dc 3.3"))
-                self.assertNotRegex("\n".join(cold).lower(), r"(?m)^\s*\.(ic|nodeset)\b|\buic\b")
-                if name.endswith("late"):
-                    self.assertGreater(case["ref_start_ns"], case["ramp_end_ns"])
+                deck = startup.bench(startup.settings(name))
+                self.assertNotRegex(deck.lower(), r"(?m)^\s*\.(ic|nodeset)\b|\buic\b")
+                cards = [line.split() for line in deck.splitlines()]
+                driven = {c[1] for c in cards if c[0][0] in "VB" and c[2] == "0"}
+                joined = deck.replace("\n+", "")
+                pins = re.search(r"(?m)^Xpll (.*) pll_top$", joined).group(1).split()
+                for pin in pins:
+                    if pin not in ("0", "clk", "lock", "iref"):
+                        self.assertIn(pin, driven)
+                # IREF is fed from VDD_BIAS through its ammeter, never above the supply.
+                self.assertIn("Biref vdd_bias irefx i=10u*min(1,max(0,(v(vdd_bias)-v(iref))/0.3))",
+                              deck)
+                self.assertIn("Viref irefx iref 0", deck)
+                rails = [line for line in deck.splitlines() if line.startswith("Vvdd_")]
+                self.assertEqual(len(rails), 6)
+                for line in rails:
+                    self.assertTrue(line.endswith("pwl(0 {up*3.3} {t_start} {up*3.3} {t_end} 3.3)"))
+                # A static high pin or the reference is the supply times a 0/1 factor.
+                for line in deck.splitlines():
+                    if line.startswith("B") and " v=" in line:
+                        self.assertRegex(line, r"v=(v\(refdrive\)\*)?v\(vdd_\w+\)$")
+
+    def test_units_and_their_parameters(self):
+        names = []
+        for name in startup.REQUESTS:
+            case = startup.settings(name)
+            lists = startup.param_lists(case)
+            self.assertEqual({len(v) for v in lists.values()}, {len(case["units"])})
+            for i, unit in enumerate(case["units"]):
+                names.append(unit["name"])
+                self.assertEqual({k: v[i] for k, v in lists.items()}, unit["params"])
+                self.assertEqual(unit["supplies_up"], unit["name"].endswith("_up"))
+                self.assertEqual(unit["ramp_end_ns"] - unit["ramp_start_ns"],
+                                 startup.RAMP_NS[unit["ramp"]])
+                if unit["order"] == "late":
+                    self.assertGreater(unit["ref_start_ns"], unit["ramp_end_ns"])
                 else:
-                    self.assertLess(case["ref_start_ns"], case["ramp_start_ns"])
+                    self.assertLess(unit["ref_start_ns"], unit["ramp_start_ns"])
+        self.assertEqual(len(names), len(set(names)))
+        # issue #32: both ramps and both reference orders at nominal, two corners,
+        # the XRSTART control, and a supplies-up comparison for each non-nominal case
+        for unit in ("tt_fast_early", "tt_fast_late", "tt_slow_early", "tt_slow_late",
+                     "ss_slow_late", "ff_fast_early", "xrstart_open_fast_early"):
+            self.assertIn(unit, names)
+        for unit in ("ss_slow_late", "ff_fast_early", "xrstart_open_fast_early",
+                     "ring_open_fast_early", "tt_fast_early"):
+            self.assertIn(unit + "_up", names)
+
+    def test_request_fits_the_fleet_profile_and_saves_the_required_vectors(self):
+        with patch.dict(os.environ, {"PDK_ROOT": "/pdk"}):
+            for name in startup.REQUESTS:
+                case = startup.settings(name)
+                req = startup.request(case)
+                self.assertEqual(req["backend"], "batch")
+                self.assertNotIn("image_profile", req["batch"])
+                self.assertLessEqual(req["batch"]["job_timeout_s"], 3600)
+                self.assertLess(req["options"]["timeout_s"], req["batch"]["job_timeout_s"])
+                self.assertGreater(req["batch"]["capacity_wait_s"], 0)
+                self.assertEqual(req["corners"]["temperature_c"], [case["temp_c"]])
+                sections = req["corners"]["process"][0]["sections"]
+                self.assertEqual(sections[0], "mos_" + case["mos"])
+                self.assertEqual(sections[1]["section"], "res_" + case["res"])
+                self.assertEqual(sections[2]["section"], "cap_typ")
+                saved = set(req["options"]["save_vectors"])
+                for node in ("xpll.xvco.xbias.vb1", "xpll.xvco.xbias.vb2", "xpll.xvco.vbp",
+                             "xpll.xvco.vbn", "xpll.ibp", "xpll.icp", "xpll.ibn", "xpll.icn",
+                             "iref", "xpll.vctrl", "clk", "xpll.fb", *startup.RAILS):
+                    self.assertIn(f"v({node})", saved)
+        self.assertEqual(startup.settings("ss_slow_late")["temp_c"], -40)
+        self.assertEqual(startup.settings("ff_fast_early")["temp_c"], 125)
 
     def test_controls_change_only_the_intended_cards(self):
         ring = "XS1 ring5 VBP VBN ring1 VDD_VCO GND_VCO vco_stage\n"
@@ -46,39 +106,61 @@ class Stimuli(unittest.TestCase):
 class Observations(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
+        cls.case = startup.settings("tt_fast_early")
+        cls.unit = cls.case["units"][1]  # supplies up: the synthetic rails are steady
+
         # Real passing and swapped edge series from the old supplies-up record.
         # Pair them with synthetic analog vectors solely to exercise the grader.
         def report(name):
             with gzip.open(BENCH / f"reports/{name}.sim.json.gz", "rt") as f:
                 data = json.load(f)
             data["corners"] = data["corners"][:1]
+            data["corners"][0]["params"] = dict(cls.unit["params"])
             return data
 
         cls.locked, cls.swapped = report("lock"), report("swapped")
-        cls.case = startup.settings("tt_fast_early", True)
         names = ["time", *startup.VECTORS]
         steady = [0.0] * len(names)
-        for node in (*startup.RAILS, startup.BIAS + ".vb1"):
-            steady[names.index(f"v({node})")] = startup.VDD
+        for node, value in ((startup.BIAS + ".vb1", 0.69), (startup.BIAS + ".vb2", 2.88),
+                            (startup.BIAS + ".n2s", 0.3), *((r, startup.VDD) for r in startup.RAILS)):
+            steady[names.index(f"v({node})")] = value
+        steady[names.index("i(viref)")] = 10e-6
+        cls.names = names
         cls.wave = {"variables": [dict(index=i, name=n) for i, n in enumerate(names)],
-                    "points": [[i * 200e-12, *steady[1:]] for i in range(50001)]}
+                    "points": [[i * 2e-9, *steady[1:]] for i in range(5001)]}
 
-    def grade(self, report, wave=None):
-        return startup_result.grade(self.case, report, self.wave if wave is None else wave, 0)
+    def grade(self, report, wave=None, unit=None):
+        return startup_result.grade(self.case, unit or self.unit, report,
+                                    self.wave if wave is None else wave)
+
+    def with_bias_off(self):
+        wave = copy.deepcopy(self.wave)
+        for p in wave["points"]:
+            for node, value in ((".vb1", startup.VDD), (".vb2", 0.0), (".n2s", 0.0)):
+                p[self.names.index(f"v({startup.BIAS}{node})")] = value
+        return wave
 
     def test_original_lock_criterion(self):
-        self.assertEqual(self.grade(self.locked)["verdict"], "locked")
+        result = self.grade(self.locked)
+        self.assertEqual((result["verdict"], result["start"]), ("locked", "started"))
+        self.assertAlmostEqual(result["tail_iref_ua"], 10)
+        self.assertAlmostEqual(result["lock_time_after_ready_s"],
+                               result["settled_at_s"] - 300e-9)
+        self.assertEqual(len(result["clk_hz_by_bin"]), 40)
+        self.assertEqual(len(result["vctrl_v_at_bin_end"]), 40)
         result = self.grade(self.swapped)
-        self.assertEqual((result["verdict"], result["clock"]), ("not_locked", "oscillating"))
+        self.assertEqual((result["verdict"], result["start"], result["clock"]),
+                         ("not_locked", "started", "oscillating"))
 
-    def test_complete_silent_clock_is_a_physical_observation(self):
+    def test_complete_silent_clock_is_a_failure_to_start(self):
         report = copy.deepcopy(self.locked)
         for m in report["corners"][0]["measurements"]:
             if m["name"] in ("t_clk", "t_fb"):
                 m.update(value=0, crossings=dict(times=[], edges=[], truncated=False))
-        result = self.grade(report)
-        self.assertEqual((result["verdict"], result["clock"]), ("not_locked", "no_repeated_clk"))
-        self.assertTrue(result["bias_near_off_point_tail"])
+        result = self.grade(report, self.with_bias_off())
+        self.assertEqual((result["verdict"], result["start"], result["clock"]),
+                         ("not_locked", "failed_to_start", "no_repeated_clk"))
+        self.assertTrue(result["vco_bias_at_off_point_tail"])
         self.assertIsNone(result["tail_clk_hz"])
 
     def test_stalled_clock_and_running_clock_without_feedback(self):
@@ -86,26 +168,65 @@ class Observations(unittest.TestCase):
         edges = {m["name"]: m for m in report["corners"][0]["measurements"]}
         edges["t_fb"].update(value=0, crossings=dict(times=[], edges=[], truncated=False))
         result = self.grade(report)
-        self.assertEqual((result["verdict"], result["clock"]), ("not_locked", "oscillating"))
+        self.assertEqual((result["verdict"], result["start"], result["reason"]),
+                         ("not_locked", "started", "fewer than two feedback edges"))
         edges["t_clk"].update(value=2, crossings=dict(times=[1e-6, 1.002e-6],
                                                       edges=["rise", "rise"], truncated=False))
         result = self.grade(report)
-        self.assertEqual((result["verdict"], result["clock"]), ("not_locked", "clk_stopped"))
+        self.assertEqual((result["verdict"], result["start"], result["clock"]),
+                         ("not_locked", "failed_to_start", "clk_stopped"))
+
+    def test_bias_at_its_off_point_is_a_failure_to_start(self):
+        result = self.grade(self.locked, self.with_bias_off())
+        self.assertEqual((result["verdict"], result["start"], result["clock"]),
+                         ("not_locked", "failed_to_start", "oscillating"))
 
     def test_incomplete_runs_are_ungraded(self):
-        self.assertEqual(self.grade({"error": {"message": "upload failed"}})["verdict"], "no_verdict")
-        self.assertEqual(self.grade(self.locked, {})["verdict"], "no_verdict")
+        def verdict(report, wave=None, unit=None):
+            return self.grade(report, wave, unit)["verdict"]
+
+        self.assertEqual(verdict({"error": {"message": "upload failed"}}), "no_verdict")
+        self.assertEqual(verdict(self.locked, {}), "no_verdict")
         for points in (self.wave["points"][:-50], self.wave["points"][::5]):
-            self.assertEqual(self.grade(self.locked, dict(self.wave, points=points))["verdict"],
-                             "no_verdict")
-        self.assertEqual(startup_result.grade(self.case, self.locked, self.wave, 1)["verdict"],
-                         "no_verdict")
+            self.assertEqual(verdict(self.locked, dict(self.wave, points=points)), "no_verdict")
+        # the ramped unit has no row in this report, and its rails would not start at 0 V
+        self.assertEqual(verdict(self.locked, unit=self.case["units"][0]), "no_verdict")
+        report = copy.deepcopy(self.locked)
+        report["corners"][0]["params"] = dict(self.case["units"][0]["params"])
+        self.assertIn("supply endpoints", self.grade(report, unit=self.case["units"][0])["reason"])
+        local = copy.deepcopy(self.locked)
+        local["environment"]["backend"]["resolved"] = "local"
+        self.assertEqual(verdict(local), "no_verdict")
+        self.assertEqual(startup_result.grade(self.case, self.unit, local, self.wave,
+                                              require_batch=False)["verdict"], "locked")
         report = copy.deepcopy(self.locked)
         row = report["corners"][0]
         next(m for m in row["measurements"] if m["name"] == "t_clk")["crossings"]["truncated"] = True
-        self.assertEqual(self.grade(report)["verdict"], "no_verdict")
+        self.assertEqual(verdict(report), "no_verdict")
         row["status"] = "error"
-        self.assertEqual(self.grade(report)["verdict"], "no_verdict")
+        self.assertEqual(verdict(report), "no_verdict")
+        report = copy.deepcopy(self.locked)
+        report["corners"][0]["temperature_c"] = 125
+        self.assertEqual(verdict(report), "no_verdict")
+
+    def test_collection_archives_each_unit_and_regrades_the_same(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            work, record = Path(tmp) / "work", Path(tmp) / "record"
+            (work / "out").mkdir(parents=True)
+            (work / "case.json").write_text(json.dumps(self.case))
+            (work / "klt.exit").write_text("0\n")
+            report = copy.deepcopy(self.locked)
+            (work / "out/up.raw.json").write_text(json.dumps(self.wave))
+            report["corners"][0]["artifacts"] = {"waveform": str(work / "out/up.raw.json")}
+            (work / "out/report.json").write_text(json.dumps(report))
+            result = startup_result.collect(work, record)
+            # one unit has its row and waveform; the other was never returned
+            self.assertEqual(result["tt_fast_early_up"]["verdict"], "locked")
+            self.assertEqual(result["tt_fast_early"]["verdict"], "no_verdict")
+            self.assertEqual(startup_result.regrade(record), result)
+            self.assertEqual(json.loads((record / "verdicts.json").read_text()), result)
+            self.assertTrue((record / "tt_fast_early_up.waveform.json.gz").is_file())
+            self.assertFalse((record / "tt_fast_early.waveform.json.gz").exists())
 
     def test_error_receipts_survive_collection_and_cannot_be_overwritten(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -114,7 +235,8 @@ class Observations(unittest.TestCase):
             (work / "case.json").write_text(json.dumps(self.case))
             (work / "klt.exit").write_text("1\n")
             (work / "out/report.json").write_text(json.dumps({"error": {"message": "refused"}}))
-            expected = {"verdict": "no_verdict", "reason": "refused"}
+            expected = {unit["name"]: {"verdict": "no_verdict", "reason": "refused"}
+                        for unit in self.case["units"]}
             self.assertEqual(startup_result.collect(work, record), expected)
             self.assertEqual(startup_result.regrade(record), expected)
             with self.assertRaises(FileExistsError):
