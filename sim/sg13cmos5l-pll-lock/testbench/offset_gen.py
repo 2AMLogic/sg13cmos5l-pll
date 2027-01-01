@@ -3,7 +3,7 @@
 
     python3 offset_gen.py <workdir>   (after sim/tools/fetch-reuse.py; needs PDK_ROOT)
 
-Writes three `klt sim` requests and the DC probe deck <workdir>/dc.sp. Every
+Writes four `klt sim` requests and the DC probe deck <workdir>/dc.sp. Every
 variant is the lock bench of `gen.py` with one (or a named set of) substitution
 made in generated copies; nothing in the pinned cells or design/ is edited.
 
@@ -14,7 +14,8 @@ and design/ have since moved to `bias_trim` (#29) and are not used for either.
 All variants share one deck (tb.sp) that defines one `pll_top_<variant>` each. A
 `klt sim` process entry selects a variant through a section of variants.lib,
 which instantiates it and the NMOS bias sources. The 100 ps variants share a
-request, and the 50 ps and 25 ps baselines have their own requests.
+request, and the 50 ps and 25 ps baselines have their own requests. The control
+of the hand calculation (an ideal pump with a known mismatch) has its own too.
 """
 import json
 import os
@@ -27,6 +28,7 @@ from harness import reuse
 SNAPSHOTS = Path(__file__).resolve().parents[1] / "netlist-snapshots"
 VC0 = 1.19          # the locked control voltage of RECORD-001
 TSTOP_NS = 5000
+JOB_CEILING_S, JOB_UNITS = 3600, 6  # default fleet profile; one wave on 8 cores
 # DC currents at VOUT = 1.19 V from the probe (dc.sp, reports/offset-dc.log), A
 IUP, IDN, IDN_INJECT = 10.000627e-6, 10.009492e-6, 12.010395e-6
 # scale of IBN and ICN that makes the DN current equal the UP current
@@ -51,9 +53,13 @@ VARIANTS = {  # name: substitutions
     "skew": ("buffer", "skew"),
     "ipump": ("ipump",),
     "allideal": ("ipump", "leak", "reset", "filter"),
+    # positive control of the hand calculation: the ideal pump with a known mismatch
+    "ipump_inject": ("ipump", "idn"),
 }
+CONTROLS = ("ipump_inject",)
 REQUESTS = {  # request: (maximum time step, {process name: variant})
-    "grid100": ("100p", {n: n for n in VARIANTS}),
+    "grid100": ("100p", {n: n for n in VARIANTS if n not in CONTROLS}),
+    "control100": ("100p", {n: n for n in CONTROLS}),
     "step50": ("50p", {"base50": "base100"}),
     "step25": ("25p", {"base25": "base100"}),
 }
@@ -121,9 +127,11 @@ def top_variant(top, name, subs):
     if "ipump" in subs:
         # the transistor pump keeps running into a source held at 1.19 V (its bias
         # pins stay loaded); an ideal pump of equal currents drives the filter
+        # "idn": the ideal DN current alone is K_INJECT times the UP current
+        down = f"{K_INJECT:g}*{step(dn)}" if "idn" in subs else step(dn)
         body = once(body, "\nXCP up dn IBP ICP IBN ICN vctrl ",
                     f"\nVdump vdump 0 {VC0}"
-                    f"\nBip 0 vctrl I={IUP:.6e}*({step(up)}-{step(dn)})"
+                    f"\nBip 0 vctrl I={IUP:.6e}*({step(up)}-{down})"
                     f"\nXCP {up} {dn} IBP ICP IBN ICN vdump ")
     else:
         body = once(body, "\nXCP up dn ", f"\nXCP {up} {dn} ")
@@ -183,6 +191,31 @@ def measurements():
     return out
 
 
+def request(work, maxstep, processes):
+    """The `klt sim` request of one entry of REQUESTS."""
+    req = gen.request("tb.sp", ["warm"])
+    common = req["corners"]["process"][0]["sections"]
+    req["corners"]["process"] = [
+        {"name": name, "sections": common + [
+            {"lib": str(work / "variants.lib"), "section": variant}]}
+        for name, variant in processes.items()]
+    req["corners"]["params"]["vc0"] = [VC0]
+    req["analysis"]["args"] = f"{maxstep} {TSTOP_NS}n 0 {maxstep}"
+    req["measurements"] = measurements()
+    req["options"]["save_vectors"] = [
+        "v(ref)", "v(xpll.fb)", "v(xpll.vctrl)", "v(xpll.up)", "v(xpll.dn)",
+        "v(xpll.upx)", "v(xpll.dnx)"]
+    req["options"]["ngspice_init"] = ["set numdgt=12", "set num_threads=1"]
+    # klt refuses `simlong` for this PDK (klayout-tools#12105): the fleet's
+    # SG13CMOS5L image has only the default profile, whose whole-job ceiling
+    # is 3600 s. One job runs at most JOB_UNITS variants, all at once.
+    del req["batch"]["image_profile"]
+    req["batch"]["job_timeout_s"] = JOB_CEILING_S
+    req["options"]["timeout_s"] = JOB_CEILING_S - 200
+    req["batch"]["max_units_per_job"] = min(len(processes), JOB_UNITS)
+    return req
+
+
 def dc_deck(netlists):
     models = os.environ["PDK_ROOT"] + "/ihp-sg13cmos5l/libs.tech/ngspice/models/"
     lines = ["* DC probe: pump currents, leakage and loop filter at VCTRL = 1.19 V",
@@ -231,21 +264,7 @@ def main():
     for filename, text in files.items():
         (work / filename).write_text(text)
     for stem, (maxstep, processes) in REQUESTS.items():
-        req = gen.request("tb.sp", ["warm"])
-        common = req["corners"]["process"][0]["sections"]
-        req["corners"]["process"] = [
-            {"name": name, "sections": common + [
-                {"lib": str(work / "variants.lib"), "section": variant}]}
-            for name, variant in processes.items()]
-        req["corners"]["params"]["vc0"] = [VC0]
-        req["analysis"]["args"] = f"{maxstep} {TSTOP_NS}n 0 {maxstep}"
-        req["measurements"] = measurements()
-        req["options"]["save_vectors"] = [
-            "v(ref)", "v(xpll.fb)", "v(xpll.vctrl)", "v(xpll.up)", "v(xpll.dn)",
-            "v(xpll.upx)", "v(xpll.dnx)"]
-        req["options"]["ngspice_init"] = ["set numdgt=12", "set num_threads=1"]
-        req["options"]["timeout_s"] = 6500
-        req["batch"]["max_units_per_job"] = len(processes)
+        req = request(work, maxstep, processes)
         (work / f"offset-{stem}.request.json").write_text(json.dumps(req, indent=1) + "\n")
     (work / "dc.sp").write_text(dc_deck(work))
 

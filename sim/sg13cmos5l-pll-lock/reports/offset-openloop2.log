@@ -1,0 +1,412 @@
+Warning: redefinition of .subckt inv_hv, ignored
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+
+Note: No compatibility mode selected!
+
+
+Circuit: * open-loop probe 2 (issue #31): equal ref and fb edges (tau = 0), one substitution per arm.
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+sub!                                         0
+vdd                                        3.3
+ref                                          0
+fb                                           0
+xpfdskew.xed_up.d1                         3.3
+xpfdskew.xed_up.d2                 3.54847e-09
+xpfdskew.xed_up.d3                         3.3
+xpfdskew.xed_up.d4                 3.54847e-09
+xpfdskew.xed_up.xd5                        3.3
+xpfdskew.xed_up.ntmp                       3.3
+xpfdskew.xed_up.xn1.mid1           8.43532e-11
+xpfdskew.set_up                    3.54847e-09
+xpfdskew.xed_dn.d1                         3.3
+xpfdskew.xed_dn.d2                 3.54847e-09
+xpfdskew.xed_dn.d3                         3.3
+xpfdskew.xed_dn.d4                 3.54847e-09
+xpfdskew.xed_dn.xd5                        3.3
+xpfdskew.xed_dn.ntmp                       3.3
+xpfdskew.xed_dn.xn1.mid1           8.43534e-11
+xpfdskew.set_dn                    3.54847e-09
+xpfdskew.xlu.sb                            3.3
+xpfdskew.xlu.rb                            3.3
+xpfdskew.reset                     2.16258e-09
+upskew                                       0
+xpfdskew.net1                              3.3
+xpfdskew.xlu.xnq.mid1                        0
+xpfdskew.xlu.xnqb.mid1                 2.61402
+xpfdskew.xld.sb                            3.3
+xpfdskew.xld.rb                            3.3
+dnskew                                       0
+xpfdskew.net2                              3.3
+xpfdskew.xld.xnq.mid1                        0
+xpfdskew.xld.xnqb.mid1                 2.61402
+xpfdskew.reset_raw                         3.3
+xpfdskew.xnr.mid1                    0.0191406
+xpfdskew.reset_d1                  3.54847e-09
+xpfdskew.reset_d2                          3.3
+ibpskew                                 2.5122
+icpskew                                2.04467
+ibnskew                               0.768005
+icnskew                                1.15736
+xcpskew.upb                                3.3
+xcpskew.dnb                                3.3
+xcpskew.xlegp.tail                     2.97695
+xcpskew.xlegp.sw                       1.29377
+oskew                                     1.19
+xcpskew.vdump                          1.19207
+xcpskew.xlegn.tail                    0.311734
+xcpskew.xlegn.sw                       1.19023
+xcpskew.xbuf.nsrc                     0.262548
+xcpskew.xbuf.nda                       2.57927
+xcpskew.xbuf.psrc                      1.94558
+xcpskew.xbuf.pda                      0.624084
+xcpskew.nxp                            2.97823
+xcpskew.nxn                           0.307813
+vcskew                                    1.19
+xlfskew.nz                                1.19
+xlfskew.xr1.dt                               0
+xpfdbias.xed_up.d1                         3.3
+xpfdbias.xed_up.d2                 3.54847e-09
+xpfdbias.xed_up.d3                         3.3
+xpfdbias.xed_up.d4                 3.54847e-09
+xpfdbias.xed_up.xd5                        3.3
+xpfdbias.xed_up.ntmp                       3.3
+xpfdbias.xed_up.xn1.mid1           8.43532e-11
+xpfdbias.set_up                    3.54847e-09
+xpfdbias.xed_dn.d1                         3.3
+xpfdbias.xed_dn.d2                 3.54847e-09
+xpfdbias.xed_dn.d3                         3.3
+xpfdbias.xed_dn.d4                 3.54847e-09
+xpfdbias.xed_dn.xd5                        3.3
+xpfdbias.xed_dn.ntmp                       3.3
+xpfdbias.xed_dn.xn1.mid1           8.43532e-11
+xpfdbias.set_dn                    3.54847e-09
+xpfdbias.xlu.sb                            3.3
+xpfdbias.xlu.rb                            3.3
+xpfdbias.reset                     2.16258e-09
+upbias                                       0
+xpfdbias.net1                              3.3
+xpfdbias.xlu.xnq.mid1                        0
+xpfdbias.xlu.xnqb.mid1                 2.61402
+xpfdbias.xld.sb                            3.3
+xpfdbias.xld.rb                            3.3
+dnbias                                       0
+xpfdbias.net2                              3.3
+xpfdbias.xld.xnq.mid1                        0
+xpfdbias.xld.xnqb.mid1                 2.61402
+xpfdbias.reset_raw                         3.3
+xpfdbias.xnr.mid1                    0.0191406
+xpfdbias.reset_d1                  3.54847e-09
+xpfdbias.reset_d2                          3.3
+ibpbias                                 2.5122
+icpbias                                2.04467
+ibnbias                               0.768005
+icnbias                                1.15736
+xcpbias.upb                                3.3
+xcpbias.dnb                                3.3
+xcpbias.xlegp.tail                     2.97696
+xcpbias.xlegp.sw                       1.29378
+obias                                     1.19
+xcpbias.vdump                          1.19208
+xcpbias.xlegn.tail                    0.311737
+xcpbias.xlegn.sw                       1.19023
+xcpbias.xbuf.nsrc                     0.262548
+xcpbias.xbuf.nda                       2.57927
+xcpbias.xbuf.psrc                      1.94558
+xcpbias.xbuf.pda                      0.624087
+xcpbias.nxp                            2.97824
+xcpbias.nxn                           0.307815
+vcbias                                    1.19
+xlfbias.nz                                1.19
+xlfbias.xr1.dt                               0
+xpfdidump.xed_up.d1                        3.3
+xpfdidump.xed_up.d2                3.54847e-09
+xpfdidump.xed_up.d3                        3.3
+xpfdidump.xed_up.d4                3.54847e-09
+xpfdidump.xed_up.xd5                       3.3
+xpfdidump.xed_up.ntmp                      3.3
+xpfdidump.xed_up.xn1.mid1          8.43533e-11
+xpfdidump.set_up                   3.54847e-09
+xpfdidump.xed_dn.d1                        3.3
+xpfdidump.xed_dn.d2                3.54847e-09
+xpfdidump.xed_dn.d3                        3.3
+xpfdidump.xed_dn.d4                3.54847e-09
+xpfdidump.xed_dn.xd5                       3.3
+xpfdidump.xed_dn.ntmp                      3.3
+xpfdidump.xed_dn.xn1.mid1          8.43532e-11
+xpfdidump.set_dn                   3.54847e-09
+xpfdidump.xlu.sb                           3.3
+xpfdidump.xlu.rb                           3.3
+xpfdidump.reset                    2.16258e-09
+upidump                                      0
+xpfdidump.net1                             3.3
+xpfdidump.xlu.xnq.mid1                       0
+xpfdidump.xlu.xnqb.mid1                2.61402
+xpfdidump.xld.sb                           3.3
+xpfdidump.xld.rb                           3.3
+dnidump                                      0
+xpfdidump.net2                             3.3
+xpfdidump.xld.xnq.mid1                       0
+xpfdidump.xld.xnqb.mid1                2.61402
+xpfdidump.reset_raw                        3.3
+xpfdidump.xnr.mid1                   0.0191406
+xpfdidump.reset_d1                 3.54847e-09
+xpfdidump.reset_d2                         3.3
+ibpidump                                2.5122
+icpidump                               2.04467
+ibnidump                              0.768005
+icnidump                               1.15736
+xcpidump.upb                               3.3
+xcpidump.dnb                               3.3
+xcpidump.xlegp.tail                    2.97695
+xcpidump.xlegp.sw                      1.29306
+oidump                                    1.19
+xcpidump.vdump                            1.19
+xcpidump.xlegn.tail                   0.311718
+xcpidump.xlegn.sw                      1.18815
+xcpidump.xbuf.nsrc                    0.262572
+xcpidump.xbuf.nda                      2.57929
+xcpidump.vdumpx                        1.19214
+xcpidump.xbuf.psrc                     1.94561
+xcpidump.xbuf.pda                     0.624103
+xcpidump.nxp                           2.97823
+xcpidump.nxn                          0.307813
+vcidump                                   1.19
+xlfidump.nz                               1.19
+xlfidump.xr1.dt                              0
+xpfdvc080.xed_up.d1                        3.3
+xpfdvc080.xed_up.d2                3.54847e-09
+xpfdvc080.xed_up.d3                        3.3
+xpfdvc080.xed_up.d4                3.54847e-09
+xpfdvc080.xed_up.xd5                       3.3
+xpfdvc080.xed_up.ntmp                      3.3
+xpfdvc080.xed_up.xn1.mid1          8.43533e-11
+xpfdvc080.set_up                   3.54847e-09
+xpfdvc080.xed_dn.d1                        3.3
+xpfdvc080.xed_dn.d2                3.54847e-09
+xpfdvc080.xed_dn.d3                        3.3
+xpfdvc080.xed_dn.d4                3.54847e-09
+xpfdvc080.xed_dn.xd5                       3.3
+xpfdvc080.xed_dn.ntmp                      3.3
+xpfdvc080.xed_dn.xn1.mid1          8.43532e-11
+xpfdvc080.set_dn                   3.54847e-09
+xpfdvc080.xlu.sb                           3.3
+xpfdvc080.xlu.rb                           3.3
+xpfdvc080.reset                    2.16258e-09
+upvc080                                      0
+xpfdvc080.net1                             3.3
+xpfdvc080.xlu.xnq.mid1                       0
+xpfdvc080.xlu.xnqb.mid1                2.61402
+xpfdvc080.xld.sb                           3.3
+xpfdvc080.xld.rb                           3.3
+dnvc080                                      0
+xpfdvc080.net2                             3.3
+xpfdvc080.xld.xnq.mid1                       0
+xpfdvc080.xld.xnqb.mid1                2.61402
+xpfdvc080.reset_raw                        3.3
+xpfdvc080.xnr.mid1                   0.0191406
+xpfdvc080.reset_d1                 3.54847e-09
+xpfdvc080.reset_d2                         3.3
+ibpvc080                                2.5122
+icpvc080                               2.04467
+ibnvc080                              0.768005
+icnvc080                               1.15736
+xcpvc080.upb                               3.3
+xcpvc080.dnb                               3.3
+xcpvc080.xlegp.tail                    2.97693
+xcpvc080.xlegp.sw                      1.25901
+ovc080                                     0.8
+xcpvc080.vdump                        0.803402
+xcpvc080.xlegn.tail                   0.308195
+xcpvc080.xlegn.sw                     0.801728
+xcpvc080.xbuf.nsrc                   0.0343496
+xcpvc080.xbuf.nda                      2.63337
+xcpvc080.xbuf.psrc                     1.55746
+xcpvc080.xbuf.pda                     0.624208
+xcpvc080.nxp                           2.97823
+xcpvc080.nxn                          0.307813
+vcvc080                                    0.8
+xlfvc080.nz                                0.8
+xlfvc080.xr1.dt                              0
+xpfdvc165.xed_up.d1                        3.3
+xpfdvc165.xed_up.d2                3.54847e-09
+xpfdvc165.xed_up.d3                        3.3
+xpfdvc165.xed_up.d4                3.54847e-09
+xpfdvc165.xed_up.xd5                       3.3
+xpfdvc165.xed_up.ntmp                      3.3
+xpfdvc165.xed_up.xn1.mid1          8.43534e-11
+xpfdvc165.set_up                   3.54847e-09
+xpfdvc165.xed_dn.d1                        3.3
+xpfdvc165.xed_dn.d2                3.54847e-09
+xpfdvc165.xed_dn.d3                        3.3
+xpfdvc165.xed_dn.d4                3.54847e-09
+xpfdvc165.xed_dn.xd5                       3.3
+xpfdvc165.xed_dn.ntmp                      3.3
+xpfdvc165.xed_dn.xn1.mid1          8.43532e-11
+xpfdvc165.set_dn                   3.54847e-09
+xpfdvc165.xlu.sb                           3.3
+xpfdvc165.xlu.rb                           3.3
+xpfdvc165.reset                    2.16258e-09
+upvc165                                      0
+xpfdvc165.net1                             3.3
+xpfdvc165.xlu.xnq.mid1                       0
+xpfdvc165.xlu.xnqb.mid1                2.61402
+xpfdvc165.xld.sb                           3.3
+xpfdvc165.xld.rb                           3.3
+dnvc165                                      0
+xpfdvc165.net2                             3.3
+xpfdvc165.xld.xnq.mid1                       0
+xpfdvc165.xld.xnqb.mid1                2.61402
+xpfdvc165.reset_raw                        3.3
+xpfdvc165.xnr.mid1                   0.0191406
+xpfdvc165.reset_d1                 3.54847e-09
+xpfdvc165.reset_d2                         3.3
+ibpvc165                                2.5122
+icpvc165                               2.04467
+ibnvc165                              0.768005
+icnvc165                               1.15736
+xcpvc165.upb                               3.3
+xcpvc165.dnb                               3.3
+xcpvc165.xlegp.tail                    2.97726
+xcpvc165.xlegp.sw                       1.6659
+ovc165                                    1.65
+xcpvc165.vdump                         1.64799
+xcpvc165.xlegn.tail                   0.315064
+xcpvc165.xlegn.sw                       1.6458
+xcpvc165.xbuf.nsrc                    0.625159
+xcpvc165.xbuf.nda                       2.5747
+xcpvc165.xbuf.psrc                     2.40212
+xcpvc165.xbuf.pda                     0.623127
+xcpvc165.nxp                           2.97823
+xcpvc165.nxn                          0.307813
+vcvc165                                   1.65
+xlfvc165.nz                               1.65
+xlfvc165.xr1.dt                              0
+xpfdvc210.xed_up.d1                        3.3
+xpfdvc210.xed_up.d2                3.54847e-09
+xpfdvc210.xed_up.d3                        3.3
+xpfdvc210.xed_up.d4                3.54847e-09
+xpfdvc210.xed_up.xd5                       3.3
+xpfdvc210.xed_up.ntmp                      3.3
+xpfdvc210.xed_up.xn1.mid1          8.43534e-11
+xpfdvc210.set_up                   3.54847e-09
+xpfdvc210.xed_dn.d1                        3.3
+xpfdvc210.xed_dn.d2                3.54847e-09
+xpfdvc210.xed_dn.d3                        3.3
+xpfdvc210.xed_dn.d4                3.54847e-09
+xpfdvc210.xed_dn.xd5                       3.3
+xpfdvc210.xed_dn.ntmp                      3.3
+xpfdvc210.xed_dn.xn1.mid1          8.43532e-11
+xpfdvc210.set_dn                   3.54847e-09
+xpfdvc210.xlu.sb                           3.3
+xpfdvc210.xlu.rb                           3.3
+xpfdvc210.reset                    2.16258e-09
+upvc210                                      0
+xpfdvc210.net1                             3.3
+xpfdvc210.xlu.xnq.mid1                       0
+xpfdvc210.xlu.xnqb.mid1                2.61402
+xpfdvc210.xld.sb                           3.3
+xpfdvc210.xld.rb                           3.3
+dnvc210                                      0
+xpfdvc210.net2                             3.3
+xpfdvc210.xld.xnq.mid1                       0
+xpfdvc210.xld.xnqb.mid1                2.61402
+xpfdvc210.reset_raw                        3.3
+xpfdvc210.xnr.mid1                   0.0191406
+xpfdvc210.reset_d1                 3.54847e-09
+xpfdvc210.reset_d2                         3.3
+ibpvc210                                2.5122
+icpvc210                               2.04467
+ibnvc210                              0.768005
+icnvc210                               1.15736
+xcpvc210.upb                               3.3
+xcpvc210.dnb                               3.3
+xcpvc210.xlegp.tail                    2.97769
+xcpvc210.xlegp.sw                      2.10409
+ovc210                                     2.1
+xcpvc210.vdump                         2.09381
+xcpvc210.xlegn.tail                   0.317985
+xcpvc210.xlegn.sw                      2.09095
+xcpvc210.xbuf.nsrc                    0.989252
+xcpvc210.xbuf.nda                      2.57192
+xcpvc210.xbuf.psrc                     2.84843
+xcpvc210.xbuf.pda                     0.621969
+xcpvc210.nxp                           2.97823
+xcpvc210.nxn                          0.307813
+vcvc210                                    2.1
+xlfvc210.nz                                2.1
+xlfvc210.xr1.dt                              0
+b.xcpskew.bdn#branch                         0
+b.xcpskew.bup#branch                         0
+e.xcpidump.ebuf#branch            -8.86615e-09
+vsvc210#branch                               0
+vsvc165#branch                    -1.90735e-06
+vsvc080#branch                               0
+vsidump#branch                               0
+vsbias#branch                                0
+vcnbias#branch                    -1.34032e-10
+vbnbias#branch                    -4.25878e-11
+vcpbias#branch                    -1.20693e-10
+vbpbias#branch                     4.15742e-10
+vsskew#branch                                0
+vfb#branch                                   0
+vref#branch                                  0
+vdd#branch                         -0.00035717
+vsub#branch                                  0
+
+ Reference value :  0.00000e+00 Reference value :  7.32800e-10 Reference value :  1.56280e-09 Reference value :  2.39280e-09 Reference value :  3.23280e-09 Reference value :  4.06280e-09 Reference value :  4.88280e-09 Reference value :  5.71280e-09 Reference value :  6.54280e-09 Reference value :  7.38280e-09 Reference value :  8.21280e-09 Reference value :  9.00280e-09 Reference value :  9.81280e-09 Reference value :  1.06228e-08 Reference value :  1.14828e-08 Reference value :  1.23228e-08 Reference value :  1.31728e-08 Reference value :  1.39928e-08 Reference value :  1.48128e-08 Reference value :  1.56428e-08 Reference value :  1.64728e-08 Reference value :  1.73128e-08 Reference value :  1.81528e-08 Reference value :  1.90028e-08 Reference value :  1.98228e-08 Reference value :  2.03250e-08 Reference value :  2.07197e-08 Reference value :  2.11466e-08 Reference value :  2.15965e-08 Reference value :  2.22065e-08 Reference value :  2.29865e-08 Reference value :  2.37865e-08 Reference value :  2.46165e-08 Reference value :  2.53665e-08 Reference value :  2.61465e-08 Reference value :  2.69965e-08 Reference value :  2.78365e-08 Reference value :  2.86865e-08 Reference value :  2.95465e-08 Reference value :  3.03965e-08 Reference value :  3.12265e-08 Reference value :  3.20465e-08 Reference value :  3.28565e-08 Reference value :  3.36965e-08 Reference value :  3.45465e-08 Reference value :  3.53665e-08 Reference value :  3.61765e-08 Reference value :  3.70065e-08 Reference value :  3.78465e-08 Reference value :  3.86765e-08 Reference value :  3.95165e-08 Reference value :  4.03465e-08 Reference value :  4.11465e-08 Reference value :  4.19765e-08 Reference value :  4.27965e-08 Reference value :  4.36265e-08 Reference value :  4.44465e-08 Reference value :  4.52765e-08 Reference value :  4.60765e-08 Reference value :  4.68965e-08 Reference value :  4.77165e-08 Reference value :  4.85465e-08 Reference value :  4.93665e-08 Reference value :  5.01865e-08 Reference value :  5.09865e-08 Reference value :  5.17865e-08 Reference value :  5.25965e-08 Reference value :  5.34165e-08 Reference value :  5.42265e-08 Reference value :  5.50365e-08 Reference value :  5.58465e-08 Reference value :  5.66365e-08 Reference value :  5.74565e-08 Reference value :  5.82665e-08 Reference value :  5.90865e-08 Reference value :  5.98965e-08 Reference value :  6.07065e-08 Reference value :  6.14965e-08 Reference value :  6.22965e-08 Reference value :  6.31065e-08 Reference value :  6.39165e-08 Reference value :  6.47265e-08 Reference value :  6.55265e-08 Reference value :  6.63365e-08 Reference value :  6.71265e-08 Reference value :  6.79365e-08 Reference value :  6.87465e-08 Reference value :  6.95665e-08 Reference value :  7.03865e-08 Reference value :  7.12065e-08 Reference value :  7.20065e-08 Reference value :  7.28265e-08 Reference value :  7.34783e-08 Reference value :  7.40083e-08 Reference value :  7.48283e-08 Reference value :  7.56483e-08 Reference value :  7.64683e-08 Reference value :  7.72683e-08 Reference value :  7.80883e-08 Reference value :  7.89083e-08 Reference value :  7.97283e-08 Reference value :  8.05483e-08 Reference value :  8.13483e-08 Reference value :  8.21483e-08 Reference value :  8.29683e-08 Reference value :  8.37883e-08 Reference value :  8.45483e-08 Reference value :  8.53683e-08 Reference value :  8.61983e-08 Reference value :  8.69883e-08 Reference value :  8.77983e-08 Reference value :  8.86283e-08 Reference value :  8.94583e-08 Reference value :  9.02783e-08 Reference value :  9.10983e-08 Reference value :  9.19283e-08 Reference value :  9.27483e-08 Reference value :  9.35683e-08 Reference value :  9.43983e-08 Reference value :  9.51883e-08 Reference value :  9.59583e-08 Reference value :  9.67283e-08 Reference value :  9.74683e-08 Reference value :  9.82683e-08 Reference value :  9.90883e-08 Reference value :  9.98983e-08 Reference value :  1.00718e-07 Reference value :  1.01548e-07 Reference value :  1.02348e-07 Reference value :  1.03168e-07 Reference value :  1.03998e-07 Reference value :  1.04818e-07 Reference value :  1.05638e-07 Reference value :  1.06458e-07 Reference value :  1.07278e-07 Reference value :  1.08078e-07 Reference value :  1.08898e-07 Reference value :  1.09728e-07 Reference value :  1.10548e-07 Reference value :  1.11368e-07 Reference value :  1.12188e-07 Reference value :  1.12988e-07 Reference value :  1.13818e-07 Reference value :  1.14638e-07 Reference value :  1.15458e-07 Reference value :  1.16278e-07 Reference value :  1.17098e-07 Reference value :  1.17878e-07 Reference value :  1.18698e-07 Reference value :  1.19548e-07 Reference value :  1.20398e-07 Reference value :  1.21228e-07 Reference value :  1.22078e-07 Reference value :  1.22908e-07 Reference value :  1.23758e-07 Reference value :  1.24608e-07 Reference value :  1.25458e-07 Reference value :  1.26308e-07 Reference value :  1.26882e-07 Reference value :  1.27296e-07 Reference value :  1.27746e-07 Reference value :  1.28203e-07 Reference value :  1.28793e-07 Reference value :  1.29413e-07 Reference value :  1.30113e-07 Reference value :  1.30953e-07 Reference value :  1.31733e-07 Reference value :  1.32563e-07 Reference value :  1.33373e-07 Reference value :  1.34193e-07 Reference value :  1.35023e-07 Reference value :  1.35853e-07 Reference value :  1.36703e-07 Reference value :  1.37553e-07 Reference value :  1.38383e-07 Reference value :  1.39233e-07 Reference value :  1.40083e-07 Reference value :  1.40933e-07 Reference value :  1.41783e-07 Reference value :  1.42633e-07 Reference value :  1.43473e-07 Reference value :  1.44323e-07 Reference value :  1.45173e-07 Reference value :  1.46033e-07 Reference value :  1.46893e-07 Reference value :  1.47743e-07 Reference value :  1.48573e-07 Reference value :  1.49433e-07 Reference value :  1.50293e-07 Reference value :  1.51143e-07 Reference value :  1.51993e-07 Reference value :  1.52853e-07 Reference value :  1.53693e-07 Reference value :  1.54553e-07 Reference value :  1.55403e-07 Reference value :  1.56253e-07 Reference value :  1.57113e-07 Reference value :  1.57963e-07 Reference value :  1.58793e-07 Reference value :  1.59653e-07 Reference value :  1.60503e-07 Reference value :  1.61363e-07 Reference value :  1.62213e-07 Reference value :  1.63063e-07 Reference value :  1.63893e-07 Reference value :  1.64743e-07 Reference value :  1.65603e-07 Reference value :  1.66453e-07 Reference value :  1.67313e-07 Reference value :  1.68173e-07 Reference value :  1.69003e-07 Reference value :  1.69853e-07 Reference value :  1.70703e-07 Reference value :  1.71553e-07 Reference value :  1.72403e-07 Reference value :  1.73263e-07 Reference value :  1.74103e-07 Reference value :  1.74963e-07 Reference value :  1.75813e-07 Reference value :  1.76663e-07 Reference value :  1.77513e-07 Reference value :  1.78373e-07 Reference value :  1.79213e-07 Reference value :  1.80015e-07 Reference value :  1.80475e-07 Reference value :  1.81295e-07 Reference value :  1.82145e-07 Reference value :  1.82995e-07 Reference value :  1.83835e-07 Reference value :  1.84635e-07 Reference value :  1.85445e-07 Reference value :  1.86255e-07 Reference value :  1.87045e-07 Reference value :  1.87705e-07 Reference value :  1.88425e-07 Reference value :  1.89175e-07 Reference value :  1.89975e-07 Reference value :  1.90785e-07 Reference value :  1.91565e-07 Reference value :  1.92345e-07 Reference value :  1.93135e-07 Reference value :  1.93925e-07 Reference value :  1.94665e-07 Reference value :  1.95435e-07 Reference value :  1.96195e-07 Reference value :  1.96915e-07 Reference value :  1.97635e-07 Reference value :  1.98365e-07 Reference value :  1.99095e-07 Reference value :  1.99755e-07 Reference value :  2.00445e-07 Reference value :  2.01175e-07 Reference value :  2.01945e-07 Reference value :  2.02705e-07 Reference value :  2.03485e-07 Reference value :  2.04235e-07 Reference value :  2.04985e-07 Reference value :  2.05755e-07 Reference value :  2.06515e-07 Reference value :  2.07285e-07 Reference value :  2.07975e-07 Reference value :  2.08675e-07 Reference value :  2.09365e-07 Reference value :  2.10045e-07 Reference value :  2.10735e-07 Reference value :  2.11485e-07 Reference value :  2.12235e-07 Reference value :  2.12965e-07 Reference value :  2.13715e-07 Reference value :  2.14435e-07 Reference value :  2.15085e-07 Reference value :  2.15725e-07 Reference value :  2.16485e-07 Reference value :  2.17235e-07 Reference value :  2.18035e-07 Reference value :  2.18775e-07 Reference value :  2.19525e-07 Reference value :  2.20255e-07 Reference value :  2.20995e-07 Reference value :  2.21745e-07 Reference value :  2.22515e-07 Reference value :  2.23215e-07 Reference value :  2.23965e-07 Reference value :  2.24585e-07 Reference value :  2.25325e-07 Reference value :  2.26125e-07 Reference value :  2.26935e-07 Reference value :  2.27735e-07 Reference value :  2.28465e-07 Reference value :  2.29275e-07
+No. of Data Rows : 22968
+qskew_0             =  -5.26001e-15 from=  1.50000e-08 to=  1.21667e-07
+qskew_1             =  -5.19623e-15 from=  1.21667e-07 to=  2.28333e-07
+vswskew_pre         =  1.29125e+00
+vdumpskew_pre       =  1.18457e+00
+vcskew_pre          =  1.18255e+00
+wupskew             =  6.99880e-10 targ=  1.27768e-07 trig=  1.27068e-07
+wdnskew             =  7.13549e-10 targ=  1.27788e-07 trig=  1.27075e-07
+qbias_0             =  -1.06634e-14 from=  1.50000e-08 to=  1.21667e-07
+qbias_1             =  -1.08445e-14 from=  1.21667e-07 to=  2.28333e-07
+vswbias_pre         =  1.28935e+00
+vdumpbias_pre       =  1.17841e+00
+vcbias_pre          =  1.17643e+00
+wupbias             =  7.54032e-10 targ=  1.27856e-07 trig=  1.27102e-07
+wdnbias             =  7.67313e-10 targ=  1.27874e-07 trig=  1.27107e-07
+qidump_0            =  -8.72703e-15 from=  1.50000e-08 to=  1.21667e-07
+qidump_1            =  -8.84231e-15 from=  1.21667e-07 to=  2.28333e-07
+vswidump_pre        =  1.28948e+00
+vdumpidump_pre      =  1.17887e+00
+vcidump_pre         =  1.17887e+00
+wupidump            =  7.53753e-10 targ=  1.27856e-07 trig=  1.27102e-07
+wdnidump            =  7.67130e-10 targ=  1.27874e-07 trig=  1.27107e-07
+qvc080_0            =  -1.23486e-14 from=  1.50000e-08 to=  1.21667e-07
+qvc080_1            =  -1.25337e-14 from=  1.21667e-07 to=  2.28333e-07
+vswvc080_pre        =  1.25838e+00
+vdumpvc080_pre      =  7.86068e-01
+vcvc080_pre         =  7.84038e-01
+wupvc080            =  7.55333e-10 targ=  1.27857e-07 trig=  1.27102e-07
+wdnvc080            =  7.66210e-10 targ=  1.27876e-07 trig=  1.27109e-07
+qvc165_0            =  -5.88181e-15 from=  1.50000e-08 to=  1.21667e-07
+qvc165_1            =  -6.00560e-15 from=  1.21667e-07 to=  2.28333e-07
+vswvc165_pre        =  1.65869e+00
+vdumpvc165_pre      =  1.64053e+00
+vcvc165_pre         =  1.64259e+00
+wupvc165            =  7.51343e-10 targ=  1.27856e-07 trig=  1.27105e-07
+wdnvc165            =  7.66306e-10 targ=  1.27871e-07 trig=  1.27105e-07
+qvc210_0            =  -3.50463e-15 from=  1.50000e-08 to=  1.21667e-07
+qvc210_1            =  -3.54092e-15 from=  1.21667e-07 to=  2.28333e-07
+vswvc210_pre        =  2.09970e+00
+vdumpvc210_pre      =  2.08938e+00
+vcvc210_pre         =  2.09560e+00
+wupvc210            =  7.48819e-10 targ=  1.27858e-07 trig=  1.27109e-07
+wdnvc210            =  7.63209e-10 targ=  1.27868e-07 trig=  1.27105e-07
+Total analysis time (seconds) = 73.9633
+Note: Simulation executed from .control section 
+wall=74.50 s

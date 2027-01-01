@@ -8,6 +8,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "sg13cmos5l-pll-lock/testbench"))
 import offset  # noqa: E402
@@ -38,6 +39,8 @@ class Attribution(unittest.TestCase):
         self.assertAlmostEqual(run["phase_s"], 2e-9, delta=1e-13)
         self.assertAlmostEqual((run["w_up_s"] - run["w_dn_s"]) - (run["d_dn_s"] - run["d_up_s"]),
                                run["phase_s"], delta=1e-13)
+        # UP is high from 0.4 ns, DN from 2.5 ns, and both fall at 3.3 ns
+        self.assertAlmostEqual(run["overlap_s"], 0.8e-9, delta=1e-13)
 
     def test_unlocked_run_has_no_offset(self):
         run = offset.analyse(corner(20e-9))
@@ -107,6 +110,25 @@ class Attribution(unittest.TestCase):
         self.assertAlmostEqual(out["sum_of_four_s"], 0.601e-9, delta=1e-13)
         self.assertAlmostEqual(out["residual_after_sum_s"], 1.399e-9, delta=1e-13)
         self.assertTrue(out["hand"]["agrees"])
+        self.assertNotIn("hand_ideal_pump", out)
+
+    def test_ideal_pump_control_of_the_hand_calculation(self):
+        shift = (offset_gen.K_INJECT - 1) * 0.8e-9
+        for late, agrees in ((shift, True), (1.3 * shift, False)):
+            with self.subTest(agrees=agrees):
+                phases = {"base100": 2e-9, "ipump": 0.01e-9, "ipump_inject": 0.01e-9 + late}
+                out = offset.summarise({n: offset.analyse(corner(p)) for n, p in phases.items()})
+                self.assertAlmostEqual(out["hand_ideal_pump"]["predicted_shift_s"], shift, delta=1e-15)
+                self.assertEqual(out["hand_ideal_pump"]["agrees"], agrees)
+                self.assertNotIn("ipump_inject", out["share_s"])
+
+    def test_ideal_pump_control_needs_no_transistor_pump_baseline(self):
+        shift = (offset_gen.K_INJECT - 1) * 0.8e-9
+        runs = {"ipump": offset.analyse(corner(0.01e-9)),
+                "ipump_inject": offset.analyse(corner(0.01e-9 + shift))}
+        self.assertTrue(offset.summarise(runs)["hand_ideal_pump"]["agrees"])
+        runs["ipump_inject"]["settled"] = False
+        self.assertNotIn("hand_ideal_pump", offset.summarise(runs))
 
     def test_all_four_together_is_compared_with_the_sum(self):
         phases = {"base100": 2e-9, "mm": 1.9e-9, "leak": 2e-9, "reset_ref": 1.7e-9,
@@ -143,6 +165,20 @@ class Decks(unittest.TestCase):
             self.assertIn(f".subckt pll_top_{name} ", cells)
         library = offset_gen.library(instance)
         self.assertEqual(library.count(".endl "), len(offset_gen.VARIANTS))
+
+    def test_requests_fit_the_default_fleet_profile(self):
+        # klt refuses `simlong` for SG13CMOS5L, and the default profile kills a job at 3600 s
+        with mock.patch.dict(os.environ, {"PDK_ROOT": "/pdk"}):
+            for stem, (maxstep, processes) in offset_gen.REQUESTS.items():
+                with self.subTest(request=stem):
+                    req = offset_gen.request(Path("/work"), maxstep, processes)
+                    self.assertNotIn("image_profile", req["batch"])
+                    self.assertLessEqual(req["batch"]["job_timeout_s"], 3600)
+                    self.assertLess(req["options"]["timeout_s"], req["batch"]["job_timeout_s"])
+                    self.assertLessEqual(req["batch"]["max_units_per_job"], 8)  # one wave
+                    self.assertEqual([p["name"] for p in req["corners"]["process"]],
+                                     list(processes))
+                    self.assertEqual(req["analysis"]["args"], f"{maxstep} 5000n 0 {maxstep}")
 
     def test_leakage_compensation_uses_only_branches_on_vctrl(self):
         top = "\n" + (offset_gen.SNAPSHOTS / "lock.pll_top.spice").read_text()
@@ -208,6 +244,18 @@ quit
                 (("base100", 2e-9), ("reset_ref", 1.7e-9), ("skew", 1.6e-9))}
         self.assertAlmostEqual(offset.summarise(runs)["share_s"]["skew"], 0.1e-9, delta=1e-13)
 
+    def test_control_deck_differs_from_the_ideal_pump_only_in_its_dn_current(self):
+        top = "\n" + (offset_gen.SNAPSHOTS / "lock.pll_top.spice").read_text()
+        ideal = offset_gen.top_variant(top, "test", offset_gen.VARIANTS["ipump"])
+        control = offset_gen.top_variant(top, "test", offset_gen.VARIANTS["ipump_inject"])
+        self.assertEqual(control.count("-1.2*(0.5*(1+tanh((v(dn)-1.65)/0.1)))"), 1)
+        self.assertEqual(control.replace("-1.2*(0.5*", "-(0.5*"), ideal)
+        # its transistor pump, which only loads the detector, keeps the nominal bias
+        cards = offset_gen.library("Irefbn 0 ibn dc 10u\nIrefcn 0 icn dc 10u\nX pll_top\n")
+        section = cards[cards.index(".lib ipump_inject"):]
+        self.assertIn("Irefbn 0 ibn dc 10.000000u", section)
+        self.assertNotIn("ipump_inject", offset_gen.REQUESTS["grid100"][1])
+
     def test_reset_decks_differ_only_in_overlap_suppression(self):
         top = "\n" + (offset_gen.SNAPSHOTS / "lock.pll_top.spice").read_text()
         reference = offset_gen.top_variant(top, "test", offset_gen.VARIANTS["reset_ref"])
@@ -230,10 +278,45 @@ class BatchReports(unittest.TestCase):
         data = json.loads(result.stdout)
         self.assertIn("baseline_s", data["summary"])
         errors = {Path(path).parent.name: reason for path, reason in data["report_errors"].items()}
-        self.assertEqual(errors.keys(), {"offset-grid100.request", "offset-step50.request",
-                                         "offset-step25.request"})
+        self.assertEqual(errors.keys(), {"offset-grid100.request", "offset-step50",
+                                         "offset-step25", "offset-control100"})
         self.assertIn("missing processes", errors["offset-grid100.request"])
         self.assertIn("'reset_ref'", errors["offset-grid100.request"])
+
+    def grade_step_members(self, step25):
+        """Grade a batch with one grid100 row and step25 reports {directory: phase}."""
+        members = {"offset-grid100": ("base100", 2e-9),
+                   **{name: ("base25", late) for name, late in step25.items()}}
+        with tempfile.TemporaryDirectory() as work:
+            for name, (process, late) in members.items():
+                directory = Path(work) / name
+                directory.mkdir()
+                if late is not None:
+                    (directory / "report.json").write_text(json.dumps(
+                        {"corners": [{"process": process, **corner(late)}]}))
+            result = subprocess.run([sys.executable, offset.__file__, "--batch-dir", work],
+                                    capture_output=True, text=True, check=False)
+        self.assertEqual(result.returncode, 1, result.stderr)  # other members are absent
+        data = json.loads(result.stdout)
+        return data, {Path(p).parent.name: why for p, why in data["report_errors"].items()}
+
+    def test_either_batch_directory_name_is_read_alone(self):
+        # current klt strips `.request.json` from a batch-set member's directory name
+        for name in ("offset-step25", "offset-step25.request"):
+            with self.subTest(name=name):
+                data, errors = self.grade_step_members({name: 2.07e-9})
+                self.assertAlmostEqual(data["summary"]["timestep_error_s"], 0.07e-9, delta=1e-13)
+                self.assertNotIn(name, errors)
+
+    def test_two_directories_for_one_member_are_rejected(self):
+        # None: an attempt that left no report must not promote the other one
+        for current, legacy in ((2.07e-9, 2e-9), (None, 2e-9), (2.07e-9, None)):
+            with self.subTest(current=current, legacy=legacy):
+                data, errors = self.grade_step_members(
+                    {"offset-step25": current, "offset-step25.request": legacy})
+                self.assertIn("ambiguous", errors["offset-step25"])
+                self.assertNotIn("base25", data["runs"])
+                self.assertNotIn("timestep_error_s", data["summary"])
 
     def test_refused_batch_cannot_grade_a_previous_attempt(self):
         with tempfile.TemporaryDirectory() as work:
@@ -267,7 +350,7 @@ esac
             data = json.loads(attempts[0].read_text())
         self.assertEqual(result.returncode, 4, result.stderr)
         self.assertEqual(data["runs"], {})
-        self.assertEqual(len(data["report_errors"]), 3)
+        self.assertEqual(len(data["report_errors"]), len(offset_gen.REQUESTS))
 
 
 if __name__ == "__main__":
