@@ -58,12 +58,18 @@ Two things differ from the commands in #38:
 - One launch was refused once for capacity (`batch_no_capacity`, limit
   `shared_vcpu_budget`) and started after a 26 s wait.
 
-**A fourteenth run was refused and did not run.** `ipump_inject`, the control of
+**A fourteenth run has no result here.** `ipump_inject`, the control of
 the hand calculation described below, was submitted at 18:55 UTC on 2027-01-01
 as `klt-sim-02660c90e50b3b9354e56597ba5f`. The fleet refused the launch five
 times in the 600 s wait (`batch_no_capacity`, shared vCPU budget exceeded). The
 queued job was then cancelled. It was not run locally. The request and the
 refusals are `reports/offset-control100-refused.*`.
+
+The same request was submitted again at 19:21 UTC as
+`klt-sim-751603bd7fac3ef03cc1b41ab280` (`reports/offset-control100.request.json`).
+It launched at 19:25 UTC on an m6i.4xlarge after one refusal, and was still
+running when this record was written. Its report can be collected with
+`klt sim <request> --backend batch --attach <job>`.
 
 ## Results
 
@@ -224,10 +230,10 @@ calculation the issue asked for.
 The extra bias also moves the pump's idle dump node: it sits 2 mV above `VCTRL`
 at nominal bias and 12 mV below it with 12 µA.
 
-**A control that could pass has not run.** `ipump_inject` is the ideal pump with
+**A control that could pass has no result yet.** `ipump_inject` is the ideal pump with
 its DN current alone raised by 20 %. The same calculation should hold there,
 which would show that the bench and the formula are sound and that the failure
-belongs to the transistor pump. The fleet refused it for capacity (above), so
+belongs to the transistor pump. Its report is not in this record (above), so
 that is not shown. `offset.py` reports it as `hand_ideal_pump` once the run
 exists.
 
@@ -309,8 +315,9 @@ bands and frequencies. No corner was run here.
 
 ## Open
 
-- The hand calculation fails, as above. Its control, `ipump_inject`, is written
-  and tested but has not run.
+- The hand calculation fails, as above, and no run agrees with it yet. Issue #31
+  stays open for this. Its control, `ipump_inject`, was launched but its report
+  is not collected.
 - The time-step error is not converged, and a finer closed-loop run does not fit
   the fleet's job limit for this PDK.
 - `skew` needs a longer window before it can be given a share.
