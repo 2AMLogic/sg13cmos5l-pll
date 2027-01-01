@@ -1,5 +1,15 @@
 #!/usr/bin/env python3
-"""Archive one startup attempt, or re-grade its archived report and waveforms."""
+"""Archive one startup request's attempt, or re-grade its archived report and waveforms.
+
+    python3 startup_result.py <new record dir> --collect <workdir>
+    python3 startup_result.py <record dir>
+
+Each unit of the request gets one of `locked`, `not_locked` or `no_verdict`.
+A unit that errored, stopped short, or lacks a vector or an edge series is
+`no_verdict`, never one of the others. A graded unit also says whether the PLL
+started (`start`): `failed_to_start` means no repeated clock, a clock that
+stopped, or a VCO bias still at its off point at the end.
+"""
 import argparse
 import gzip
 import json
@@ -8,24 +18,78 @@ import shutil
 from pathlib import Path
 
 import lock
-from startup import BIAS, RAILS, VECTORS, write_json
+from startup import BIAS, FREF, RAILS, VECTORS, write_json
+
+TAIL_S = 2e-6
+BIN_S = 250e-9
+DIGITS = 5  # significant digits kept in an archived waveform sample
 
 
 def no_verdict(reason):
     return {"verdict": "no_verdict", "reason": reason}
 
 
-def grade(case, report, wave, exit_code):
-    rows = report.get("corners") or []
+def find_row(report, case, unit):
+    """The report row of one unit, or the reason there is none."""
+    def same(row):
+        params = row.get("params") or {}
+        try:
+            return all(float(params[key]) == value for key, value in unit["params"].items())
+        except (KeyError, TypeError, ValueError):
+            return False
+
     if report.get("error"):
-        return no_verdict(report["error"].get("message", "klt error"))
-    if exit_code:
-        return no_verdict(f"klt exited {exit_code}")
+        return None, report["error"].get("message", "klt error")
+    rows = [row for row in report.get("corners") or [] if same(row)]
     if len(rows) != 1:
-        return no_verdict(f"expected one corner, got {len(rows)}")
-    if report.get("environment", {}).get("backend", {}).get("resolved") != "batch":
+        return None, f"expected one report row for the unit, got {len(rows)}"
+    return rows[0], None
+
+
+def edge_series(row, stop):
+    """{name: rising-edge times}, or the reason a series is unusable."""
+    measures = {m["name"]: m for m in row.get("measurements") or []}
+    times = {}
+    for name in ("t_ref", "t_fb", "t_clk", "t_lock"):
+        m = measures.get(name, {})
+        series = m.get("crossings") or {}
+        edges = series.get("times")
+        if (m.get("status") != "pass" or series.get("truncated") is not False
+                or not isinstance(edges, list) or m.get("value") != len(edges)):
+            return None, f"missing, incomplete or truncated {name}"
+        if (any(not 0 <= t <= stop + 1e-12 for t in edges)
+                or any(b <= a for a, b in zip(edges, edges[1:]))):
+            return None, f"invalid {name} timestamps"
+        times[name] = edges
+    return times, None
+
+
+def binned_frequency(edges, stop):
+    """Mean rising-edge rate in each BIN_S of the window (Hz), None without two edges."""
+    out = []
+    for i in range(round(stop / BIN_S)):
+        window = [t for t in edges if i * BIN_S <= t < (i + 1) * BIN_S]
+        out.append((len(window) - 1) / (window[-1] - window[0]) if len(window) > 1 else None)
+    return out
+
+
+def sampled(points, index, stop):
+    """The vector at the end of each BIN_S (nearest archived sample)."""
+    out, j = [], 0
+    for i in range(1, round(stop / BIN_S) + 1):
+        while j + 1 < len(points) and points[j + 1][0] <= i * BIN_S + 1e-12:
+            j += 1
+        out.append(points[j][index])
+    return out
+
+
+def grade(case, unit, report, wave, require_batch=True):
+    """Verdict and observations of one unit."""
+    row, reason = find_row(report, case, unit)
+    if row is None:
+        return no_verdict(reason)
+    if require_batch and report.get("environment", {}).get("backend", {}).get("resolved") != "batch":
         return no_verdict("missing batch provenance")
-    row = rows[0]
     if row.get("status") != "pass":
         return no_verdict(f"klt status {row.get('status')!r}: {row.get('diagnostics')}")
     if (row.get("process"), row.get("temperature_c")) != (case["mos"], case["temp_c"]):
@@ -37,62 +101,80 @@ def grade(case, report, wave, exit_code):
     if cols.get("time") != 0 or not set(VECTORS).issubset(cols):
         return no_verdict("missing time or voltage/current vectors")
     stop = case["stop_ns"] * 1e-9
-    if not points or not 0 <= points[0][0] <= 50e-12 or abs(points[-1][0] - stop) > 1e-12:
+    step = case["maxstep_ps"] * 1e-12
+    if not points or not 0 <= points[0][0] <= step or abs(points[-1][0] - stop) > 1e-12:
         return no_verdict("waveform does not cover the acquisition window")
     if any(len(p) != len(cols) or not all(map(math.isfinite, p)) for p in points):
         return no_verdict("invalid waveform sample")
-    if any(not 0 < b[0] - a[0] <= 201e-12 for a, b in zip(points, points[1:])):
-        return no_verdict("invalid time sequence or gap in the 200 ps waveform")
-    initial = case["vdd_v"] if case["supplies_up"] else 0
+    gap = case["waveform_decimate"] * step + 1e-12
+    if any(not 0 < b[0] - a[0] <= gap for a, b in zip(points, points[1:])):
+        return no_verdict("invalid time sequence or gap in the archived waveform")
+    vdd = case["vdd_v"]
+    initial = vdd if unit["supplies_up"] else 0
     for name in RAILS:
         index = cols[f"v({name})"]
-        if abs(points[0][index] - initial) > 1e-3 or abs(points[-1][index] - case["vdd_v"]) > 1e-3:
+        if abs(points[0][index] - initial) > 1e-3 or abs(points[-1][index] - vdd) > 1e-3:
             return no_verdict(f"{name} did not cover the specified supply endpoints")
+    times, reason = edge_series(row, stop)
+    if times is None:
+        return no_verdict(reason)
 
-    times = {}
-    measures = {m["name"]: m for m in row["measurements"]}
-    for name in ("t_ref", "t_fb", "t_clk"):
-        m = measures.get(name, {})
-        series = m.get("crossings") or {}
-        edges = series.get("times")
-        if (m.get("status") != "pass" or series.get("truncated") is not False
-                or not isinstance(edges, list) or m.get("value") != len(edges)):
-            return no_verdict(f"missing, incomplete or truncated {name}")
-        if (any(not 0 <= t <= stop + 1e-12 for t in edges)
-                or any(b <= a for a, b in zip(edges, edges[1:]))):
-            return no_verdict(f"invalid {name} timestamps")
-        times[name] = edges
-
-    ready_ns = max(case["ref_start_ns"], case["ramp_end_ns"])
-    ref = [t for t in times["t_ref"] if t >= ready_ns * 1e-9]
-    fb = [t for t in times["t_fb"] if t >= ready_ns * 1e-9]
-    if (len(ref) <= lock.HOLD_N or stop - ref[-1] > 1.5 / lock.FREF or
-            any(abs((b - a) * lock.FREF - 1) > lock.DF_LIMIT for a, b in zip(ref, ref[1:]))):
+    # Both units of a pair are graded from the same instant: supplies at the
+    # endpoint (as scheduled for the ramped unit) and the reference running.
+    ramp_end = unit["ramp_end_ns"] * 1e-9
+    ready = max(unit["ref_start_ns"] * 1e-9, ramp_end)
+    ref = [t for t in times["t_ref"] if t >= ready]
+    fb = [t for t in times["t_fb"] if t >= ready]
+    if (len(ref) <= lock.HOLD_N or stop - ref[-1] > 1.5 / FREF or
+            any(abs((b - a) * FREF - 1) > lock.DF_LIMIT for a, b in zip(ref, ref[1:]))):
         return no_verdict("insufficient or irregular reference after supplies and REF are up")
 
+    def col(node):
+        return cols[f"v({node})"]
+
     clk = times["t_clk"]
-    tail = stop - 2e-6
+    tail = stop - TAIL_S
     tail_rows = [p for p in points if p[0] >= tail]
-    vdd, vb1, vb2, n2s = (cols[f"v({n})"] for n in
-                           ("vdd_vco", BIAS + ".vb1", BIAS + ".vb2", BIAS + ".n2s"))
-    bias_off = all(abs(p[vdd] - p[vb1]) < 0.05 and abs(p[vb2]) < 0.05
+    rail, vb1, vb2, n2s = (col(n) for n in ("vdd_vco", BIAS + ".vb1", BIAS + ".vb2", BIAS + ".n2s"))
+    bias_off = all(abs(p[rail] - p[vb1]) < 0.05 and abs(p[vb2]) < 0.05
                    and abs(p[n2s]) < 0.001 for p in tail_rows)
-    powered = [t for t in clk if t >= case["ramp_end_ns"] * 1e-9]
+    powered = [t for t in clk if t >= ramp_end]
     if len(powered) < 2:
         clock = "no_repeated_clk"
-    elif powered[-1] < stop - 1 / lock.FREF:
+    elif powered[-1] < stop - 1 / FREF:
         clock = "clk_stopped"
     else:
         clock = "oscillating"
-    result = {"clock": clock, "bias_near_off_point_tail": bias_off,
-              "vctrl_end_v": points[-1][cols["v(xpll.vctrl)"]],
-              "clk_rises": len(clk), "clk_rises_after_ramp": len(powered),
-              "first_clk_edge_s": clk[0] if clk else None,
-              "tail_clk_hz": lock.frequency(clk, tail), "tail_fb_hz": lock.frequency(fb, tail)}
-    if clock != "oscillating" or len(fb) < 2:
+    started = clock == "oscillating" and not bias_off
+    end = points[-1]
+    iref = cols["i(viref)"]
+    result = {
+        "start": "started" if started else "failed_to_start",
+        "clock": clock, "vco_bias_at_off_point_tail": bias_off,
+        "ready_s": ready,
+        "clk_rises": len(clk), "clk_rises_after_ramp": len(powered),
+        "first_clk_edge_s": clk[0] if clk else None,
+        "first_fb_edge_s": times["t_fb"][0] if times["t_fb"] else None,
+        "tail_clk_hz": lock.frequency(clk, tail), "tail_fb_hz": lock.frequency(fb, tail),
+        "tail_iref_ua": 1e6 * sum(p[iref] for p in tail_rows) / len(tail_rows),
+        "tail_vctrl_v": [f(p[col("xpll.vctrl")] for p in tail_rows) for f in (min, max)],
+        "end_v": {node: end[col(node)] for node in (
+            "xpll.vctrl", "iref", "xpll.ibp", "xpll.icp", "xpll.ibn", "xpll.icn",
+            BIAS + ".vb1", BIAS + ".vb2", BIAS + ".n2s", "xpll.xvco.vbp", "xpll.xvco.vbn", "lock")},
+        "lock_flag_rising_edges_s": times["t_lock"],
+        "bin_s": BIN_S,
+        "clk_hz_by_bin": binned_frequency(clk, stop),
+        "vctrl_v_at_bin_end": sampled(points, col("xpll.vctrl"), stop),
+        "vdd_vco_v_at_bin_end": sampled(points, rail, stop),
+    }
+    if not started or len(fb) < 2:
         return {**result, "verdict": "not_locked",
-                "reason": clock if clock != "oscillating" else "fewer than two feedback edges"}
-    return {**result, **lock.grade(ref, fb, stop)}
+                "reason": ("fewer than two feedback edges" if started else
+                           "VCO bias at its off point" if clock == "oscillating" else clock)}
+    graded = lock.grade(ref, fb, stop, FREF)
+    if graded.get("settled_at_s") is not None:
+        graded["lock_time_after_ready_s"] = graded["settled_at_s"] - ready
+    return {**result, **graded}
 
 
 def read_gz(path):
@@ -100,15 +182,25 @@ def read_gz(path):
         return json.load(f)
 
 
-def regrade(record):
+def regrade(record, require_batch=True):
+    """{unit name: verdict} for an archived attempt."""
     try:
         case = json.loads((record / "case.json").read_text())
+    except (OSError, ValueError) as exc:
+        return {"?": no_verdict(str(exc))}
+    try:
         report = read_gz(record / "report.json.gz")
-        wave = record / "waveform.json.gz"
-        return grade(case, report, read_gz(wave) if wave.is_file() else None,
-                     int((record / "klt.exit").read_text()))
-    except (OSError, EOFError, ValueError, KeyError, IndexError, TypeError) as exc:
-        return no_verdict(str(exc))
+    except (OSError, EOFError, ValueError) as exc:
+        return {unit["name"]: no_verdict(f"no report: {exc}") for unit in case["units"]}
+    out = {}
+    for unit in case["units"]:
+        wave = record / f'{unit["name"]}.waveform.json.gz'
+        try:
+            out[unit["name"]] = grade(case, unit, report,
+                                      read_gz(wave) if wave.is_file() else None, require_batch)
+        except (OSError, EOFError, ValueError, KeyError, IndexError, TypeError) as exc:
+            out[unit["name"]] = no_verdict(str(exc))
+    return out
 
 
 def archive(path, dest):
@@ -117,29 +209,58 @@ def archive(path, dest):
             shutil.copyfileobj(src, zipped)
 
 
-def collect(work, record):
+def archive_waveform(path, dest):
+    """Keep klt's `variables` and `points`; round samples (not time) to DIGITS."""
+    wave = json.loads(path.read_text())
+    slim = {"variables": wave["variables"], "significant_digits": DIGITS,
+            "points": [[p[0], *(float(f"{v:.{DIGITS}g}") for v in p[1:])]
+                       for p in wave["points"]]}
+    with dest.open("xb") as out:
+        with gzip.GzipFile(fileobj=out, mode="wb", mtime=0) as zipped:
+            zipped.write(json.dumps(slim, separators=(",", ":")).encode())
+
+
+def collect(work, record, require_batch=True):
+    case = json.loads((work / "case.json").read_text())
     record.mkdir(parents=True, exist_ok=False)
-    for name in ("case.json", "tb.sp", "request.json", "klt.log", "klt.exit"):
+    names = ["case.json", "tb.sp", "request.json", "klt.log", "klt.exit"]
+    if case.get("fault"):
+        names.append("vco.spice")  # the build copy with the injected fault
+    for name in names:
         if (work / name).exists():
             shutil.copyfile(work / name, record / name)
-    out = work / "out"
-    # Each request is one corner and each attempt has a fresh output directory.
-    report = out / "report.json"
-    if report.is_file():
+    report = work / "out" / "report.json"
+    if not report.is_file():
+        report = work / "stdout.json"  # `klt sim --format json` prints the same report
+    if report.is_file() and report.stat().st_size:
         archive(report, record / "report.json.gz")
-    waves = list(out.rglob("waveform.raw.json"))
-    if len(waves) == 1:
-        archive(waves[0], record / "waveform.json.gz")
-    result = regrade(record)
-    write_json(record / "verdict.json", result)
+        try:
+            data = json.loads(report.read_text())
+        except ValueError:
+            data = {}
+        for unit in case["units"]:
+            row, _ = find_row(data, case, unit)
+            wave = ((row or {}).get("artifacts") or {}).get("waveform")
+            if wave and not Path(wave).is_absolute():
+                wave = work / "out" / wave
+            if wave and Path(wave).is_file():
+                try:
+                    archive_waveform(Path(wave), record / f'{unit["name"]}.waveform.json.gz')
+                except (ValueError, KeyError, IndexError, TypeError):
+                    pass  # an unreadable waveform leaves the unit without a verdict
+    result = regrade(record, require_batch)
+    write_json(record / "verdicts.json", result)
     return result
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("record", type=Path)
     parser.add_argument("--collect", metavar="WORK", type=Path)
+    parser.add_argument("--local-ok", action="store_true",
+                        help="grade a report without batch provenance (debug probes only)")
     args = parser.parse_args()
-    result = collect(args.collect, args.record) if args.collect else regrade(args.record)
+    result = (collect(args.collect, args.record, not args.local_ok) if args.collect
+              else regrade(args.record, not args.local_ok))
     print(json.dumps(result, indent=2))
-    raise SystemExit(1 if result["verdict"] == "no_verdict" else 0)
+    raise SystemExit(1 if any(v["verdict"] == "no_verdict" for v in result.values()) else 0)
