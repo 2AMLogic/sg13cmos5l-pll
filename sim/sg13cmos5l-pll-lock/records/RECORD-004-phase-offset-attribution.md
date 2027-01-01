@@ -274,11 +274,12 @@ What the runs say about where it arises in `cp`:
   substitution; it is a reading of the `VCTRL` sweep.
 - **Not the bias lines**, and the dump buffer accounts for about 2 fC.
 
-**Proposed fix, for `sg13g2-pll`, not made here:** in `cp`, match the arrival of
-the true and complement switch drives, and give the UP leg's output switch
-enough drive at the low end of `VCTRL`. Neither change has been designed or
-simulated. The acceptance test would be the equal-pulse charge over the `VCTRL`
-range, then this bench.
+**Proposed fix, for `sg13g2-pll`, not made here**
+([sg13g2-pll#846](https://github.com/2AMLogic/sg13g2-pll/issues/846)): in `cp`,
+match the arrival of the true and complement switch drives, and give the UP
+leg's output switch enough drive at the low end of `VCTRL`. Neither change has
+been designed or simulated. The acceptance test would be the equal-pulse charge
+over the `VCTRL` range, then this bench.
 
 **Why it is left as it is in this repo:** the sub-blocks are pinned, and the
 offset is 1.98 to 2.05 ns of a 5.33 ns limit at this point. Removing the reset
@@ -297,7 +298,9 @@ bands and frequencies. No corner was run here.
 - `skew` needs a longer window before it can be given a share.
 - One point, schematic, ideal bias. Nothing here was run with `bias_trim`, on
   an extracted netlist, or at a corner.
-- The fix is a proposal. It is not filed or tested here.
+- The fix is a proposal, reported as
+  [sg13g2-pll#846](https://github.com/2AMLogic/sg13g2-pll/issues/846). It is not
+  designed or tested.
 
 ## Reproduce
 
