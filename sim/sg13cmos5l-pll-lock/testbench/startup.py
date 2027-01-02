@@ -3,9 +3,10 @@
 
     python3 startup.py <new workdir> <request name>   (needs PDK_ROOT)
 
-One request is one deck, one process corner and one temperature. Each of its
-units sets three deck parameters: the ramp time, whether the reference starts
-after the ramp, and `up` (1 = supplies at 3.3 V from time zero).
+One request is one deck, one process corner, one temperature and one unit: a
+simulated run, which is one fleet job. The unit sets three deck parameters: the
+ramp time, whether the reference starts after the ramp, and `up` (1 = supplies
+at 3.3 V from time zero).
 """
 import argparse
 import hashlib
@@ -29,10 +30,13 @@ REF_GAP_NS = 250
 STOP_NS = 10000
 MAXSTEP_PS = 100
 DECIMATE = 20
-JOB_CEILING_S = 3600  # the only fleet profile for this PDK (klayout-tools#12107)
-# The probe ran two one-thread units in 2900 to 3000 s of that ceiling. Four
-# threads per unit is the setting of RECORD-002 (1700 to 1950 s for a unit alone).
-THREADS, UNITS_PER_JOB = 4, 2
+# The only fleet profile for this PDK stops a job at 3600 s (klayout-tools#12107).
+# One thread took 2967 s of that for 10 µs. Four threads is the setting of
+# RECORD-002, and a job holds one unit, as in the lock bench (gen.py): three
+# 10 µs starts sharing a job took 1.5 times as long as one alone, and a job
+# killed at the ceiling loses every unit in it.
+JOB_CEILING_S, UNITS_PER_JOB = gen.JOB_CEILING_S, gen.UNITS_PER_JOB
+THREADS = 4
 RAILS = ("vdd_pfd", "vdd_cp", "vdd_bias", "vdd_vco", "vdd_div", "vdd_ld")
 PINS = ("xpll.ibp", "xpll.icp", "xpll.ibn", "xpll.icn")
 VCO = "xpll.xvco"
@@ -49,7 +53,9 @@ def _request(mos, *units, fault=None, stop_ns=STOP_NS, presets=False):
     return dict(mos=mos, units=units, fault=fault, stop_ns=stop_ns, presets=presets)
 
 
-# Units are (ramp, reference order, up); `up` = 1 holds the supplies at 3.3 V.
+# A unit is (ramp, reference order, up); `up` = 1 holds the supplies at 3.3 V.
+# The first `tt_slow` attempt was one request of two units. It is two requests
+# now, so that neither 12 µs run shares its job.
 # The slow-ramp units get a longer window: after the fast ramp the loop was
 # inside the limits only 5.2 µs after the supply, and it must hold for 20 cycles.
 # A supplies-up comparison carries RECORD-002's presets, because ngspice finds
@@ -58,7 +64,8 @@ def _request(mos, *units, fault=None, stop_ns=STOP_NS, presets=False):
 REQUESTS = {
     "tt_fast_early": _request("tt", ("fast", "early", 0)),
     "tt_fast_late": _request("tt", ("fast", "late", 0)),
-    "tt_slow": _request("tt", ("slow", "early", 0), ("slow", "late", 0), stop_ns=12000),
+    "tt_slow_early": _request("tt", ("slow", "early", 0), stop_ns=12000),
+    "tt_slow_late": _request("tt", ("slow", "late", 0), stop_ns=12000),
     "ss_slow_late": _request("ss", ("slow", "late", 0), stop_ns=13000),
     "ff_fast_early": _request("ff", ("fast", "early", 0)),
     "xrstart_open": _request("tt", ("fast", "early", 0), fault="xrstart_open"),
@@ -178,9 +185,8 @@ def request(case):
         ngspice_init=["set numdgt=12", f"set num_threads={THREADS}"], save_vectors=VECTORS,
         waveforms=True, keep_artifacts=True, waveform_decimate=case["waveform_decimate"],
         waveform_max_bytes=512 * 1024 * 1024, timeout_s=JOB_CEILING_S - 200)
-    # klt refuses `simlong` for this PDK (klayout-tools#12105). A job runs its
-    # units at once under the default profile's ceiling: two units of four
-    # threads fill the eight cores of a fleet instance.
+    # klt refuses `simlong` for this PDK (klayout-tools#12105), so the request
+    # names no profile and states the default profile's ceiling.
     req["batch"] = {"capacity_wait_s": 600, "job_timeout_s": JOB_CEILING_S,
                     "max_units_per_job": UNITS_PER_JOB}
     return req

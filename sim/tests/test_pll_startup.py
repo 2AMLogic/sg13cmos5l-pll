@@ -84,7 +84,12 @@ class Stimuli(unittest.TestCase):
                 self.assertLessEqual(req["batch"]["job_timeout_s"], 3600)
                 self.assertLess(req["options"]["timeout_s"], req["batch"]["job_timeout_s"])
                 self.assertGreater(req["batch"]["capacity_wait_s"], 0)
-                self.assertLessEqual(len(case["units"]), req["batch"]["max_units_per_job"])
+                # one unit, alone in its job: a shared job runs slower and a
+                # job killed at the ceiling loses every unit in it
+                self.assertEqual(len(case["units"]), 1)
+                self.assertEqual(req["batch"]["max_units_per_job"], 1)
+                self.assertEqual(case["units"][0]["name"],
+                                 name.replace("_open", "_open_fast_early"))
                 self.assertEqual(req["corners"]["temperature_c"], [case["temp_c"]])
                 sections = req["corners"]["process"][0]["sections"]
                 self.assertEqual(sections[0], "mos_" + case["mos"])

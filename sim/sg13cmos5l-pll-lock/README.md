@@ -95,7 +95,8 @@ source.
 |---|---|---|---|---:|---:|
 | `tt_fast_early` | `tt_fast_early` | mos_tt | res_typ | 27 °C | 10 µs |
 | `tt_fast_late` | `tt_fast_late` | mos_tt | res_typ | 27 °C | 10 µs |
-| `tt_slow` | `tt_slow_early`, `tt_slow_late` | mos_tt | res_typ | 27 °C | 12 µs |
+| `tt_slow_early` | `tt_slow_early` | mos_tt | res_typ | 27 °C | 12 µs |
+| `tt_slow_late` | `tt_slow_late` | mos_tt | res_typ | 27 °C | 12 µs |
 | `ss_slow_late` ("slow-cold") | `ss_slow_late` | mos_ss | res_wcs | −40 °C | 13 µs |
 | `ff_fast_early` ("fast-hot") | `ff_fast_early` | mos_ff | res_bcs | 125 °C | 10 µs |
 | `xrstart_open` (control) | `xrstart_open_fast_early` | mos_tt | res_typ | 27 °C | 10 µs |
@@ -122,16 +123,20 @@ edited; a record of a control keeps its `vco.spice`.
 
 ### Run
 
-A request is one fleet job, with its units side by side (at most two, four
-solver threads each). The fleet's only profile for this PDK stops a job at
-3600 s, which is what limits the window to 10 µs and the slow ramp to 2 µs.
+A request is one unit and one fleet job, with four solver threads. The fleet's
+only profile for this PDK stops a job at 3600 s, which is what limits the
+window to 10 to 13 µs and the slow ramp to 2 µs. No unit shares a job: three
+10 µs starts in one job took 1.5 times as long as one alone (RECORD-002), and
+a job stopped at the ceiling loses every unit in it. The first `tt_slow`
+attempt, one request of two units, was refused before this was changed; its
+directory is kept.
 
 ```sh
 # From the repo root with PDK_ROOT exported, on a worker that can submit
 tb=sim/sg13cmos5l-pll-lock/testbench
 records=sim/sg13cmos5l-pll-lock/corners/$(date -u +%Y%m%d-%H%M%S)-$(git rev-parse --short HEAD)
 "$tb/run-startup.sh" tt_fast_early "$records/tt_fast_early"     # the probe
-for r in tt_fast_late tt_slow ss_slow_late ff_fast_early xrstart_open; do
+for r in tt_fast_late tt_slow_early tt_slow_late ss_slow_late ff_fast_early xrstart_open; do
     "$tb/run-startup.sh" "$r" "$records/$r"
 done
 # if the PLL still starts without XRSTART
