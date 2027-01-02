@@ -149,8 +149,16 @@ PYTHONPATH=sim python3 "$tb/startup_result.py" --table "$records"
 ```
 
 Every attempt goes to a new directory, including a retry and a refusal. Submit
-one or two requests at a time: each waiting launch is counted against the
-fleet's vCPU budget, so a burst of them holds admission against itself.
+one request at a time, the next once the one before has launched: each waiting
+launch is counted against the fleet's vCPU budget, so a burst of them holds
+admission against itself. When a capacity wait runs out, klt leaves the job
+pending. Withdraw it before the next attempt:
+
+```sh
+# $work is the "Startup work directory" that run-startup.sh printed;
+# the job id is in the attempt's klt.log
+klt sim "$work/request.json" --backend batch --cancel <job id>
+```
 
 ### Record and verdict
 
