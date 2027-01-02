@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "status": "pass",
+  "dry_run": true,
+  "request_count": 4,
+  "max_in_flight": 4,
+  "submitted": 0,
+  "refused": 0,
+  "refused_codes": [],
+  "requests": [
+    {
+      "index": 0,
+      "request": "/home/ubuntu/GitHub/sg13cmos5l-pll/.loom/worktrees/issue-54/sim/build/pll-lock/dryrun-Cclr7R/rule-code2/rule-code2.request.json",
+      "status": "dry_run",
+      "exit_code": 0,
+      "job_id": null,
+      "job_ids": [],
+      "report": null,
+      "error": null,
+      "plan": {
+        "unit_count": 1,
+        "shard_count": 1,
+        "warnings": []
+      }
+    },
+    {
+      "index": 1,
+      "request": "/home/ubuntu/GitHub/sg13cmos5l-pll/.loom/worktrees/issue-54/sim/build/pll-lock/dryrun-Cclr7R/rule-code7-wrong/rule-code7-wrong.request.json",
+      "status": "dry_run",
+      "exit_code": 0,
+      "job_id": null,
+      "job_ids": [],
+      "report": null,
+      "error": null,
+      "plan": {
+        "unit_count": 1,
+        "shard_count": 1,
+        "warnings": []
+      }
+    },
+    {
+      "index": 2,
+      "request": "/home/ubuntu/GitHub/sg13cmos5l-pll/.loom/worktrees/issue-54/sim/build/pll-lock/dryrun-Cclr7R/trim-code3/trim-code3.request.json",
+      "status": "dry_run",
+      "exit_code": 0,
+      "job_id": null,
+      "job_ids": [],
+      "report": null,
+      "error": null,
+      "plan": {
+        "unit_count": 3,
+        "shard_count": 3,
+        "warnings": []
+      }
+    },
+    {
+      "index": 3,
+      "request": "/home/ubuntu/GitHub/sg13cmos5l-pll/.loom/worktrees/issue-54/sim/build/pll-lock/dryrun-Cclr7R/trim-code7-wrong/trim-code7-wrong.request.json",
+      "status": "dry_run",
+      "exit_code": 0,
+      "job_id": null,
+      "job_ids": [],
+      "report": null,
+      "error": null,
+      "plan": {
+        "unit_count": 1,
+        "shard_count": 1,
+        "warnings": []
+      }
+    }
+  ]
+}

@@ -28,7 +28,7 @@ from harness import reuse
 SNAPSHOTS = Path(__file__).resolve().parents[1] / "netlist-snapshots"
 VC0 = 1.19          # the locked control voltage of RECORD-001
 TSTOP_NS = 5000
-JOB_CEILING_S, JOB_UNITS = 3600, 6  # default fleet profile; one wave on 8 cores
+JOB_CEILING_S, JOB_UNITS = gen.JOB_CEILING_S, 6  # one wave on 8 cores
 # DC currents at VOUT = 1.19 V from the probe (dc.sp, reports/offset-dc.log), A
 IUP, IDN, IDN_INJECT = 10.000627e-6, 10.009492e-6, 12.010395e-6
 # scale of IBN and ICN that makes the DN current equal the UP current
@@ -206,10 +206,9 @@ def request(work, maxstep, processes):
         "v(ref)", "v(xpll.fb)", "v(xpll.vctrl)", "v(xpll.up)", "v(xpll.dn)",
         "v(xpll.upx)", "v(xpll.dnx)"]
     req["options"]["ngspice_init"] = ["set numdgt=12", "set num_threads=1"]
-    # klt refuses `simlong` for this PDK (klayout-tools#12105): the fleet's
-    # SG13CMOS5L image has only the default profile, whose whole-job ceiling
-    # is 3600 s. One job runs at most JOB_UNITS variants, all at once.
-    del req["batch"]["image_profile"]
+    # gen.request() names no image profile and states the fleet's whole-job
+    # ceiling. These runs are sized on their own: one thread per variant, and
+    # one job runs at most JOB_UNITS variants, all at once.
     req["batch"]["job_timeout_s"] = JOB_CEILING_S
     req["options"]["timeout_s"] = JOB_CEILING_S - 200
     req["batch"]["max_units_per_job"] = min(len(processes), JOB_UNITS)
