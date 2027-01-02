@@ -34,7 +34,9 @@ Times in the fourth column are from the start of the run; the ramp starts at
   RECORD-002's starts took 0.32 to 1.60 µs.
 - **The sag is `bias_trim`'s own.** In the ring-open control the pump never
   switches and the ring is dead, and those pins follow the same curve. Its
-  cause inside `bias_trim` was not examined.
+  cause inside `bias_trim` was not examined. DR-001 checks `bias_trim`'s
+  start-up at 60 µs and 100 µs after a 10 µs ramp, so its limit does not cover
+  a transient that is over by about 6 µs.
 - **With `XRSTART` removed the PLL does not lock, but it does start a clock.**
   The VCO's bias reference stays off. The ring still runs through the `VCTRL`
   branch and stops at 568 MHz with `VCTRL` at the supply. So this control did
@@ -274,7 +276,9 @@ Why it sags and then recovers was not examined: of `bias_trim`'s internal
 nodes only `vg` was saved. The bias-trim start-up record
 ([DR-001 "Startup"](../../../spec/decision-records/DR-001-charge-pump-bias-source.md),
 `sim/sg13cmos5l-bias-trim`) reads the currents 50 µs and later after its ramp,
-so it does not resolve this.
+so it does not resolve this. Its limit is every pin current within 5 % at
+60 µs and at 100 µs after a 10 µs ramp. This record saves the pin voltages, not
+the currents, and does not test that limit.
 
 ## The other two fast-ramp runs
 
@@ -600,9 +604,11 @@ the issue branch. It did not reach `main`. Its attempts are kept as they were.
   slowest ramp here is 2 µs.
 - **The preset supplies-up comparisons** at the two corners (`ss_slow_late_up`,
   `ff_fast_early_up`). Not needed for a non-lock, since there is none.
-- **Why `bias_trim`'s NMOS-side pins sag and recover.** The ring-open control
-  places it inside `bias_trim`. Of that block's internal nodes only `vg` is
-  saved, so the mechanism is not shown.
+- **Why `bias_trim`'s NMOS-side pins sag and recover**, and what sets the size
+  of the phase excursion that goes with it. The ring-open control places the
+  sag inside `bias_trim`. Of that block's internal nodes only `vg` is saved, so
+  the mechanism is not shown. It matters for any lock time counted from a cold
+  supply (issue #7).
 - **The `start` flag's bias test** still needs `vb1` and `vb2` within 50 mV of
   the rails, which a dead reference does not reach. `vco_reference` reads the
   reference correctly and is reported beside it; the flag was not changed.
