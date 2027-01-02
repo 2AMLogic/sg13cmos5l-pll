@@ -322,14 +322,27 @@ class ArchivedAttempts(unittest.TestCase):
         self.assertEqual((v["verdict"], v["start"], v["clock"], v["vco_reference"]),
                          ("not_locked", "started", "oscillating", "off"))
         self.assertLess(v["tail_vco_reference_drop_v"][1], 1e-5)
-        for record, unit in (("tt_fast_early", "tt_fast_early"),
-                             ("tt_fast_late-attempt2", "tt_fast_late"),
-                             ("ss_slow_late-attempt2", "ss_slow_late"),
-                             ("ff_fast_early-attempt2", "ff_fast_early")):
+
+    def test_the_six_unmodified_cases_of_issue_32_locked(self):
+        # (attempt, unit, ready in ns): both ramps and both reference orders at
+        # nominal, slow-cold and fast-hot
+        for record, unit, ready_ns in (("tt_fast_early", "tt_fast_early", 300),
+                                       ("tt_fast_late-attempt2", "tt_fast_late", 550),
+                                       ("tt_slow_early", "tt_slow_early", 2250),
+                                       ("tt_slow_late-attempt2", "tt_slow_late", 2500),
+                                       ("ss_slow_late-attempt2", "ss_slow_late", 2500),
+                                       ("ff_fast_early-attempt2", "ff_fast_early", 300)):
+            case = json.loads((ATTEMPTS / record / "case.json").read_text())
+            self.assertIsNone(case["fault"])
+            self.assertFalse(case["presets"])
             v = startup_result.regrade(ATTEMPTS / record)[unit]
             self.assertEqual((v["verdict"], v["start"], v["clock"], v["vco_reference"]),
                              ("locked", "started", "oscillating", "conducting"), record)
             self.assertGreater(v["tail_vco_reference_drop_v"][0], 1.0)
+            self.assertAlmostEqual(v["ready_s"], ready_ns * 1e-9)
+            self.assertGreaterEqual(v["longest_run_cycles"], 20)
+            self.assertAlmostEqual(v["lock_time_after_ready_s"], v["settled_at_s"] - v["ready_s"])
+            self.assertAlmostEqual(v["tail_iref_ua"], 10, places=3)
 
     def test_ring_open_control_is_a_failure_to_start(self):
         # the whole 10 µs window, one `CLK` rise (the output following the
