@@ -1,0 +1,11 @@
+klt: batch job klt-sim-9e93e42f6423727308c4702967b0 submitting to s3://<bucket>/jobs/klt-sim-9e93e42f6423727308c4702967b0
+klt sim: batch job klt-sim-9e93e42f6423727308c4702967b0: submitted
+{
+  "schema_version": 1,
+  "error": {
+    "command": "sim",
+    "message": "batch backend failed: batch-fleet-provision.sh launch timed out after 900.0s. Job klt-sim-9e93e42f6423727308c4702967b0 may still start. Set the per-launch limit with batch.launch_timeout_s in the testbench JSON. Check `klt sim request.json --job-status klt-sim-9e93e42f6423727308c4702967b0`, collect with `klt sim request.json --attach klt-sim-9e93e42f6423727308c4702967b0 --backend batch --hosts 1 -o out`, or cancel with `klt sim request.json --cancel klt-sim-9e93e42f6423727308c4702967b0`. Without a matching receipt or shard map, `--resume` can submit a new job.",
+    "code": "batch_launch_unknown",
+    "job_id": "klt-sim-9e93e42f6423727308c4702967b0"
+  }
+}

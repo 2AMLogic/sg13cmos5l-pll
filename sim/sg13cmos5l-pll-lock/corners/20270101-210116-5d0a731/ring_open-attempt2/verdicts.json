@@ -1,0 +1,6 @@
+{
+  "ring_open_fast_early": {
+    "verdict": "no_verdict",
+    "reason": "batch backend failed: batch-fleet-provision.sh launch failed (exit 77): error: klt-sim-9e93e42f64237273e709ad47ffb5 is cancelled (status.json state=cancelled, 2am#8954) \u2014 not launching. Not retryable: the job is terminal; an instance a launch already returned is `cancel klt-sim-9e93e42f64237273e709ad47ffb5 --apply`'s to terminate."
+  }
+}

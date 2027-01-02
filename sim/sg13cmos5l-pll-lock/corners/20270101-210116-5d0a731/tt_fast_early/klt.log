@@ -1,0 +1,21 @@
+klt: batch job klt-sim-aa06fa428d1136afa8ed43ba3219 submitting to s3://<bucket>/jobs/klt-sim-aa06fa428d1136afa8ed43ba3219
+klt sim: batch job klt-sim-aa06fa428d1136afa8ed43ba3219: submitted
+klt sim: waiting for capacity: job klt-sim-aa06fa428d1136afa8ed43ba3219: launch refused [batch_no_capacity] -- batch-fleet-provision.sh launch failed (exit 75): error: 320 vCPU already running + 704 vCPU in flight (launches admitted but not yet in the inventory, 2am#9936) + 64 vCPU of it under 2 durable request(s) of finished job(s) — diagnostic only, still counted (2am#10251) + 1 instance(s) of up to 32 vCPU exceeds BATCH_MAX_VCPU=1024, and only 0 type(s) fit the 0 vCPU left (floor 2) — the spot quota is shared with ci-spot (batch-fleet.md §vCPU budget) (image profile sim: shared vCPU budget exceeded); attempt 1, 540s of 600s capacity wait left
+klt sim: waiting for capacity: job klt-sim-aa06fa428d1136afa8ed43ba3219: launch refused [batch_no_capacity] -- batch-fleet-provision.sh launch failed (exit 75): error: 320 vCPU already running + 640 vCPU in flight (launches admitted but not yet in the inventory, 2am#9936) + 64 vCPU of it under 2 durable request(s) of finished job(s) — diagnostic only, still counted (2am#10251) + 128 vCPU held by 4 other launch(es) with unconfirmed admission, counted here (2am#10327) + 96 vCPU held by 3 other waiting launch(es), not counted here (2am#10172) + 1 instance(s) of up to 32 vCPU exceeds BATCH_MAX_VCPU=1024, and only 0 type(s) fit the -64 vCPU left (floor 2) — the spot quota is shared with ci-spot (batch-fleet.md §vCPU budget) (image profile sim: shared vCPU budget exceeded); attempt 2, 387s of 600s capacity wait left
+klt sim: waiting for capacity: job klt-sim-aa06fa428d1136afa8ed43ba3219: launch refused [batch_no_capacity] -- batch-fleet-provision.sh launch failed (exit 75): error: 336 vCPU already running + 704 vCPU in flight (launches admitted but not yet in the inventory, 2am#9936) + 64 vCPU of it under 2 durable request(s) of finished job(s) — diagnostic only, still counted (2am#10251) + 1 instance(s) of up to 32 vCPU exceeds BATCH_MAX_VCPU=1024, and only 0 type(s) fit the -16 vCPU left (floor 2) — the spot quota is shared with ci-spot (batch-fleet.md §vCPU budget) (image profile sim: shared vCPU budget exceeded); attempt 3, 275s of 600s capacity wait left
+klt sim: batch job klt-sim-aa06fa428d1136afa8ed43ba3219 launched; re-attach with `klt sim <request> --backend batch --attach klt-sim-aa06fa428d1136afa8ed43ba3219`
+klt sim: batch job klt-sim-aa06fa428d1136afa8ed43ba3219 state=no status.json yet elapsed=1s
+klt sim: batch job klt-sim-aa06fa428d1136afa8ed43ba3219: running
+klt sim: batch job klt-sim-aa06fa428d1136afa8ed43ba3219 state=running elapsed=32s
+klt sim: batch job klt-sim-aa06fa428d1136afa8ed43ba3219 state=running elapsed=342s
+klt sim: batch job klt-sim-aa06fa428d1136afa8ed43ba3219 state=running elapsed=650s
+klt sim: batch job klt-sim-aa06fa428d1136afa8ed43ba3219 state=running elapsed=959s
+klt sim: batch job klt-sim-aa06fa428d1136afa8ed43ba3219 state=running elapsed=1270s
+klt sim: batch job klt-sim-aa06fa428d1136afa8ed43ba3219 state=running elapsed=1580s
+klt sim: batch job klt-sim-aa06fa428d1136afa8ed43ba3219 state=running elapsed=1891s
+klt sim: batch job klt-sim-aa06fa428d1136afa8ed43ba3219 state=running elapsed=2203s
+klt sim: batch job klt-sim-aa06fa428d1136afa8ed43ba3219 state=running elapsed=2514s
+klt sim: batch job klt-sim-aa06fa428d1136afa8ed43ba3219 state=running elapsed=2825s
+klt sim: batch job klt-sim-aa06fa428d1136afa8ed43ba3219: failed
+klt sim: batch job klt-sim-aa06fa428d1136afa8ed43ba3219 returned 1 corner (tt/novdd/27C/params:late=0,ramp_ns=50,up=1) that ran and errored; a plain --resume reuses them as they are (--resume --retry-errored re-runs each unit at most once)
+klt sim: warning: the client could not verify support for corners.params before launch because the published batch runner image identity is unknown. The worker will check these mandatory features when it starts.
