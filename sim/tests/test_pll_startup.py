@@ -285,7 +285,7 @@ class ArchivedAttempts(unittest.TestCase):
 
     def test_every_attempt_regrades_to_what_it_recorded(self):
         records = sorted(p.parent for p in ATTEMPTS.glob("*/case.json"))
-        self.assertGreaterEqual(len(records), 14)
+        self.assertGreaterEqual(len(records), 15)
         for record in records:
             with self.subTest(record=record.name):
                 archived = json.loads((record / "verdicts.json").read_text())
@@ -310,6 +310,25 @@ class ArchivedAttempts(unittest.TestCase):
                              ("locked", "started", "oscillating", "conducting"), record)
             self.assertGreater(v["tail_vco_reference_drop_v"][0], 1.0)
 
+    def test_ring_open_control_is_a_failure_to_start(self):
+        # the whole 10 µs window, one `CLK` rise (the output following the
+        # supply) and none after the ramp
+        record = ATTEMPTS / "ring_open-attempt3"
+        v = startup_result.regrade(record)["ring_open_fast_early"]
+        self.assertEqual((v["verdict"], v["start"], v["clock"], v["vco_reference"]),
+                         ("not_locked", "failed_to_start", "no_repeated_clk", "off"))
+        self.assertEqual((v["clk_rises"], v["clk_rises_after_ramp"]), (1, 0))
+        self.assertIsNone(v["tail_clk_hz"])
+        self.assertEqual(v["clk_hz_by_bin"], [None] * 40)
+        wave = startup_result.read_gz(record / "ring_open_fast_early.waveform.json.gz")
+        self.assertEqual((wave["points"][0][0], wave["points"][-1][0]), (0.0, 10e-6))
+        # the control is a build copy: the pinned VCO netlist is not the one it ran
+        case = json.loads((record / "case.json").read_text())
+        healthy = json.loads((ATTEMPTS / "tt_fast_early/case.json").read_text())
+        self.assertNotEqual(case["vco_sha256"], healthy["vco_sha256"])
+        self.assertEqual(case["top_sha256"], healthy["top_sha256"])
+        self.assertIn("XS1 GND_VCO VBP VBN ring1", (record / "vco.spice").read_text())
+
     def shortened(self, record, unit, keep):
         """The verdict of an archived unit with its waveform cut by `keep`."""
         with tempfile.TemporaryDirectory() as tmp:
@@ -323,7 +342,8 @@ class ArchivedAttempts(unittest.TestCase):
             return startup_result.regrade(copy_)[unit]
 
     def test_shortened_fleet_trace_is_ungraded(self):
-        for record, unit in (("xrstart_open-attempt2", "xrstart_open_fast_early"),
+        for record, unit in (("ring_open-attempt3", "ring_open_fast_early"),
+                             ("xrstart_open-attempt2", "xrstart_open_fast_early"),
                              ("tt_fast_early", "tt_fast_early")):
             whole = self.shortened(record, unit, lambda points: points)
             self.assertNotEqual(whole["verdict"], "no_verdict")
