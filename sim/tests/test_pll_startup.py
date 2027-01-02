@@ -334,7 +334,8 @@ class ArchivedAttempts(unittest.TestCase):
                                        ("ff_fast_early-attempt2", "ff_fast_early", 300)):
             case = json.loads((ATTEMPTS / record / "case.json").read_text())
             self.assertIsNone(case["fault"])
-            self.assertFalse(case["presets"])
+            # the first attempt predates the `presets` field; its deck is checked above
+            self.assertFalse(case.get("presets", False))
             v = startup_result.regrade(ATTEMPTS / record)[unit]
             self.assertEqual((v["verdict"], v["start"], v["clock"], v["vco_reference"]),
                              ("locked", "started", "oscillating", "conducting"), record)
