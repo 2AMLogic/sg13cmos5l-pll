@@ -13,7 +13,7 @@ contains `bias_trim`, fed by an ideal 10 µA into `IREF`.
 | `testbench/run-offset.sh` | submit and grade a fresh phase-offset batch attempt |
 | `testbench/startup.py`, `testbench/startup_result.py` | start from zero supply (issue #32): decks, requests, grading and archiving |
 | `testbench/run-startup.sh` | submit one startup request and archive its attempt |
-| `corners/` | startup attempts, one directory per request and attempt (RECORD-005) |
+| `corners/` | startup attempts, one directory per request and attempt (RECORD-006) |
 | `records/` | append-only records and collected runs |
 | `reports/`, `netlist-snapshots/` | requests, simulator reports, decks and verdicts for RECORD-001 and RECORD-002 |
 | `reports/offset*`, `netlist-snapshots/offset.*` | the same for the phase-offset runs (RECORD-003, RECORD-004), with the open-loop pump probes |
@@ -75,7 +75,7 @@ python3 sim/sg13cmos5l-pll-lock/testbench/lock.py \
 
 The circuit is `pll_top` with its own `bias_trim` (schematic), at RECORD-002's
 comparison point: `REF` 9.375 MHz, N = 64, band 00, trim code 3. Results are in
-[RECORD-005](records/RECORD-005-start-from-zero-supply.md).
+[RECORD-006](records/RECORD-006-start-from-zero-supply.md).
 
 Each run begins with a DC operating-point solve. No node is preset in a ramped
 deck: it has no `.ic`, `.nodeset` or `uic`, no symmetry kick and no noise
@@ -106,13 +106,13 @@ source.
 
 All use cap_typ and a 3.3 V endpoint. A unit is named corner (or control),
 ramp, reference order. The slow-ramp windows are longer because the loop needs
-about 5 µs after the supply before it is inside the limits (RECORD-005), and
+about 5 µs after the supply before it is inside the limits (RECORD-006), and
 then 20 reference cycles to be graded.
 
 `_up` is a supplies-up comparison: the six supplies at 3.3 V from time zero,
 the same corner and reference timing, graded from the same instant. It is a
 separate deck, because it needs presets: ngspice finds no DC operating point of
-the powered PLL without them (RECORD-005). They are RECORD-002's: `VCTRL` and
+the powered PLL without them (RECORD-006). They are RECORD-002's: `VCTRL` and
 the filter node at 1.23 V, ring node `ring1` at 0.5 V, divider flops at 0 V.
 No ramped deck has a preset.
 
@@ -178,6 +178,14 @@ verdict lists the `CLK` frequency and `VCTRL` in 250 ns steps.
   (`clk_stopped`), or the VCO bias is still at its off point over the last
   2 µs (`vb1` within 50 mV of the supply, `vb2` within 50 mV of ground, under
   1 mV across the `n2s` resistor). Otherwise `started`.
+- **clock**: `oscillating`, `clk_stopped` or `no_repeated_clk`, as above.
+- **vco_reference**: the VCO's self-biased reference on its own, from the drop
+  across its resistor (`n2s`) over the last 2 µs. `off` below 1 mV throughout,
+  `conducting` above 0.1 V throughout, else `indeterminate`. It is not part of
+  `start`: a ring fed through the `VCTRL` branch runs with this reference off,
+  and is then `started`, `oscillating` and `off` (the `XRSTART` control,
+  RECORD-006). The field was added after that result; an attempt archived
+  before it has the field only when re-graded.
 - **no_verdict**: error, a missing unit, vector or edge series, a truncated
   series, a shortened or gapped window, supplies that did not cover their
   endpoints, or a report that is not from the fleet.

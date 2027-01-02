@@ -4,6 +4,7 @@ import gzip
 import json
 import os
 import re
+import shutil
 import sys
 import tempfile
 import unittest
@@ -159,6 +160,7 @@ class Observations(unittest.TestCase):
     def test_original_lock_criterion(self):
         result = self.grade(self.locked)
         self.assertEqual((result["verdict"], result["start"]), ("locked", "started"))
+        self.assertEqual(result["vco_reference"], "conducting")
         self.assertAlmostEqual(result["tail_iref_ua"], 10)
         self.assertAlmostEqual(result["lock_time_after_ready_s"],
                                result["settled_at_s"] - 300e-9)
@@ -177,6 +179,7 @@ class Observations(unittest.TestCase):
         self.assertEqual((result["verdict"], result["start"], result["clock"]),
                          ("not_locked", "failed_to_start", "no_repeated_clk"))
         self.assertTrue(result["vco_bias_at_off_point_tail"])
+        self.assertEqual(result["vco_reference"], "off")
         self.assertIsNone(result["tail_clk_hz"])
 
     def test_stalled_clock_and_running_clock_without_feedback(self):
@@ -196,6 +199,21 @@ class Observations(unittest.TestCase):
         result = self.grade(self.locked, self.with_bias_off())
         self.assertEqual((result["verdict"], result["start"], result["clock"]),
                          ("not_locked", "failed_to_start", "oscillating"))
+
+    def test_vco_reference_is_read_apart_from_start(self):
+        # the XRSTART control's shape: no drop across the reference resistor,
+        # `vb1` and `vb2` 0.3 V from the rails, and a running clock
+        wave = copy.deepcopy(self.wave)
+        for p in wave["points"]:
+            for node, value in ((".vb1", 2.996), (".vb2", 0.295), (".n2s", 1.1e-6)):
+                p[self.names.index(f"v({startup.BIAS}{node})")] = value
+        result = self.grade(self.locked, wave)
+        self.assertEqual((result["start"], result["clock"], result["vco_reference"]),
+                         ("started", "oscillating", "off"))
+        self.assertFalse(result["vco_bias_at_off_point_tail"])
+        for p in wave["points"][-10:]:
+            p[self.names.index(f"v({startup.BIAS}.n2s)")] = 0.05
+        self.assertEqual(self.grade(self.locked, wave)["vco_reference"], "indeterminate")
 
     def test_incomplete_runs_are_ungraded(self):
         def verdict(report, wave=None, unit=None):
@@ -257,6 +275,63 @@ class Observations(unittest.TestCase):
             self.assertEqual(startup_result.regrade(record), expected)
             with self.assertRaises(FileExistsError):
                 startup_result.collect(work, record)
+
+
+ATTEMPTS = BENCH / "corners/20270101-210116-5d0a731"
+
+
+class ArchivedAttempts(unittest.TestCase):
+    """The committed fleet attempts of RECORD-006, graded again."""
+
+    def test_every_attempt_regrades_to_what_it_recorded(self):
+        records = sorted(p.parent for p in ATTEMPTS.glob("*/case.json"))
+        self.assertGreaterEqual(len(records), 14)
+        for record in records:
+            with self.subTest(record=record.name):
+                archived = json.loads((record / "verdicts.json").read_text())
+                regraded = startup_result.regrade(record)
+                self.assertEqual(set(regraded), set(archived))
+                for unit, old in archived.items():
+                    # a field added to the grader later does not change a recorded one
+                    self.assertEqual({key: regraded[unit][key] for key in old}, old)
+
+    def test_xrstart_control_oscillates_unlocked_with_its_reference_off(self):
+        result = startup_result.regrade(ATTEMPTS / "xrstart_open-attempt2")
+        v = result["xrstart_open_fast_early"]
+        self.assertEqual((v["verdict"], v["start"], v["clock"], v["vco_reference"]),
+                         ("not_locked", "started", "oscillating", "off"))
+        self.assertLess(v["tail_vco_reference_drop_v"][1], 1e-5)
+        for record, unit in (("tt_fast_early", "tt_fast_early"),
+                             ("tt_fast_late-attempt2", "tt_fast_late"),
+                             ("ss_slow_late-attempt2", "ss_slow_late"),
+                             ("ff_fast_early-attempt2", "ff_fast_early")):
+            v = startup_result.regrade(ATTEMPTS / record)[unit]
+            self.assertEqual((v["verdict"], v["start"], v["clock"], v["vco_reference"]),
+                             ("locked", "started", "oscillating", "conducting"), record)
+            self.assertGreater(v["tail_vco_reference_drop_v"][0], 1.0)
+
+    def shortened(self, record, unit, keep):
+        """The verdict of an archived unit with its waveform cut by `keep`."""
+        with tempfile.TemporaryDirectory() as tmp:
+            copy_ = Path(tmp) / "record"
+            shutil.copytree(ATTEMPTS / record, copy_)
+            path = copy_ / f"{unit}.waveform.json.gz"
+            wave = startup_result.read_gz(path)
+            wave["points"] = keep(wave["points"])
+            with gzip.open(path, "wt") as f:
+                json.dump(wave, f)
+            return startup_result.regrade(copy_)[unit]
+
+    def test_shortened_fleet_trace_is_ungraded(self):
+        for record, unit in (("xrstart_open-attempt2", "xrstart_open_fast_early"),
+                             ("tt_fast_early", "tt_fast_early")):
+            whole = self.shortened(record, unit, lambda points: points)
+            self.assertNotEqual(whole["verdict"], "no_verdict")
+            for keep in (lambda points: points[:-1], lambda points: points[:len(points) // 2],
+                         lambda points: points[1000:], lambda points: points[::2]):
+                cut = self.shortened(record, unit, keep)
+                self.assertEqual(cut["verdict"], "no_verdict", record)
+                self.assertNotIn("start", cut)
 
 
 if __name__ == "__main__":

@@ -9,7 +9,9 @@ Each unit of the request gets one of `locked`, `not_locked` or `no_verdict`.
 A unit that errored, stopped short, or lacks a vector or an edge series is
 `no_verdict`, never one of the others. A graded unit also says whether the PLL
 started (`start`): `failed_to_start` means no repeated clock, a clock that
-stopped, or a VCO bias still at its off point at the end.
+stopped, or a VCO bias still at its off point at the end. Bias, clock and lock
+are also reported each on its own: `vco_reference` (`conducting`, `off` or
+`indeterminate`), `clock` and `verdict`.
 """
 import argparse
 import gzip
@@ -25,6 +27,9 @@ TAIL_S = 2e-6
 BIN_S = 250e-9
 DIGITS = 5  # significant digits kept in an archived waveform sample
 SETTLE_V = 0.1
+# The VCO's self-biased reference, from the drop across its resistor (`n2s`)
+# over the tail: off below 1 mV throughout, conducting above 0.1 V throughout.
+REFERENCE_OFF_V, REFERENCE_ON_V = 1e-3, 0.1
 SETTLE_NODES = ("iref", "xpll.xbias.vg", "xpll.ibp", "xpll.icp", "xpll.ibn", "xpll.icn",
                 BIAS + ".vb1", BIAS + ".vb2", "xpll.xvco.vbp", "xpll.xvco.vbn", "xpll.vctrl")
 
@@ -155,6 +160,11 @@ def grade(case, unit, report, wave, require_batch=True):
     rail, vb1, vb2, n2s = (col(n) for n in ("vdd_vco", BIAS + ".vb1", BIAS + ".vb2", BIAS + ".n2s"))
     bias_off = all(abs(p[rail] - p[vb1]) < 0.05 and abs(p[vb2]) < 0.05
                    and abs(p[n2s]) < 0.001 for p in tail_rows)
+    # Read on its own, and not part of `start`: the XRSTART control oscillates
+    # with this reference off and `vb1`, `vb2` 0.3 V from the rails (RECORD-006).
+    drop = [p[n2s] for p in tail_rows]
+    reference = ("off" if max(map(abs, drop)) < REFERENCE_OFF_V else
+                 "conducting" if min(drop) > REFERENCE_ON_V else "indeterminate")
     powered = [t for t in clk if t >= ramp_end]
     if len(powered) < 2:
         clock = "no_repeated_clk"
@@ -168,6 +178,7 @@ def grade(case, unit, report, wave, require_batch=True):
     result = {
         "start": "started" if started else "failed_to_start",
         "clock": clock, "vco_bias_at_off_point_tail": bias_off,
+        "vco_reference": reference, "tail_vco_reference_drop_v": [min(drop), max(drop)],
         "ready_s": ready,
         "clk_rises": len(clk), "clk_rises_after_ramp": len(powered),
         "first_clk_edge_s": clk[0] if clk else None,
@@ -306,7 +317,8 @@ def table(records):
             phase = v.get("final20_max_abs_phase_frac")
             lines.append(
                 f"| `{name}` | `{record.name}` | **{v['verdict'].replace('_', ' ')}** "
-                f"| {v['start'].replace('_', ' ')} ({v['clock']}) "
+                f"| {v['start'].replace('_', ' ')} ({v['clock']}; VCO reference "
+                f"{v['vco_reference']}) "
                 f"| {num(v['first_clk_edge_s'], 1e6)} | {num(v.get('settled_at_s'), 1e6)} "
                 f"| {num(v.get('lock_time_after_ready_s'), 1e6)} | {num(v['tail_clk_hz'], 1e-6, 2)} "
                 f"| {v['tail_vctrl_v'][0]:.3f} to {v['tail_vctrl_v'][1]:.3f} "
