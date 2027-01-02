@@ -295,6 +295,27 @@ class ArchivedAttempts(unittest.TestCase):
                     # a field added to the grader later does not change a recorded one
                     self.assertEqual({key: regraded[unit][key] for key in old}, old)
 
+    def test_attempts_ran_the_recorded_netlists_and_controls_a_build_copy(self):
+        # What RECORD-006 was taken on. These are the record's values, not the
+        # current design's: the pin and the top may move on without it.
+        subblocks = "ed38c2847a5e5288d55516b733421a5e5ed4a6c4"
+        top = "c1ff8d4a11c448684bffe86a9693c93c27bb5f3bd03d09a928d76a8b5de7d691"
+        bias = "620765c63c8b24f4f69ce2e8f88b886c09dffaa832f3161c64d85bac31423a51"
+        vco = "cbca345d40c5be4b8c8686451c53304600b29fbde6b0349c8d306e11092435c8"
+        for path in sorted(ATTEMPTS.glob("*/case.json")):
+            case = json.loads(path.read_text())
+            with self.subTest(record=path.parent.name):
+                self.assertEqual(case["subblock_commit"], subblocks)
+                self.assertEqual(case["netlist_level"], "schematic")
+                self.assertEqual((case["top_sha256"], case["bias_trim_sha256"]), (top, bias))
+                unchanged = case["vco_sha256"] == vco
+                # an injected fault is in the attempt's own copy of the VCO netlist
+                self.assertEqual(unchanged, case["fault"] is None)
+                self.assertEqual((path.parent / "vco.spice").exists(), not unchanged)
+                deck = (path.parent / "tb.sp").read_text().lower()
+                preset = re.search(r"(?m)^\s*\.(ic|nodeset)\b|\buic\b", deck)
+                self.assertEqual(bool(preset), path.parent.name.endswith("_up"))
+
     def test_xrstart_control_oscillates_unlocked_with_its_reference_off(self):
         result = startup_result.regrade(ATTEMPTS / "xrstart_open-attempt2")
         v = result["xrstart_open_fast_early"]
