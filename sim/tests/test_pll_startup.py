@@ -347,11 +347,30 @@ class ArchivedAttempts(unittest.TestCase):
                              ("tt_fast_early", "tt_fast_early")):
             whole = self.shortened(record, unit, lambda points: points)
             self.assertNotEqual(whole["verdict"], "no_verdict")
-            for keep in (lambda points: points[:-1], lambda points: points[:len(points) // 2],
-                         lambda points: points[1000:], lambda points: points[::2]):
+            window = "waveform does not cover the acquisition window"
+            for keep, reason in (
+                    (lambda points: points[:-1], window),
+                    (lambda points: points[:len(points) // 2], window),
+                    (lambda points: points[1000:], window),
+                    # both ends kept, every other point between them dropped
+                    (lambda points: points[:-1:2] + points[-1:],
+                     "invalid time sequence or gap in the archived waveform")):
                 cut = self.shortened(record, unit, keep)
-                self.assertEqual(cut["verdict"], "no_verdict", record)
-                self.assertNotIn("start", cut)
+                self.assertEqual(cut, {"verdict": "no_verdict", "reason": reason}, record)
+
+    def test_fleet_report_with_a_short_reference_series_is_ungraded(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            copy_ = Path(tmp) / "record"
+            shutil.copytree(ATTEMPTS / "ring_open-attempt3", copy_)
+            report = startup_result.read_gz(copy_ / "report.json.gz")
+            ref = next(m for m in report["corners"][0]["measurements"] if m["name"] == "t_ref")
+            ref["crossings"]["times"] = ref["crossings"]["times"][:40]
+            ref["value"] = 40
+            with gzip.open(copy_ / "report.json.gz", "wt") as f:
+                json.dump(report, f)
+            self.assertEqual(startup_result.regrade(copy_)["ring_open_fast_early"], {
+                "verdict": "no_verdict",
+                "reason": "insufficient or irregular reference after supplies and REF are up"})
 
 
 if __name__ == "__main__":
